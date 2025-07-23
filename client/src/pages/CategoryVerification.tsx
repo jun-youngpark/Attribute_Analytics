@@ -56,8 +56,8 @@ export default function CategoryVerification() {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">카테고리 검증</h2>
-        <p className="text-gray-600">AI가 추천한 제품 카테고리를 검토하고 수정하세요</p>
+        <h2 className="text-3xl font-bold text-slate-900">카테고리 검증</h2>
+        <p className="text-slate-600">AI가 추천한 제품 카테고리를 검토하고 수정하세요</p>
       </div>
 
       {/* Progress Tracker */}
@@ -100,7 +100,7 @@ export default function CategoryVerification() {
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
-              <Button variant="ghost" className="text-blue-600 hover:text-blue-700">
+              <Button variant="ghost" className="text-red-500 hover:text-red-600">
                 <Filter className="mr-1 h-4 w-4" />
                 필터
               </Button>
@@ -109,18 +109,18 @@ export default function CategoryVerification() {
               <Button
                 variant="ghost"
                 onClick={handleSelectAll}
-                className="text-blue-600 hover:text-blue-700"
+                className="text-red-500 hover:text-red-600"
               >
                 <CheckSquare className="mr-1 h-4 w-4" />
                 전체 선택
               </Button>
               <Button
                 disabled={selectedItems.size === 0}
-                className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300"
+                className="bg-red-500 hover:bg-red-600 disabled:bg-slate-300 text-white"
               >
                 선택 항목 승인
               </Button>
-              <Button variant="secondary" className="bg-gray-300 hover:bg-gray-400 text-gray-700">
+              <Button variant="secondary" className="bg-slate-200 hover:bg-slate-300 text-slate-700">
                 종료
               </Button>
             </div>

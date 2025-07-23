@@ -2,7 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
-import { Package, CheckCircle, Clock, Percent } from "lucide-react";
+import { Package, CheckCircle, Clock, Percent, TrendingUp, Users } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Dashboard() {
   const statusCards = [
@@ -10,29 +11,33 @@ export default function Dashboard() {
       title: "전체 제품",
       value: "2,547",
       icon: Package,
-      color: "text-blue-600",
-      bgColor: "bg-blue-100",
+      color: "text-slate-700",
+      bgColor: "bg-slate-50",
+      borderColor: "border-slate-200",
     },
     {
       title: "검증 완료",
       value: "1,847",
       icon: CheckCircle,
       color: "text-green-600",
-      bgColor: "bg-green-100",
+      bgColor: "bg-green-50",
+      borderColor: "border-green-200",
     },
     {
       title: "검증 대기",
       value: "700",
       icon: Clock,
       color: "text-orange-600",
-      bgColor: "bg-orange-100",
+      bgColor: "bg-orange-50",
+      borderColor: "border-orange-200",
     },
     {
       title: "완료율",
       value: "72.5%",
       icon: Percent,
-      color: "text-blue-600",
-      bgColor: "bg-blue-100",
+      color: "text-red-500",
+      bgColor: "bg-red-50",
+      borderColor: "border-red-200",
     },
   ];
 
@@ -51,23 +56,39 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">통합 대시보드</h2>
-        <p className="text-gray-600">전체 검증 진행 상황을 한눈에 확인하세요</p>
+      <div className="mb-8">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-3xl font-bold text-slate-900">검증 현황 대시보드</h2>
+            <p className="text-slate-600 mt-1">전체 제품 데이터 검증 진행 상황을 한눈에 확인하세요</p>
+          </div>
+          <div className="flex space-x-3">
+            <Link href="/category">
+              <Button className="bg-red-500 hover:bg-red-600 text-white">
+                카테고리 검증 시작
+              </Button>
+            </Link>
+            <Link href="/attribute">
+              <Button variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50">
+                속성 검증 시작
+              </Button>
+            </Link>
+          </div>
+        </div>
       </div>
 
       {/* Status Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
         {statusCards.map((card, index) => (
-          <Card key={index}>
+          <Card key={index} className={`${card.borderColor} border-l-4`}>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-gray-600">{card.title}</p>
-                  <p className={`text-2xl font-bold ${card.color}`}>{card.value}</p>
+                  <p className="text-sm font-medium text-slate-600">{card.title}</p>
+                  <p className={`text-3xl font-bold ${card.color}`}>{card.value}</p>
                 </div>
-                <div className={`w-12 h-12 ${card.bgColor} rounded-full flex items-center justify-center`}>
-                  <card.icon className={`${card.color}`} />
+                <div className={`w-14 h-14 ${card.bgColor} rounded-xl flex items-center justify-center`}>
+                  <card.icon className={`${card.color} h-7 w-7`} />
                 </div>
               </div>
             </CardContent>
@@ -77,42 +98,50 @@ export default function Dashboard() {
 
       {/* Charts and Progress */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>카테고리별 진행률</CardTitle>
+        <Card className="shadow-sm">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-slate-800 flex items-center">
+              <TrendingUp className="h-5 w-5 mr-2 text-red-500" />
+              카테고리별 진행률
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
+            <div className="space-y-5">
               {categoryProgress.map((category, index) => (
                 <div key={index}>
-                  <div className="flex justify-between text-sm text-gray-600 mb-1">
-                    <span>{category.name}</span>
-                    <span>{category.progress}%</span>
+                  <div className="flex justify-between text-sm text-slate-600 mb-2">
+                    <span className="font-medium">{category.name}</span>
+                    <span className="font-semibold">{category.progress}%</span>
                   </div>
-                  <Progress value={category.progress} className="h-2" />
+                  <Progress value={category.progress} className="h-3" />
                 </div>
               ))}
             </div>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>팀별 작업 현황</CardTitle>
+        <Card className="shadow-sm">
+          <CardHeader className="pb-4">
+            <CardTitle className="text-slate-800 flex items-center">
+              <Users className="h-5 w-5 mr-2 text-red-500" />
+              팀별 작업 현황
+            </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               {teamStatus.map((team, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
                   <div>
-                    <p className="font-medium text-gray-900">{team.name}</p>
-                    <p className="text-sm text-gray-600">
-                      완료: {team.completed} / 전체: {team.total}
+                    <p className="font-semibold text-slate-900">{team.name}</p>
+                    <p className="text-sm text-slate-600">
+                      완료: <span className="font-medium">{team.completed}</span> / 전체: <span className="font-medium">{team.total}</span>
                     </p>
                   </div>
-                  <span className={`font-semibold ${team.percentage >= 70 ? 'text-green-600' : 'text-orange-600'}`}>
-                    {team.percentage}%
-                  </span>
+                  <div className="text-right">
+                    <span className={`text-lg font-bold ${team.percentage >= 70 ? 'text-green-600' : 'text-orange-600'}`}>
+                      {team.percentage}%
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -121,14 +150,14 @@ export default function Dashboard() {
       </div>
 
       {/* Filter Options */}
-      <Card>
-        <CardHeader>
-          <CardTitle>필터 옵션</CardTitle>
+      <Card className="shadow-sm">
+        <CardHeader className="pb-4">
+          <CardTitle className="text-slate-800">필터 옵션</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
             <Select>
-              <SelectTrigger>
+              <SelectTrigger className="border-slate-200">
                 <SelectValue placeholder="모든 팀" />
               </SelectTrigger>
               <SelectContent>
@@ -140,7 +169,7 @@ export default function Dashboard() {
             </Select>
             
             <Select>
-              <SelectTrigger>
+              <SelectTrigger className="border-slate-200">
                 <SelectValue placeholder="모든 상태" />
               </SelectTrigger>
               <SelectContent>
@@ -152,7 +181,7 @@ export default function Dashboard() {
             </Select>
             
             <Select>
-              <SelectTrigger>
+              <SelectTrigger className="border-slate-200">
                 <SelectValue placeholder="모든 검증 타입" />
               </SelectTrigger>
               <SelectContent>
@@ -162,7 +191,7 @@ export default function Dashboard() {
               </SelectContent>
             </Select>
             
-            <Button className="bg-blue-600 hover:bg-blue-700">
+            <Button className="bg-red-500 hover:bg-red-600 text-white">
               필터 적용
             </Button>
           </div>

@@ -101,8 +101,8 @@ export default function AttributeVerification() {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">속성 검증</h2>
-        <p className="text-gray-600">제품 속성값을 검토하고 올바른 값을 선택하세요</p>
+        <h2 className="text-3xl font-bold text-slate-900">속성 검증</h2>
+        <p className="text-slate-600">제품 속성값을 검토하고 올바른 값을 선택하세요</p>
       </div>
 
       {/* Progress */}
@@ -118,10 +118,10 @@ export default function AttributeVerification() {
               </span>
             </div>
             <div className="flex items-center space-x-2">
-              <Button variant="ghost" className="text-gray-500 hover:text-gray-700">
+              <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
                 이전
               </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700">
+              <Button className="bg-red-500 hover:bg-red-600 text-white">
                 다음
               </Button>
             </div>
@@ -214,15 +214,15 @@ export default function AttributeVerification() {
       <Card className="mt-8">
         <CardContent className="p-6">
           <div className="flex justify-between items-center">
-            <Button variant="ghost" className="text-gray-500 hover:text-gray-700">
+            <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
               <ArrowLeft className="mr-2 h-4 w-4" />
               이전 제품
             </Button>
             <div className="flex space-x-4">
-              <Button variant="secondary" className="bg-gray-300 hover:bg-gray-400 text-gray-700">
+              <Button variant="secondary" className="bg-slate-200 hover:bg-slate-300 text-slate-700">
                 저장
               </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700">
+              <Button className="bg-red-500 hover:bg-red-600 text-white">
                 저장 후 다음
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>

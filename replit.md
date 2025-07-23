@@ -1,12 +1,15 @@
-# AI Product Data Verification Platform
+# L.POINT AI 제품 데이터 검증 플랫폼
 
 ## Overview
 
-This is a web-based internal tool for employees to verify and review AI-classified product data received from various affiliate and group companies. The application is built as a full-stack TypeScript application with a React frontend and Express backend, designed specifically for Korean-speaking users and PC-only usage.
+L.POINT 브랜드 아이덴티티를 반영한 내부 직원용 AI 제품 데이터 검증 도구입니다. 제휴사 및 그룹사로부터 받은 제품 데이터를 AI가 분류한 결과를 검토하고 검증하는 웹 기반 플랫폼으로, 한국어 사용자와 PC 전용 환경을 위해 설계되었습니다. 대시보드를 기본 랜딩 페이지로 하여 즉시 작업 현황을 확인할 수 있습니다.
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language
+- UI Language: Korean only
+- Design: Lotte/L.POINT brand identity with red primary color scheme
+- Navigation: Dashboard-first approach (홈페이지 제거됨)
 
 ## System Architecture
 

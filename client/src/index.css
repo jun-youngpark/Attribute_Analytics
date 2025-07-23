@@ -4,37 +4,42 @@
 
 :root {
   --background: hsl(0, 0%, 100%);
-  --foreground: hsl(20, 14.3%, 4.1%);
-  --muted: hsl(60, 4.8%, 95.9%);
-  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --foreground: hsl(217, 33%, 17%);
+  --muted: hsl(216, 12%, 96%);
+  --muted-foreground: hsl(215, 16%, 47%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --popover-foreground: hsl(217, 33%, 17%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(20, 14.3%, 4.1%);
-  --border: hsl(20, 5.9%, 90%);
-  --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(207, 90%, 54%);
-  --primary-foreground: hsl(211, 100%, 99%);
-  --secondary: hsl(60, 4.8%, 95.9%);
-  --secondary-foreground: hsl(24, 9.8%, 10%);
-  --accent: hsl(60, 4.8%, 95.9%);
-  --accent-foreground: hsl(24, 9.8%, 10%);
+  --card-foreground: hsl(217, 33%, 17%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --primary: hsl(0, 86%, 59%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(216, 12%, 96%);
+  --secondary-foreground: hsl(217, 33%, 17%);
+  --accent: hsl(216, 12%, 96%);
+  --accent-foreground: hsl(217, 33%, 17%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(20, 14.3%, 4.1%);
+  --ring: hsl(0, 86%, 59%);
   --radius: 0.5rem;
   
-  /* Custom colors for the platform */
-  --blue-50: hsl(214, 100%, 97%);
-  --blue-100: hsl(214, 95%, 93%);
-  --blue-500: hsl(217, 91%, 60%);
-  --blue-600: hsl(221, 83%, 53%);
-  --blue-700: hsl(224, 76%, 48%);
-  --green-50: hsl(138, 76%, 97%);
-  --green-100: hsl(141, 84%, 93%);
-  --green-500: hsl(142, 71%, 45%);
-  --green-600: hsl(142, 76%, 36%);
-  --orange-600: hsl(32, 95%, 44%);
+  /* Lotte/L.POINT Brand Colors */
+  --lotte-red: hsl(0, 86%, 59%);
+  --lotte-red-dark: hsl(0, 86%, 49%);
+  --lotte-gray-50: hsl(216, 12%, 98%);
+  --lotte-gray-100: hsl(216, 12%, 96%);
+  --lotte-gray-200: hsl(214, 32%, 91%);
+  --lotte-gray-300: hsl(213, 27%, 84%);
+  --lotte-gray-400: hsl(215, 20%, 65%);
+  --lotte-gray-500: hsl(215, 16%, 47%);
+  --lotte-gray-600: hsl(215, 19%, 35%);
+  --lotte-gray-700: hsl(215, 25%, 27%);
+  --lotte-gray-800: hsl(217, 33%, 17%);
+  --lotte-gray-900: hsl(217, 51%, 9%);
+  --lotte-blue: hsl(214, 95%, 93%);
+  --lotte-green: hsl(142, 71%, 45%);
+  --lotte-orange: hsl(32, 95%, 44%);
 }
 
 .dark {
@@ -66,13 +71,13 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased bg-slate-50 text-foreground;
   }
 }
 
 /* Custom styles for the platform */
 .tab-active {
-  @apply text-blue-600 border-b-2 border-blue-600;
+  @apply text-red-500 border-b-2 border-red-500 font-medium;
 }
 
 .tab-inactive {
@@ -84,9 +89,13 @@
 }
 
 .attribute-card-selected-ai {
-  @apply border-blue-500 bg-blue-50;
+  @apply border-red-500 bg-red-50;
 }
 
 .attribute-card-selected-db {
   @apply border-green-500 bg-green-50;
+}
+
+.lotte-brand-gradient {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
 }
