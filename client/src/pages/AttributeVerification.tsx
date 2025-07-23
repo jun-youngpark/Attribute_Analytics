@@ -5,7 +5,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import ElfiCharacter from "@/components/ElfiCharacter";
+
 
 interface AttributeOption {
   id: string;
@@ -100,15 +100,10 @@ export default function AttributeVerification() {
   };
 
   return (
-    <div className="relative">
+    <div>
       <div className="mb-6">
         <h2 className="text-3xl font-bold text-slate-900">속성 검증</h2>
         <p className="text-slate-600">제품 속성값을 검토하고 올바른 값을 선택하세요</p>
-      </div>
-      
-      {/* ELFI positioned as static decoration floating beside content */}
-      <div className="fixed bottom-8 left-8 z-10">
-        <ElfiCharacter variant="3" size="medium" />
       </div>
 
       {/* Progress */}

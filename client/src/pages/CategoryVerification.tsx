@@ -8,7 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { Search, Filter, CheckSquare } from "lucide-react";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
-import ElfiCharacter from "@/components/ElfiCharacter";
+
 
 export default function CategoryVerification() {
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -55,15 +55,10 @@ export default function CategoryVerification() {
   }, [selectedItems.size, filteredProducts.length]);
 
   return (
-    <div className="relative">
+    <div>
       <div className="mb-6">
         <h2 className="text-3xl font-bold text-slate-900">카테고리 검증</h2>
         <p className="text-slate-600">AI가 추천한 제품 카테고리를 검토하고 수정하세요</p>
-      </div>
-      
-      {/* ELFI positioned as static decoration in bottom-right corner */}
-      <div className="fixed bottom-8 right-8 z-10">
-        <ElfiCharacter variant="2" size="medium" />
       </div>
 
       {/* Progress Tracker */}

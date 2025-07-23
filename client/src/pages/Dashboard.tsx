@@ -4,7 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Progress } from "@/components/ui/progress";
 import { Package, CheckCircle, Clock, Percent, TrendingUp, Users } from "lucide-react";
 import { Link } from "wouter";
-import ElfiCharacter from "@/components/ElfiCharacter";
+
 
 export default function Dashboard() {
   const statusCards = [
@@ -57,7 +57,7 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="mb-8 relative">
+      <div className="mb-8">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-3xl font-bold text-slate-900">검증 현황 대시보드</h2>
@@ -75,10 +75,6 @@ export default function Dashboard() {
               </Button>
             </Link>
           </div>
-        </div>
-        {/* ELFI positioned as static decoration in bottom-right corner */}
-        <div className="absolute -bottom-4 right-16">
-          <ElfiCharacter variant="1" size="medium" />
         </div>
       </div>
 
