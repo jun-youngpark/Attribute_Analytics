@@ -101,21 +101,20 @@ export default function CategoryVerification() {
                   AI 추천 분류
                 </th>
                 <th className="px-4 py-4 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider w-20">
-                  <div className="flex flex-col items-center space-y-2">
+                  <div className="flex justify-center">
                     <div className="relative">
                       <input
                         type="checkbox"
                         checked={selectAll}
                         onChange={handleSelectAll}
-                        className="w-4 h-4 text-[#009BFA] bg-white border-2 border-gray-300 rounded-sm focus:ring-2 focus:ring-[#009BFA] focus:ring-opacity-50 transition-all duration-200 ease-in-out appearance-none checked:bg-[#009BFA] checked:border-[#009BFA] hover:border-gray-400"
+                        className="w-6 h-4 text-[#009BFA] bg-white border-2 border-gray-300 rounded-full focus:ring-2 focus:ring-[#009BFA] focus:ring-opacity-50 transition-all duration-200 ease-in-out appearance-none checked:bg-[#009BFA] checked:border-[#009BFA] hover:border-gray-400 cursor-pointer"
                       />
                       {selectAll && (
-                        <svg className="absolute top-0.5 left-0.5 w-3 h-3 text-white pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="absolute top-0.5 left-1.5 w-3 h-3 text-white pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
                       )}
                     </div>
-                    <span className="block text-xs">전체 선택</span>
                   </div>
                 </th>
               </tr>
