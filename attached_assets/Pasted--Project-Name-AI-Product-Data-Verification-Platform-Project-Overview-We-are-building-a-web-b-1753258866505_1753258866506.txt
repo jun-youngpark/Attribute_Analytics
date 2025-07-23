@@ -1,0 +1,103 @@
+📌 Project Name: AI Product Data Verification Platform
+
+📌 Project Overview:
+We are building a web-based internal tool for employees to verify and review AI-classified product data received from various affiliate and group companies. These products are often unstructured, so we first apply our internal classification standard (LPIM) to organize them.
+
+The service flow is as follows:
+1. AI recommends a product category (large > medium > small)
+2. An employee reviews and modifies the category if necessary
+3. After category confirmation, AI recommends detailed attribute values (e.g. color, brand, capacity)
+4. Users compare the AI’s recommendation with our DB values and select the most appropriate one
+5. Progress is tracked, and all verified data is saved to the system
+
+📌 Goal:
+Build the frontend UI only. All backend logic, AI classification, and data handling will be developed internally. Focus purely on frontend design and interaction.
+
+📌 Target Platform:
+Web (PC-only; responsive design is NOT required)
+
+📌 Hosting:
+Internal server or cloud (e.g. AWS) – not relevant for now
+
+📌 App Language: Korean  
+📌 Agent Interaction Language: Korean (Please respond to me in Korean only)
+
+---
+
+📌 Pages to Implement (Total 4):
+
+### 1. **Main Home Page**
+- Welcome screen or landing page for internal users
+- Shows brief explanation of the service and entry points to each module
+- Example content:
+  - "Start New Verification"
+  - "View My Tasks"
+  - Short description of the data verification process
+
+### 2. **Unified Dashboard**
+- Visualizes verification progress
+- Displays:
+  - Total number of products pending/verified for both category and attribute stages
+  - Percentage charts or progress bars
+  - Filtering options by team, status, or verification type
+- Focus on clear, user-friendly summary of data status
+- Style inspiration: Google Data Studio / Airtable dashboards
+
+### 3. **Category Verification Page**
+(Design image provided — see below)
+
+- Displays a table of product data with the following columns:
+  - No, Company, Product Code, Sales Code, Product Name, Original Category, AI-Suggested Category
+- Users can:
+  - Review and edit the suggested category (via dropdown)
+  - Search by product name
+  - Approve selected rows (multi-select enabled)
+- Top: progress tracker ("Batch: 100 items | Completed: 100 | Remaining: 999")
+- Bottom: “Approve Selection” and “Exit” buttons
+- Table is scroll-based (not paginated)
+
+**Additional Notes:**
+- Visually distinguish modified vs. untouched dropdowns (e.g. colored tags)
+- Disable “Approve” button unless rows are selected
+- “Select All” toggle included
+
+✅ You are free to suggest or apply improvements to the UI or layout for better usability or clarity, even if it differs slightly from the current design. Feel free to adjust components or visual hierarchy as needed.
+
+### 4. **Attribute Verification Page**
+(To be designed later)
+
+- After category approval, users move to this page
+- For each product, display:
+  - Attribute name (e.g. brand, color, weight)
+  - AI-recommended value vs existing DB value
+  - Allow user to select which one is correct (toggle, radio, or checkbox)
+- Display progress, ability to save and move to next item
+
+---
+
+📌 UI Requirements:
+- Web-based only (PC)
+- App UI: Korean
+- Navigation bar at the top for switching between pages
+- Consistent layout and color scheme (minimalist and business-focused)
+
+---
+
+📎 Additional Materials:
+
+✅ **Figma Link** (Design Prototype):  
+👉 https://www.figma.com/design/AeVHXYaAt5mgy80XtAFTkz/-25-%EC%9B%8C%ED%81%AC%EC%83%B5?node-id=70-161&t=FzZlE5L8Y2U5HDpm-1
+
+✅ **Sample Data Structure (JSON example):**
+```json
+[
+  {
+    "group_code": "EC",
+    "product_code": "P00001",
+    "sale_code": "S00001",
+    "product_name": "Example Product",
+    "original_category": "냉장식품 > 냉장간편식 > 냉장반찬",
+    "ai_suggested_category": "냉장식품 > 냉장간편식 > 냉장반/죽",
+    "status": "unverified"
+  }
+]
