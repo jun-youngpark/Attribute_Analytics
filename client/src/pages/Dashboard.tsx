@@ -4,6 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Progress } from "@/components/ui/progress";
 import { Package, CheckCircle, Clock, Percent, TrendingUp, Users } from "lucide-react";
 import { Link } from "wouter";
+import ElfiCharacter from "@/components/ElfiCharacter";
 
 export default function Dashboard() {
   const statusCards = [
@@ -58,9 +59,12 @@ export default function Dashboard() {
     <div>
       <div className="mb-8">
         <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-3xl font-bold text-slate-900">검증 현황 대시보드</h2>
-            <p className="text-slate-600 mt-1">전체 제품 데이터 검증 진행 상황을 한눈에 확인하세요</p>
+          <div className="flex items-center space-x-4">
+            <div>
+              <h2 className="text-3xl font-bold text-slate-900">검증 현황 대시보드</h2>
+              <p className="text-slate-600 mt-1">전체 제품 데이터 검증 진행 상황을 한눈에 확인하세요</p>
+            </div>
+            <ElfiCharacter variant="1" size="large" className="animate-bounce" />
           </div>
           <div className="flex space-x-3">
             <Link href="/category">

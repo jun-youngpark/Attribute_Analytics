@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { Search, Filter, CheckSquare } from "lucide-react";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
+import ElfiCharacter from "@/components/ElfiCharacter";
 
 export default function CategoryVerification() {
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -65,19 +66,20 @@ export default function CategoryVerification() {
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
-              <span className="text-sm font-medium text-gray-700">
-                배치: <span className="text-blue-600 font-bold">{totalItems}</span>개 항목
+              <span className="text-sm font-medium text-slate-700">
+                배치: <span className="text-red-500 font-bold">{totalItems}</span>개 항목
               </span>
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-sm font-medium text-slate-700">
                 완료: <span className="text-green-600 font-bold">{completedItems}</span>개
               </span>
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-sm font-medium text-slate-700">
                 남은 항목: <span className="text-orange-600 font-bold">{remainingItems}</span>개
               </span>
+              <ElfiCharacter variant="2" size="medium" className="ml-4" />
             </div>
             <div className="flex items-center space-x-2">
               <Progress value={progressPercentage} className="w-48 h-2" />
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-sm font-medium text-slate-700">
                 {progressPercentage.toFixed(0)}%
               </span>
             </div>

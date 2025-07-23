@@ -5,6 +5,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import ElfiCharacter from "@/components/ElfiCharacter";
 
 interface AttributeOption {
   id: string;
@@ -131,26 +132,27 @@ export default function AttributeVerification() {
 
       {/* Product Info */}
       <Card className="mb-6">
-        <CardHeader>
+        <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>제품 정보</CardTitle>
+          <ElfiCharacter variant="3" size="medium" />
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="text-sm text-gray-600">제품명</label>
-              <p className="font-medium text-gray-900">{productInfo.name}</p>
+              <label className="text-sm text-slate-600">제품명</label>
+              <p className="font-medium text-slate-900">{productInfo.name}</p>
             </div>
             <div>
-              <label className="text-sm text-gray-600">제품코드</label>
-              <p className="font-medium text-gray-900">{productInfo.code}</p>
+              <label className="text-sm text-slate-600">제품코드</label>
+              <p className="font-medium text-slate-900">{productInfo.code}</p>
             </div>
             <div>
-              <label className="text-sm text-gray-600">회사</label>
-              <p className="font-medium text-gray-900">{productInfo.company}</p>
+              <label className="text-sm text-slate-600">회사</label>
+              <p className="font-medium text-slate-900">{productInfo.company}</p>
             </div>
             <div>
-              <label className="text-sm text-gray-600">카테고리</label>
-              <p className="font-medium text-gray-900">{productInfo.category}</p>
+              <label className="text-sm text-slate-600">카테고리</label>
+              <p className="font-medium text-slate-900">{productInfo.category}</p>
             </div>
           </div>
         </CardContent>
