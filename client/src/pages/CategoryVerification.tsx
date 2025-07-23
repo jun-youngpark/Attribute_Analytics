@@ -1,11 +1,9 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
-import { Search, Filter, CheckSquare } from "lucide-react";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +11,6 @@ import { cn } from "@/lib/utils";
 export default function CategoryVerification() {
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
   const [selectAll, setSelectAll] = useState(false);
-  const [searchTerm, setSearchTerm] = useState("");
   const [modifiedCategories, setModifiedCategories] = useState<Set<number>>(new Set());
 
   const totalItems = 100;
@@ -21,9 +18,7 @@ export default function CategoryVerification() {
   const remainingItems = 999;
   const progressPercentage = (completedItems / (completedItems + remainingItems)) * 100;
 
-  const filteredProducts = sampleProducts.filter(product =>
-    product.productName.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredProducts = sampleProducts;
 
   const handleSelectAll = () => {
     if (selectAll) {
@@ -57,80 +52,24 @@ export default function CategoryVerification() {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-3xl font-bold text-slate-900">카테고리 검증</h2>
-        <p className="text-slate-600">AI가 추천한 제품 카테고리를 검토하고 수정하세요</p>
+        <h2 className="text-3xl font-bold text-slate-900">카테고리 분류 검수</h2>
       </div>
 
-      {/* Progress Tracker */}
-      <Card className="mb-6">
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-6">
-              <span className="text-sm font-medium text-slate-700">
-                배치: <span className="text-[#009BFA] font-bold">{totalItems}</span>개 항목
-              </span>
-              <span className="text-sm font-medium text-slate-700">
-                완료: <span className="text-green-600 font-bold">{completedItems}</span>개
-              </span>
-              <span className="text-sm font-medium text-slate-700">
-                남은 항목: <span className="text-orange-600 font-bold">{remainingItems}</span>개
-              </span>
-
-            </div>
-            <div className="flex items-center space-x-2">
-              <Progress value={progressPercentage} className="w-48 h-2" />
-              <span className="text-sm font-medium text-slate-700">
-                {progressPercentage.toFixed(0)}%
-              </span>
-            </div>
+      {/* Data Section with Progress */}
+      <div className="mb-6">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-xl font-bold text-slate-900">카테고리 분류 검토</h3>
+          <div className="flex items-center space-x-6">
+            <span className="text-sm font-medium text-slate-700">
+              검토 대기: <span className="text-[#009BFA] font-bold">{remainingItems}</span>개
+            </span>
+            <span className="text-sm font-medium text-slate-700">
+              완료: <span className="text-green-600 font-bold">{completedItems}</span>개 (25.01.23 기준)
+            </span>
           </div>
-        </CardContent>
-      </Card>
-
-      {/* Search and Actions */}
-      <Card className="mb-6">
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <Input
-                  type="text"
-                  placeholder="제품명으로 검색..."
-                  className="pl-10 w-64"
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                />
-              </div>
-              <Button variant="ghost" style={{ color: '#009BFA' }} className="hover:opacity-80">
-                <Filter className="mr-1 h-4 w-4" />
-                필터
-              </Button>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Button
-                variant="ghost"
-                onClick={handleSelectAll}
-                style={{ color: '#009BFA' }}
-                className="hover:opacity-80"
-              >
-                <CheckSquare className="mr-1 h-4 w-4" />
-                전체 선택
-              </Button>
-              <Button
-                disabled={selectedItems.size === 0}
-                style={{ backgroundColor: '#009BFA' }}
-                className="hover:opacity-90 disabled:bg-slate-300 text-white"
-              >
-                선택 항목 승인
-              </Button>
-              <Button variant="secondary" className="bg-slate-200 hover:bg-slate-300 text-slate-700">
-                종료
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+        </div>
+        <Progress value={progressPercentage} className="w-full h-2" />
+      </div>
 
       {/* Data Table */}
       <Card>
