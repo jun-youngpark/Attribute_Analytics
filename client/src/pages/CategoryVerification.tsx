@@ -79,8 +79,8 @@ export default function CategoryVerification() {
   return (
     <div>
       {/* Data Section with Progress */}
-      <div className="mb-6">
-        <div className="flex items-center justify-between mb-4">
+      <div className="mb-6" style={{ marginTop: '24px' }}>
+        <div className="flex items-center justify-between mb-4" style={{ marginBottom: '16px' }}>
           <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
           
           <div className="flex items-center space-x-4 text-sm font-medium text-slate-700">
