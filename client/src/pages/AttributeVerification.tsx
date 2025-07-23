@@ -5,6 +5,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AIConfidenceTooltip, AttributeComparisonTooltip, ProgressTooltip } from "@/components/HelpTooltip";
 
 
 interface AttributeOption {
@@ -114,9 +115,12 @@ export default function AttributeVerification() {
               <span className="text-sm font-medium text-gray-700">
                 현재 제품: <span className="text-[#009BFA] font-bold">{currentProduct}</span> / <span className="text-gray-600">{totalProducts}</span>
               </span>
-              <span className="text-sm font-medium text-gray-700">
-                진행률: <span className="text-green-600 font-bold">{progressPercentage.toFixed(0)}%</span>
-              </span>
+              <div className="flex items-center space-x-2">
+                <span className="text-sm font-medium text-gray-700">
+                  진행률: <span className="text-green-600 font-bold">{progressPercentage.toFixed(0)}%</span>
+                </span>
+                <ProgressTooltip completed={currentProduct - 1} total={totalProducts} />
+              </div>
             </div>
             <div className="flex items-center space-x-2">
               <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
@@ -162,7 +166,10 @@ export default function AttributeVerification() {
         {attributes.map((attribute, attributeIndex) => (
           <Card key={attributeIndex}>
             <CardHeader>
-              <CardTitle>{attribute.name}</CardTitle>
+              <div className="flex items-center justify-between">
+                <CardTitle>{attribute.name}</CardTitle>
+                <AttributeComparisonTooltip />
+              </div>
             </CardHeader>
             <CardContent>
               <RadioGroup
@@ -199,9 +206,14 @@ export default function AttributeVerification() {
                         <RadioGroupItem value={option.id} id={option.id} />
                       </div>
                       <p className="text-lg font-semibold text-gray-900">{option.value}</p>
-                      <p className="text-sm text-gray-600">
-                        {option.confidence ? `신뢰도: ${option.confidence}%` : "기존 데이터"}
-                      </p>
+                      <div className="flex items-center space-x-2">
+                        <p className="text-sm text-gray-600">
+                          {option.confidence ? `신뢰도: ${option.confidence}%` : "기존 데이터"}
+                        </p>
+                        {option.confidence && (
+                          <AIConfidenceTooltip confidence={option.confidence} />
+                        )}
+                      </div>
                     </Label>
                   </div>
                 ))}
