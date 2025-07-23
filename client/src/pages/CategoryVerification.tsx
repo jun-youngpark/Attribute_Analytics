@@ -53,23 +53,24 @@ export default function CategoryVerification() {
     <div>
       {/* Data Section with Progress */}
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-slate-900 mb-4">카테고리 분류 검토</h2>
-        
-        <div className="flex items-center space-x-6 mb-3">
-          <span className="text-base font-medium text-slate-700">
-            검토 대기: <span className="text-[#009BFA] font-bold">{remainingItems}</span>개
-          </span>
-          <span className="text-base font-medium text-slate-700">
-            완료: <span className="text-green-600 font-bold">{completedItems}</span>개 
-            <span className="text-sm text-gray-500 ml-1">(25.01.23 기준)</span>
-          </span>
-        </div>
-        
-        <div className="flex items-center space-x-3">
-          <Progress value={progressPercentage} className="flex-1 h-2" />
-          <span className="text-sm font-medium text-slate-700 min-w-max">
-            {progressPercentage.toFixed(0)}%
-          </span>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-2xl font-bold text-slate-900">카테고리 분류 검토</h2>
+          
+          <div className="flex items-center space-x-4 text-sm font-medium text-slate-700">
+            <span>
+              검토 진행 현황 : <span className="text-[#009BFA] font-bold">{completedItems}</span> / {completedItems + remainingItems}
+            </span>
+            <span className="text-gray-400">|</span>
+            <div className="flex items-center space-x-2">
+              <span>진행률 : <span className="text-[#009BFA] font-bold">{progressPercentage.toFixed(0)}%</span></span>
+              <div className="w-20 h-1 bg-gray-200 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-[#009BFA] rounded-full transition-all duration-300"
+                  style={{ width: `${progressPercentage}%` }}
+                ></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
