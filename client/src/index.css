@@ -25,12 +25,12 @@
   --radius: 0.5rem;
   
   /* L.POINT Brand Colors */
-  --lpoint-blue: hsl(215, 98%, 39%);
-  --lpoint-blue-light: hsl(215, 98%, 49%);
-  --lpoint-blue-dark: hsl(215, 98%, 29%);
-  --lpoint-blue-50: hsl(215, 100%, 97%);
-  --lpoint-blue-100: hsl(215, 96%, 91%);
-  --lpoint-blue-500: hsl(215, 98%, 39%);
+  --lpoint-blue: hsl(197, 71%, 73%);
+  --lpoint-blue-light: hsl(197, 71%, 83%);
+  --lpoint-blue-dark: hsl(197, 71%, 63%);
+  --lpoint-blue-50: hsl(197, 100%, 97%);
+  --lpoint-blue-100: hsl(197, 96%, 91%);
+  --lpoint-blue-500: hsl(197, 71%, 73%);
   --lpoint-gray-50: hsl(216, 12%, 98%);
   --lpoint-gray-100: hsl(216, 12%, 96%);
   --lpoint-gray-200: hsl(214, 32%, 91%);

@@ -1,6 +1,7 @@
 import { Link, useLocation } from "wouter";
-import { LogOut, BarChart3, CheckSquare, Settings, Search } from "lucide-react";
+import { LogOut, BarChart3, CheckSquare, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
+import LenspectLogo from "./LenspectLogo";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -22,16 +23,9 @@ export default function Layout({ children }: LayoutProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <div className="flex-shrink-0 flex items-center space-x-3">
-                <div className="w-9 h-9 lenspect-brand-gradient rounded-lg flex items-center justify-center shadow-sm">
-                  <Search className="text-white h-5 w-5" />
-                </div>
-                <div>
-                  <h1 className="text-xl font-bold text-slate-800">
-                    Lenspect
-                  </h1>
-                  <p className="text-xs text-slate-500 -mt-1">AI 제품 데이터 검증</p>
-                </div>
+              <div className="flex-shrink-0">
+                <LenspectLogo size="lg" showText={true} />
+                <p className="text-xs text-slate-500 ml-12 -mt-1">AI 제품 데이터 검증</p>
               </div>
             </div>
             <div className="flex space-x-1">

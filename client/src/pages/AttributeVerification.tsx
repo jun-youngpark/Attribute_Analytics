@@ -5,6 +5,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import ElfiCharacter from "@/components/ElfiCharacter";
 
 interface AttributeOption {
   id: string;
@@ -230,6 +231,52 @@ export default function AttributeVerification() {
           </div>
         </CardContent>
       </Card>
+
+      {/* 검증 완료 시 ELFI 캐릭터 */}
+      {currentProduct >= totalProducts && (
+        <Card className="mt-6 bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">
+                  모든 제품 속성 검증이 완료되었습니다! 🎉
+                </h3>
+                <p className="text-slate-600">
+                  총 {totalProducts}개 제품의 속성 검증 작업을 성공적으로 마쳤습니다.
+                </p>
+              </div>
+              <ElfiCharacter 
+                message="고생하셨습니다! 모든 검증이 완료되었어요 ✨" 
+                type="success"
+                size="lg"
+              />
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* 진행 중일 때 ELFI 도움말 */}
+      {currentProduct < totalProducts && currentProduct % 5 === 0 && (
+        <Card className="mt-6 bg-gradient-to-r from-sky-50 to-blue-50 border-sky-200">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">
+                  속성 검증 팁
+                </h3>
+                <p className="text-slate-600">
+                  AI 추천값과 기존 DB 값 중 더 정확한 것을 선택하세요. 신뢰도가 높을수록 AI 추천값이 정확할 가능성이 높습니다.
+                </p>
+              </div>
+              <ElfiCharacter 
+                message="AI 추천값을 확인해보세요!" 
+                type="working"
+                size="md"
+              />
+            </div>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }

@@ -1,0 +1,64 @@
+📌 Project Name: Lenspect
+
+📌 Service Name & Branding:
+✅ **Service Name**: Lenspect  
+A combination of “L” (from Lotte) and “Inspect”, representing an AI-powered platform for classifying and verifying product data.
+
+✅ **Logo**:
+- Please create a simple logo for “Lenspect”
+- Clean, modern, corporate style
+- Use L.POINT blue as the primary color
+- You may incorporate a minimal icon (e.g. magnifier, check mark, etc.)
+
+---
+
+📌 Main Color Theme:
+- Use the **L.POINT signature blue** (엘피 캐릭터의 하늘색) as the primary color
+- Apply this consistently across headers, buttons, highlights, and active elements
+- Color references are available directly in the Figma file
+
+---
+
+📌 Character Integration – ELFI (엘피):
+- Please incorporate **ELFI, the rabbit character**, into the UI to bring brand identity and friendliness to the platform
+- Examples of use:
+  - Empty state illustrations
+  - Success / completion screens
+  - Friendly tooltips or banners
+  - Dashboard highlights
+
+- Do **not upload any new image assets manually**.  
+  Instead, use the ELFI character components provided in the Figma design.
+
+✅ **Figma frame with ELFI characters**:  
+👉 https://www.figma.com/design/AeVHXYaAt5mgy80XtAFTkz/-25-%EC%9B%8C%ED%81%AC%EC%83%B5?node-id=72-1388&t=ivFXKRViY2fWcu9W-1  
+(You can copy illustrations or icons directly from this frame.)
+
+---
+
+📌 Navigation Update:
+- **Remove the "Main Home Page"**
+- The Unified Dashboard becomes the default landing page after login
+
+---
+
+📌 Figma Design Reference (UI + Branding):  
+👉 https://www.figma.com/design/AeVHXYaAt5mgy80XtAFTkz/-25-%EC%9B%8C%ED%81%AC%EC%83%B5?node-id=70-161&t=FzZlE5L8Y2U5HDpm-1  
+(Contains layout, UI components, design system, and visual direction)
+
+---
+
+📌 Additional Materials:
+✅ Sample data structure (JSON), verification status values, and UI page details are already provided above in previous instructions.
+
+---
+
+📌 Design Flexibility:
+You are free to propose or implement **UI improvements** or layout adjustments to enhance usability, accessibility, or consistency with the Lotte/L.POINT brand identity.
+
+---
+
+📌 Interaction Language:
+Please respond in **Korean only** from now on.  
+All UI must also be in **Korean**.
+

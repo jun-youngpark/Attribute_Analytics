@@ -8,6 +8,7 @@ import { Progress } from "@/components/ui/progress";
 import { Search, Filter, CheckSquare } from "lucide-react";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
+import ElfiCharacter from "@/components/ElfiCharacter";
 
 export default function CategoryVerification() {
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -220,6 +221,50 @@ export default function CategoryVerification() {
           </table>
         </div>
       </Card>
+
+      {/* 검증 완료 시 ELFI 캐릭터 */}
+      {selectedItems.size > 0 && (
+        <Card className="mt-6 bg-gradient-to-r from-sky-50 to-blue-50 border-sky-200">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">
+                  {selectedItems.size}개 항목이 선택되었습니다
+                </h3>
+                <p className="text-slate-600">
+                  선택된 항목의 카테고리 검증을 완료하시겠습니까?
+                </p>
+                <div className="mt-4 space-x-3">
+                  <Button className="bg-sky-500 hover:bg-sky-600 text-white">
+                    일괄 승인
+                  </Button>
+                  <Button variant="outline" className="border-sky-300 text-sky-700 hover:bg-sky-50">
+                    개별 검토
+                  </Button>
+                </div>
+              </div>
+              <ElfiCharacter 
+                message="선택하신 항목들을 검증해드릴게요!" 
+                type="working"
+                size="md"
+              />
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {/* 빈 상태일 때 ELFI 캐릭터 */}
+      {filteredProducts.length === 0 && (
+        <Card className="mt-6">
+          <CardContent className="p-12 text-center">
+            <ElfiCharacter 
+              message="검색 결과가 없습니다. 다른 검색어를 시도해보세요!" 
+              type="empty"
+              size="lg"
+            />
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
