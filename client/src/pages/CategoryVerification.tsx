@@ -17,6 +17,7 @@ export default function CategoryVerification() {
   const [modifiedCategories, setModifiedCategories] = useState<Set<number>>(new Set());
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [categorySelections, setCategorySelections] = useState<{[key: number]: string}>({});
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
@@ -51,6 +52,10 @@ export default function CategoryVerification() {
   };
 
   const handleCategoryChange = (index: number, value: string) => {
+    const newSelections = { ...categorySelections };
+    newSelections[index] = value;
+    setCategorySelections(newSelections);
+    
     const newModified = new Set(modifiedCategories);
     newModified.add(index);
     setModifiedCategories(newModified);
@@ -79,9 +84,8 @@ export default function CategoryVerification() {
     // 다음 페이지로 이동
     if (currentPage < totalPages) {
       setCurrentPage(currentPage + 1);
-      setSelectedItems(new Set());
-      setSelectAll(false);
-      setModifiedCategories(new Set());
+      // 페이지 상단으로 부드럽게 스크롤
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       toast({
         title: "완료",
@@ -89,6 +93,22 @@ export default function CategoryVerification() {
       });
     }
   };
+
+  // 페이지가 변경되거나 초기 로드 시 기본값 설정
+  useEffect(() => {
+    // 모든 아이템을 기본 선택
+    const allIndices = filteredProducts.map((_, index) => index);
+    setSelectedItems(new Set(allIndices));
+    setSelectAll(true);
+    
+    // AI 추천 카테고리를 기본값으로 설정
+    const defaultSelections: {[key: number]: string} = {};
+    filteredProducts.forEach((product, index) => {
+      defaultSelections[index] = product.aiSuggestedCategory;
+    });
+    setCategorySelections(defaultSelections);
+    setModifiedCategories(new Set());
+  }, [currentPage, filteredProducts.length]);
 
   useEffect(() => {
     setSelectAll(selectedItems.size === filteredProducts.length && filteredProducts.length > 0);
@@ -193,15 +213,21 @@ export default function CategoryVerification() {
                   </td>
                   <td className="px-4 py-4 whitespace-nowrap">
                     <Select
-                      defaultValue={product.aiSuggestedCategory}
+                      value={categorySelections[index] || product.aiSuggestedCategory}
                       onValueChange={(value) => handleCategoryChange(index, value)}
                     >
                       <SelectTrigger className="text-sm border border-gray-300 rounded-md bg-white hover:bg-gray-50 transition-colors">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent className="max-h-60 overflow-y-auto">
-                        <SelectItem value={product.aiSuggestedCategory} className="cursor-pointer hover:bg-gray-50 py-2">
-                          {product.aiSuggestedCategory}
+                        <SelectItem 
+                          value={product.aiSuggestedCategory} 
+                          className="cursor-pointer hover:bg-blue-50 py-2 bg-blue-50 border-l-4 border-l-[#009BFA] font-medium text-[#009BFA]"
+                        >
+                          <span className="flex items-center">
+                            <span className="w-2 h-2 bg-[#009BFA] rounded-full mr-2"></span>
+                            {product.aiSuggestedCategory}
+                          </span>
                         </SelectItem>
                         <SelectItem value={product.originalCategory} className="cursor-pointer hover:bg-gray-50 py-2">
                           {product.originalCategory}
