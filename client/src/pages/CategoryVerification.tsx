@@ -75,7 +75,7 @@ export default function CategoryVerification() {
 
       {/* Data Table */}
       <Card>
-        <div className="overflow-x-auto max-h-96">
+        <div className="overflow-x-auto" style={{ maxHeight: '600px' }}>
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-[#E3EDFB] sticky top-0">
               <tr>
@@ -176,10 +176,10 @@ export default function CategoryVerification() {
                         type="checkbox"
                         checked={selectedItems.has(index)}
                         onChange={(e) => handleItemSelect(index, e.target.checked)}
-                        className="w-4 h-4 text-[#009BFA] bg-white border-2 border-gray-300 rounded-sm focus:ring-2 focus:ring-[#009BFA] focus:ring-opacity-50 transition-all duration-200 ease-in-out appearance-none checked:bg-[#009BFA] checked:border-[#009BFA] hover:border-gray-400 cursor-pointer"
+                        className="w-6 h-4 text-[#009BFA] bg-white border-2 border-gray-300 rounded-full focus:ring-2 focus:ring-[#009BFA] focus:ring-opacity-50 transition-all duration-200 ease-in-out appearance-none checked:bg-[#009BFA] checked:border-[#009BFA] hover:border-gray-400 cursor-pointer"
                       />
                       {selectedItems.has(index) && (
-                        <svg className="absolute top-0.5 left-0.5 w-3 h-3 text-white pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="absolute top-0.5 left-1.5 w-3 h-3 text-white pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
                       )}
@@ -189,6 +189,16 @@ export default function CategoryVerification() {
               ))}
             </tbody>
           </table>
+        </div>
+        
+        {/* Footer Action Buttons */}
+        <div className="flex justify-end space-x-3 p-4 border-t border-gray-200 bg-white">
+          <button className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors">
+            취소
+          </button>
+          <button className="px-4 py-2 text-sm font-medium text-white bg-[#009BFA] border border-transparent rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors">
+            검토 저장
+          </button>
         </div>
       </Card>
     </div>
