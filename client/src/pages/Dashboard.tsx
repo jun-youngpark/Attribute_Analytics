@@ -66,12 +66,12 @@ export default function Dashboard() {
           </div>
           <div className="flex space-x-3">
             <Link href="/category">
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Button className="lpoint-primary-bg hover:bg-[#0080D1] text-white">
                 카테고리 검증 시작
               </Button>
             </Link>
             <Link href="/attribute">
-              <Button variant="outline" className="border-blue-300 text-blue-600 hover:bg-blue-50">
+              <Button variant="outline" className="border-[#009BFA] lpoint-primary-text hover:lpoint-secondary-bg">
                 속성 검증 시작
               </Button>
             </Link>
@@ -82,7 +82,7 @@ export default function Dashboard() {
       {/* Status Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
         {statusCards.map((card, index) => (
-          <Card key={index} className={`${card.borderColor} border-l-4`}>
+          <Card key={index} className={`${card.borderColor} border-l-4 lpoint-secondary-bg`}>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
@@ -193,7 +193,7 @@ export default function Dashboard() {
               </SelectContent>
             </Select>
             
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+            <Button className="lpoint-primary-bg hover:bg-[#0080D1] text-white">
               필터 적용
             </Button>
           </div>
@@ -201,7 +201,7 @@ export default function Dashboard() {
       </Card>
 
       {/* ELFI 캐릭터 환영 메시지 */}
-      <Card className="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+      <Card className="mt-8 lpoint-secondary-bg border-[#009BFA]">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>

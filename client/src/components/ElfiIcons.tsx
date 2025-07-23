@@ -41,24 +41,24 @@ export const ElfiLogin = ({ className = "", size = 24 }: ElfiIconProps) => (
     className={className}
   >
     {/* 로그인 상태 ELFI */}
-    <circle cx="12" cy="12" r="10" fill="#E5F3FF" stroke="#4A90E2" strokeWidth="1.5"/>
+    <circle cx="12" cy="12" r="10" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1.5"/>
     
     {/* 토끼 귀 */}
-    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#E5F3FF" stroke="#4A90E2" strokeWidth="1"/>
-    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#E5F3FF" stroke="#4A90E2" strokeWidth="1"/>
+    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1"/>
+    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1"/>
     
     {/* 반가운 눈 */}
-    <path d="M 8.5 9.5 Q 9.5 8.5 10.5 9.5" stroke="#4A90E2" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
-    <path d="M 13.5 9.5 Q 14.5 8.5 15.5 9.5" stroke="#4A90E2" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M 8.5 9.5 Q 9.5 8.5 10.5 9.5" stroke="#009BFA" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M 13.5 9.5 Q 14.5 8.5 15.5 9.5" stroke="#009BFA" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
     
     {/* 코 */}
     <ellipse cx="12" cy="12" rx="0.8" ry="0.6" fill="#FF6B6B"/>
     
     {/* 미소 */}
-    <path d="M 10 14 Q 12 15.5 14 14" stroke="#4A90E2" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M 10 14 Q 12 15.5 14 14" stroke="#009BFA" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
     
     {/* 로그인 표시 */}
-    <circle cx="18" cy="6" r="3" fill="#4A90E2"/>
+    <circle cx="18" cy="6" r="3" fill="#009BFA"/>
     <path d="M 16.5 6 L 17.5 6 L 17.5 5 L 19.5 6.5 L 17.5 8 L 17.5 7 L 16.5 7 Z" fill="white"/>
   </svg>
 );
@@ -71,24 +71,24 @@ export const ElfiSettings = ({ className = "", size = 24 }: ElfiIconProps) => (
     className={className}
   >
     {/* 설정 상태 ELFI */}
-    <circle cx="12" cy="12" r="10" fill="#F0F9FF" stroke="#0EA5E9" strokeWidth="1.5"/>
+    <circle cx="12" cy="12" r="10" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1.5"/>
     
     {/* 토끼 귀 */}
-    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#F0F9FF" stroke="#0EA5E9" strokeWidth="1"/>
-    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#F0F9FF" stroke="#0EA5E9" strokeWidth="1"/>
+    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1"/>
+    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1"/>
     
     {/* 집중하는 눈 */}
-    <circle cx="9.5" cy="10" r="1" fill="#0EA5E9"/>
-    <circle cx="14.5" cy="10" r="1" fill="#0EA5E9"/>
+    <circle cx="9.5" cy="10" r="1" fill="#009BFA"/>
+    <circle cx="14.5" cy="10" r="1" fill="#009BFA"/>
     
     {/* 코 */}
     <ellipse cx="12" cy="12" rx="0.8" ry="0.6" fill="#FF6B6B"/>
     
     {/* 진지한 입 */}
-    <line x1="10.5" y1="14" x2="13.5" y2="14" stroke="#0EA5E9" strokeWidth="1.2" strokeLinecap="round"/>
+    <line x1="10.5" y1="14" x2="13.5" y2="14" stroke="#009BFA" strokeWidth="1.2" strokeLinecap="round"/>
     
     {/* 설정 기어 */}
-    <circle cx="18" cy="6" r="3" fill="#0EA5E9"/>
+    <circle cx="18" cy="6" r="3" fill="#009BFA"/>
     <circle cx="18" cy="6" r="1.5" fill="none" stroke="white" strokeWidth="1"/>
     <circle cx="18" cy="6" r="0.5" fill="white"/>
   </svg>
@@ -102,15 +102,15 @@ export const ElfiInfo = ({ className = "", size = 24 }: ElfiIconProps) => (
     className={className}
   >
     {/* 정보 상태 ELFI */}
-    <circle cx="12" cy="12" r="10" fill="#F0FDF4" stroke="#22C55E" strokeWidth="1.5"/>
+    <circle cx="12" cy="12" r="10" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1.5"/>
     
     {/* 토끼 귀 */}
-    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#F0FDF4" stroke="#22C55E" strokeWidth="1"/>
-    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#F0FDF4" stroke="#22C55E" strokeWidth="1"/>
+    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1"/>
+    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1"/>
     
     {/* 친근한 눈 */}
-    <circle cx="9.5" cy="10" r="1" fill="#22C55E"/>
-    <circle cx="14.5" cy="10" r="1" fill="#22C55E"/>
+    <circle cx="9.5" cy="10" r="1" fill="#009BFA"/>
+    <circle cx="14.5" cy="10" r="1" fill="#009BFA"/>
     <circle cx="9.8" cy="9.7" r="0.3" fill="white"/>
     <circle cx="14.8" cy="9.7" r="0.3" fill="white"/>
     
@@ -118,10 +118,10 @@ export const ElfiInfo = ({ className = "", size = 24 }: ElfiIconProps) => (
     <ellipse cx="12" cy="12" rx="0.8" ry="0.6" fill="#FF6B6B"/>
     
     {/* 살짝 미소 */}
-    <path d="M 10.5 14 Q 12 14.8 13.5 14" stroke="#22C55E" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M 10.5 14 Q 12 14.8 13.5 14" stroke="#009BFA" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
     
     {/* 정보 표시 */}
-    <circle cx="18" cy="6" r="3" fill="#22C55E"/>
+    <circle cx="18" cy="6" r="3" fill="#009BFA"/>
     <circle cx="18" cy="5" r="0.5" fill="white"/>
     <line x1="18" y1="6.2" x2="18" y2="7.8" stroke="white" strokeWidth="1.2" strokeLinecap="round"/>
   </svg>
@@ -135,21 +135,21 @@ export const ElfiSuccess = ({ className = "", size = 24 }: ElfiIconProps) => (
     className={className}
   >
     {/* 성공 상태 ELFI */}
-    <circle cx="12" cy="12" r="10" fill="#F0FDF4" stroke="#22C55E" strokeWidth="1.5"/>
+    <circle cx="12" cy="12" r="10" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1.5"/>
     
     {/* 토끼 귀 */}
-    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#F0FDF4" stroke="#22C55E" strokeWidth="1"/>
-    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#F0FDF4" stroke="#22C55E" strokeWidth="1"/>
+    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1"/>
+    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#E3EDFB" stroke="#009BFA" strokeWidth="1"/>
     
     {/* 기쁜 눈 */}
-    <path d="M 8.5 9 Q 9.5 8 10.5 9" stroke="#22C55E" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
-    <path d="M 13.5 9 Q 14.5 8 15.5 9" stroke="#22C55E" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M 8.5 9 Q 9.5 8 10.5 9" stroke="#009BFA" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M 13.5 9 Q 14.5 8 15.5 9" stroke="#009BFA" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
     
     {/* 코 */}
     <ellipse cx="12" cy="11.5" rx="0.8" ry="0.6" fill="#FF6B6B"/>
     
     {/* 큰 미소 */}
-    <path d="M 9.5 13.5 Q 12 16 14.5 13.5" stroke="#22C55E" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M 9.5 13.5 Q 12 16 14.5 13.5" stroke="#009BFA" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
     
     {/* 성공 체크 */}
     <circle cx="18" cy="6" r="3" fill="#22C55E"/>

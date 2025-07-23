@@ -23,8 +23,8 @@ export default function LenspectLogo({ className = "", size = "md", showText = t
           viewBox="0 0 32 32" 
           className="drop-shadow-sm"
         >
-          {/* 메인 서클 - L.POINT 하늘색 */}
-          <circle cx="16" cy="16" r="14" fill="#87CEEB" stroke="#4A90E2" strokeWidth="2"/>
+          {/* 메인 서클 - L.POINT 색상 */}
+          <circle cx="16" cy="16" r="14" fill="#009BFA" stroke="#0080D1" strokeWidth="2"/>
           
           {/* L 글자 */}
           <path d="M 10 8 L 10 22 L 18 22 M 10 20 L 16 20" 
@@ -46,7 +46,7 @@ export default function LenspectLogo({ className = "", size = "md", showText = t
       </div>
       
       {showText && (
-        <span className={`font-bold text-sky-600 ${text}`}>
+        <span className={`font-bold lpoint-primary-text ${text}`}>
           Lenspect
         </span>
       )}

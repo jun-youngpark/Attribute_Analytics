@@ -121,7 +121,7 @@ export default function CategoryVerification() {
               </Button>
               <Button
                 disabled={selectedItems.size === 0}
-                className="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white"
+                className="lpoint-primary-bg hover:bg-[#0080D1] disabled:bg-slate-300 text-white"
               >
                 선택 항목 승인
               </Button>
@@ -239,10 +239,10 @@ export default function CategoryVerification() {
                   선택된 항목의 카테고리 검증을 완료하시겠습니까?
                 </p>
                 <div className="mt-4 space-x-3">
-                  <Button className="bg-sky-500 hover:bg-sky-600 text-white">
+                  <Button className="lpoint-primary-bg hover:bg-[#0080D1] text-white">
                     일괄 승인
                   </Button>
-                  <Button variant="outline" className="border-sky-300 text-sky-700 hover:bg-sky-50">
+                  <Button variant="outline" className="border-[#009BFA] lpoint-primary-text hover:lpoint-secondary-bg">
                     개별 검토
                   </Button>
                 </div>
