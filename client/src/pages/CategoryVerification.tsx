@@ -55,10 +55,15 @@ export default function CategoryVerification() {
   }, [selectedItems.size, filteredProducts.length]);
 
   return (
-    <div>
+    <div className="relative">
       <div className="mb-6">
         <h2 className="text-3xl font-bold text-slate-900">카테고리 검증</h2>
         <p className="text-slate-600">AI가 추천한 제품 카테고리를 검토하고 수정하세요</p>
+      </div>
+      
+      {/* ELFI positioned as static decoration in bottom-right corner */}
+      <div className="fixed bottom-8 right-8 z-10">
+        <ElfiCharacter variant="2" size="medium" />
       </div>
 
       {/* Progress Tracker */}
@@ -75,7 +80,7 @@ export default function CategoryVerification() {
               <span className="text-sm font-medium text-slate-700">
                 남은 항목: <span className="text-orange-600 font-bold">{remainingItems}</span>개
               </span>
-              <ElfiCharacter variant="2" size="medium" className="ml-4" />
+
             </div>
             <div className="flex items-center space-x-2">
               <Progress value={progressPercentage} className="w-48 h-2" />

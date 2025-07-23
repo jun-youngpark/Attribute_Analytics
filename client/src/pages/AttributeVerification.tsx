@@ -100,10 +100,15 @@ export default function AttributeVerification() {
   };
 
   return (
-    <div>
+    <div className="relative">
       <div className="mb-6">
         <h2 className="text-3xl font-bold text-slate-900">속성 검증</h2>
         <p className="text-slate-600">제품 속성값을 검토하고 올바른 값을 선택하세요</p>
+      </div>
+      
+      {/* ELFI positioned as static decoration floating beside content */}
+      <div className="fixed bottom-8 left-8 z-10">
+        <ElfiCharacter variant="3" size="medium" />
       </div>
 
       {/* Progress */}
@@ -132,9 +137,8 @@ export default function AttributeVerification() {
 
       {/* Product Info */}
       <Card className="mb-6">
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader>
           <CardTitle>제품 정보</CardTitle>
-          <ElfiCharacter variant="3" size="medium" />
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
