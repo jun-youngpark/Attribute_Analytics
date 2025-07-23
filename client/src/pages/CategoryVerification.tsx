@@ -67,7 +67,7 @@ export default function CategoryVerification() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
               <span className="text-sm font-medium text-slate-700">
-                배치: <span className="text-red-500 font-bold">{totalItems}</span>개 항목
+                배치: <span className="text-[#009BFA] font-bold">{totalItems}</span>개 항목
               </span>
               <span className="text-sm font-medium text-slate-700">
                 완료: <span className="text-green-600 font-bold">{completedItems}</span>개
@@ -102,7 +102,7 @@ export default function CategoryVerification() {
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
-              <Button variant="ghost" className="text-red-500 hover:text-red-600">
+              <Button variant="ghost" style={{ color: '#009BFA' }} className="hover:opacity-80">
                 <Filter className="mr-1 h-4 w-4" />
                 필터
               </Button>
@@ -111,14 +111,16 @@ export default function CategoryVerification() {
               <Button
                 variant="ghost"
                 onClick={handleSelectAll}
-                className="text-red-500 hover:text-red-600"
+                style={{ color: '#009BFA' }}
+                className="hover:opacity-80"
               >
                 <CheckSquare className="mr-1 h-4 w-4" />
                 전체 선택
               </Button>
               <Button
                 disabled={selectedItems.size === 0}
-                className="bg-red-500 hover:bg-red-600 disabled:bg-slate-300 text-white"
+                style={{ backgroundColor: '#009BFA' }}
+                className="hover:opacity-90 disabled:bg-slate-300 text-white"
               >
                 선택 항목 승인
               </Button>

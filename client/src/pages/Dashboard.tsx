@@ -36,9 +36,9 @@ export default function Dashboard() {
       title: "완료율",
       value: "72.5%",
       icon: Percent,
-      color: "text-red-500",
-      bgColor: "bg-red-50",
-      borderColor: "border-red-200",
+      color: "text-[#009BFA]",
+      bgColor: "bg-blue-50",
+      borderColor: "border-blue-200",
     },
   ];
 
@@ -65,7 +65,7 @@ export default function Dashboard() {
           </div>
           <div className="flex space-x-3">
             <Link href="/category">
-              <Button className="bg-red-500 hover:bg-red-600 text-white">
+              <Button style={{ backgroundColor: '#009BFA' }} className="hover:opacity-90 text-white">
                 카테고리 검증 시작
               </Button>
             </Link>
@@ -102,7 +102,7 @@ export default function Dashboard() {
         <Card className="shadow-sm">
           <CardHeader className="pb-4">
             <CardTitle className="text-slate-800 flex items-center">
-              <TrendingUp className="h-5 w-5 mr-2 text-red-500" />
+              <TrendingUp className="h-5 w-5 mr-2 text-[#009BFA]" />
               카테고리별 진행률
             </CardTitle>
           </CardHeader>

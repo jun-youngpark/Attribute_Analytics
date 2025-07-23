@@ -112,7 +112,7 @@ export default function AttributeVerification() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
               <span className="text-sm font-medium text-gray-700">
-                현재 제품: <span className="text-blue-600 font-bold">{currentProduct}</span> / <span className="text-gray-600">{totalProducts}</span>
+                현재 제품: <span className="text-[#009BFA] font-bold">{currentProduct}</span> / <span className="text-gray-600">{totalProducts}</span>
               </span>
               <span className="text-sm font-medium text-gray-700">
                 진행률: <span className="text-green-600 font-bold">{progressPercentage.toFixed(0)}%</span>
@@ -122,7 +122,7 @@ export default function AttributeVerification() {
               <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
                 이전
               </Button>
-              <Button className="bg-red-500 hover:bg-red-600 text-white">
+              <Button style={{ backgroundColor: '#009BFA' }} className="hover:opacity-90 text-white">
                 다음
               </Button>
             </div>

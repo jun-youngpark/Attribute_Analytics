@@ -1,3 +1,5 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,7 +15,7 @@
   --card-foreground: hsl(217, 33%, 17%);
   --border: hsl(214, 32%, 91%);
   --input: hsl(214, 32%, 91%);
-  --primary: hsl(0, 86%, 59%);
+  --primary: hsl(206, 100%, 50%);
   --primary-foreground: hsl(0, 0%, 100%);
   --secondary: hsl(216, 12%, 96%);
   --secondary-foreground: hsl(217, 33%, 17%);
@@ -21,12 +23,12 @@
   --accent-foreground: hsl(217, 33%, 17%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(0, 86%, 59%);
+  --ring: hsl(206, 100%, 50%);
   --radius: 0.5rem;
   
-  /* Lotte/L.POINT Brand Colors */
-  --lotte-red: hsl(0, 86%, 59%);
-  --lotte-red-dark: hsl(0, 86%, 49%);
+  /* L.POINT Brand Colors */
+  --lpoint-blue: hsl(206, 100%, 50%);
+  --lpoint-blue-dark: hsl(206, 100%, 40%);
   --lotte-gray-50: hsl(216, 12%, 98%);
   --lotte-gray-100: hsl(216, 12%, 96%);
   --lotte-gray-200: hsl(214, 32%, 91%);
@@ -37,7 +39,6 @@
   --lotte-gray-700: hsl(215, 25%, 27%);
   --lotte-gray-800: hsl(217, 33%, 17%);
   --lotte-gray-900: hsl(217, 51%, 9%);
-  --lotte-blue: hsl(214, 95%, 93%);
   --lotte-green: hsl(142, 71%, 45%);
   --lotte-orange: hsl(32, 95%, 44%);
 }
@@ -77,7 +78,9 @@
 
 /* Custom styles for the platform */
 .tab-active {
-  @apply text-red-500 border-b-2 border-red-500 font-medium;
+  @apply border-b-2 font-medium;
+  color: #009BFA;
+  border-color: #009BFA;
 }
 
 .tab-inactive {
@@ -89,13 +92,14 @@
 }
 
 .attribute-card-selected-ai {
-  @apply border-red-500 bg-red-50;
+  border-color: #009BFA;
+  background-color: rgba(0, 155, 250, 0.05);
 }
 
 .attribute-card-selected-db {
   @apply border-green-500 bg-green-50;
 }
 
-.lotte-brand-gradient {
-  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+.lpoint-brand-gradient {
+  background: linear-gradient(135deg, #009BFA 0%, #0077CC 100%);
 }
