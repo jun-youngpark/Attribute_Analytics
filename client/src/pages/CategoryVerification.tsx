@@ -16,15 +16,20 @@ export default function CategoryVerification() {
   const [selectAll, setSelectAll] = useState(false);
   const [modifiedCategories, setModifiedCategories] = useState<Set<number>>(new Set());
   const [showCancelModal, setShowCancelModal] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  const totalItems = 100;
-  const completedItems = 100;
-  const remainingItems = 999;
-  const progressPercentage = (completedItems / (completedItems + remainingItems)) * 100;
+  const itemsPerPage = 20;
+  const totalItems = sampleProducts.length;
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const completedItems = (currentPage - 1) * itemsPerPage;
+  const remainingItems = totalItems - completedItems;
+  const progressPercentage = (completedItems / totalItems) * 100;
 
-  const filteredProducts = sampleProducts;
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const filteredProducts = sampleProducts.slice(startIndex, endIndex);
 
   const handleSelectAll = () => {
     if (selectAll) {
@@ -64,12 +69,25 @@ export default function CategoryVerification() {
     setShowCancelModal(false);
   };
 
-  const handleSave = () => {
+  const handleSaveAndNext = () => {
     // 검토 저장 로직 (API 호출 등)
     toast({
       title: "저장 완료",
-      description: "검토가 저장되었습니다.",
+      description: `페이지 ${currentPage} 검토가 저장되었습니다.`,
     });
+    
+    // 다음 페이지로 이동
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+      setSelectedItems(new Set());
+      setSelectAll(false);
+      setModifiedCategories(new Set());
+    } else {
+      toast({
+        title: "완료",
+        description: "모든 페이지 검토가 완료되었습니다.",
+      });
+    }
   };
 
   useEffect(() => {
@@ -104,7 +122,7 @@ export default function CategoryVerification() {
 
       {/* Data Table */}
       <Card>
-        <div className="overflow-x-auto" style={{ maxHeight: '600px' }}>
+        <div className="overflow-x-auto" style={{ maxHeight: '700px' }}>
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-[#E3EDFB] sticky top-0">
               <tr>
@@ -228,20 +246,25 @@ export default function CategoryVerification() {
           </table>
         </div>
         
-        {/* Footer Action Buttons */}
-        <div className="flex justify-end space-x-3 p-4 border-t border-gray-200 bg-white">
-          <button 
-            onClick={handleCancel}
-            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors"
-          >
-            취소
-          </button>
-          <button 
-            onClick={handleSave}
-            className="px-4 py-2 text-sm font-medium text-white bg-[#009BFA] border border-transparent rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors"
-          >
-            검토 저장
-          </button>
+        {/* Footer - Pagination and Action Buttons */}
+        <div className="flex justify-between items-center p-4 border-t border-gray-200 bg-white">
+          <div className="text-sm text-[#6B7280]">
+            페이지 {currentPage} / {totalPages}
+          </div>
+          <div className="flex space-x-3">
+            <button 
+              onClick={handleCancel}
+              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors"
+            >
+              취소
+            </button>
+            <button 
+              onClick={handleSaveAndNext}
+              className="px-4 py-2 text-sm font-medium text-white bg-[#009BFA] border border-transparent rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors"
+            >
+              검토 저장 및 다음 →
+            </button>
+          </div>
         </div>
       </Card>
 
