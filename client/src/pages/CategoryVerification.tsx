@@ -111,8 +111,8 @@ export default function CategoryVerification() {
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-16">
                   no
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-20">
-                  그룹사 구분
+                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-24 whitespace-nowrap">
+                  그룹사 분류
                 </th>
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-24">
                   상품 코드
