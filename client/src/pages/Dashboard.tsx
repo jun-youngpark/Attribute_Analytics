@@ -4,15 +4,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Progress } from "@/components/ui/progress";
 import { Package, CheckCircle, Clock, Percent, TrendingUp, Users } from "lucide-react";
 import { Link } from "wouter";
-import ElfiCharacter from "@/components/ElfiCharacter";
-import { ElfiInfo, ElfiSuccess, ElfiWarning } from "@/components/ElfiIcons";
 
 export default function Dashboard() {
   const statusCards = [
     {
       title: "전체 제품",
       value: "2,547",
-      icon: ElfiInfo,
+      icon: Package,
       color: "text-slate-700",
       bgColor: "bg-slate-50",
       borderColor: "border-slate-200",
@@ -20,7 +18,7 @@ export default function Dashboard() {
     {
       title: "검증 완료",
       value: "1,847",
-      icon: ElfiSuccess,
+      icon: CheckCircle,
       color: "text-green-600",
       bgColor: "bg-green-50",
       borderColor: "border-green-200",
@@ -28,7 +26,7 @@ export default function Dashboard() {
     {
       title: "검증 대기",
       value: "700",
-      icon: ElfiWarning,
+      icon: Clock,
       color: "text-orange-600",
       bgColor: "bg-orange-50",
       borderColor: "border-orange-200",
@@ -36,10 +34,10 @@ export default function Dashboard() {
     {
       title: "완료율",
       value: "72.5%",
-      icon: ElfiInfo,
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
-      borderColor: "border-blue-200",
+      icon: Percent,
+      color: "text-red-500",
+      bgColor: "bg-red-50",
+      borderColor: "border-red-200",
     },
   ];
 
@@ -66,12 +64,12 @@ export default function Dashboard() {
           </div>
           <div className="flex space-x-3">
             <Link href="/category">
-              <Button className="lpoint-primary-bg hover:bg-[#0080D1] text-white">
+              <Button className="bg-red-500 hover:bg-red-600 text-white">
                 카테고리 검증 시작
               </Button>
             </Link>
             <Link href="/attribute">
-              <Button variant="outline" className="border-[#009BFA] lpoint-primary-text hover:lpoint-secondary-bg">
+              <Button variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50">
                 속성 검증 시작
               </Button>
             </Link>
@@ -82,7 +80,7 @@ export default function Dashboard() {
       {/* Status Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
         {statusCards.map((card, index) => (
-          <Card key={index} className={`${card.borderColor} border-l-4 lpoint-secondary-bg`}>
+          <Card key={index} className={`${card.borderColor} border-l-4`}>
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
@@ -90,7 +88,7 @@ export default function Dashboard() {
                   <p className={`text-3xl font-bold ${card.color}`}>{card.value}</p>
                 </div>
                 <div className={`w-14 h-14 ${card.bgColor} rounded-xl flex items-center justify-center`}>
-                  <card.icon className={`${card.color}`} size={28} />
+                  <card.icon className={`${card.color} h-7 w-7`} />
                 </div>
               </div>
             </CardContent>
@@ -103,7 +101,7 @@ export default function Dashboard() {
         <Card className="shadow-sm">
           <CardHeader className="pb-4">
             <CardTitle className="text-slate-800 flex items-center">
-              <TrendingUp className="h-5 w-5 mr-2 text-blue-600" />
+              <TrendingUp className="h-5 w-5 mr-2 text-red-500" />
               카테고리별 진행률
             </CardTitle>
           </CardHeader>
@@ -125,7 +123,7 @@ export default function Dashboard() {
         <Card className="shadow-sm">
           <CardHeader className="pb-4">
             <CardTitle className="text-slate-800 flex items-center">
-              <Users className="h-5 w-5 mr-2 text-blue-600" />
+              <Users className="h-5 w-5 mr-2 text-red-500" />
               팀별 작업 현황
             </CardTitle>
           </CardHeader>
@@ -193,31 +191,9 @@ export default function Dashboard() {
               </SelectContent>
             </Select>
             
-            <Button className="lpoint-primary-bg hover:bg-[#0080D1] text-white">
+            <Button className="bg-red-500 hover:bg-red-600 text-white">
               필터 적용
             </Button>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* ELFI 캐릭터 환영 메시지 */}
-      <Card className="mt-8 lpoint-secondary-bg border-[#009BFA]">
-        <CardContent className="p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-lg font-semibold text-slate-800 mb-2">
-                Lenspect과 함께 효율적인 검증 작업을 시작하세요!
-              </h3>
-              <p className="text-slate-600">
-                AI가 분류한 제품 데이터를 빠르고 정확하게 검증할 수 있습니다.
-              </p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="bg-[#009BFA] text-white px-4 py-2 rounded-full text-sm mb-2">
-                안녕하세요! 검증 작업을 도와드릴게요
-              </div>
-              <ElfiCharacter type="working" size="lg" />
-            </div>
           </div>
         </CardContent>
       </Card>

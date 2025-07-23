@@ -5,8 +5,6 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import ElfiCharacter from "@/components/ElfiCharacter";
-import { ElfiInfo, ElfiSuccess, ElfiWarning } from "@/components/ElfiIcons";
 
 interface AttributeOption {
   id: string;
@@ -112,20 +110,18 @@ export default function AttributeVerification() {
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
-              <ElfiInfo size={20} />
               <span className="text-sm font-medium text-gray-700">
                 현재 제품: <span className="text-blue-600 font-bold">{currentProduct}</span> / <span className="text-gray-600">{totalProducts}</span>
               </span>
-              <span className="text-sm font-medium text-gray-700 flex items-center space-x-1">
-                {progressPercentage >= 100 ? <ElfiSuccess size={16} /> : <ElfiWarning size={16} />}
-                <span>진행률: <span className="text-green-600 font-bold">{progressPercentage.toFixed(0)}%</span></span>
+              <span className="text-sm font-medium text-gray-700">
+                진행률: <span className="text-green-600 font-bold">{progressPercentage.toFixed(0)}%</span>
               </span>
             </div>
             <div className="flex items-center space-x-2">
               <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
                 이전
               </Button>
-              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+              <Button className="bg-red-500 hover:bg-red-600 text-white">
                 다음
               </Button>
             </div>
@@ -226,7 +222,7 @@ export default function AttributeVerification() {
               <Button variant="secondary" className="bg-slate-200 hover:bg-slate-300 text-slate-700">
                 저장
               </Button>
-              <Button className="lpoint-primary-bg hover:bg-[#0080D1] text-white">
+              <Button className="bg-red-500 hover:bg-red-600 text-white">
                 저장 후 다음
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
@@ -234,52 +230,6 @@ export default function AttributeVerification() {
           </div>
         </CardContent>
       </Card>
-
-      {/* 검증 완료 시 ELFI 캐릭터 */}
-      {currentProduct >= totalProducts && (
-        <Card className="mt-6 bg-gradient-to-r from-green-50 to-emerald-50 border-green-200">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-lg font-semibold text-slate-800 mb-2">
-                  모든 제품 속성 검증이 완료되었습니다! 🎉
-                </h3>
-                <p className="text-slate-600">
-                  총 {totalProducts}개 제품의 속성 검증 작업을 성공적으로 마쳤습니다.
-                </p>
-              </div>
-              <ElfiCharacter 
-                message="고생하셨습니다! 모든 검증이 완료되었어요 ✨" 
-                type="success"
-                size="lg"
-              />
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* 진행 중일 때 ELFI 도움말 */}
-      {currentProduct < totalProducts && currentProduct % 5 === 0 && (
-        <Card className="mt-6 bg-gradient-to-r from-sky-50 to-blue-50 border-sky-200">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-lg font-semibold text-slate-800 mb-2">
-                  속성 검증 팁
-                </h3>
-                <p className="text-slate-600">
-                  AI 추천값과 기존 DB 값 중 더 정확한 것을 선택하세요. 신뢰도가 높을수록 AI 추천값이 정확할 가능성이 높습니다.
-                </p>
-              </div>
-              <ElfiCharacter 
-                message="AI 추천값을 확인해보세요!" 
-                type="working"
-                size="md"
-              />
-            </div>
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 }

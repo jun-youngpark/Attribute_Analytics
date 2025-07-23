@@ -1,19 +1,15 @@
-# Lenspect - L.POINT AI 제품 데이터 검증 플랫폼
+# L.POINT AI 제품 데이터 검증 플랫폼
 
 ## Overview
 
-Lenspect은 L.POINT 브랜드 아이덴티티를 반영한 내부 직원용 AI 제품 데이터 검증 도구입니다. "L"(Lotte)과 "Inspect"의 결합으로 명명된 이 플랫폼은 제휴사 및 그룹사로부터 받은 제품 데이터를 AI가 분류한 결과를 검토하고 검증하는 웹 기반 시스템입니다. 한국어 사용자와 PC 전용 환경을 위해 설계되었으며, 대시보드 중심의 사용자 경험을 제공합니다.
+L.POINT 브랜드 아이덴티티를 반영한 내부 직원용 AI 제품 데이터 검증 도구입니다. 제휴사 및 그룹사로부터 받은 제품 데이터를 AI가 분류한 결과를 검토하고 검증하는 웹 기반 플랫폼으로, 한국어 사용자와 PC 전용 환경을 위해 설계되었습니다. 대시보드를 기본 랜딩 페이지로 하여 즉시 작업 현황을 확인할 수 있습니다.
 
 ## User Preferences
 
 - Preferred communication style: Simple, everyday language
 - UI Language: Korean only
-- Service Name: Lenspect
-- Design: L.POINT brand identity with official colors (#009BFA primary, #E3EDFB secondary)
-- Character: ELFI 토끼 캐릭터 활용 (다양한 상태별 아이콘 포함, SVG 기반 브랜드 아이콘 준비)
+- Design: Lotte/L.POINT brand identity with red primary color scheme
 - Navigation: Dashboard-first approach (홈페이지 제거됨)
-- Icons: ELFI 기반 기능별 아이콘 (에러, 로그인, 설정, 정보, 성공, 경고)
-- Brand Assets: 공식 ELFI PNG 아이콘 파일들 첨부됨 (attached_assets 폴더)
 
 ## System Architecture
 

@@ -8,8 +8,6 @@ import { Progress } from "@/components/ui/progress";
 import { Search, Filter, CheckSquare } from "lucide-react";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
-import ElfiCharacter from "@/components/ElfiCharacter";
-import { ElfiInfo, ElfiSuccess, ElfiWarning } from "@/components/ElfiIcons";
 
 export default function CategoryVerification() {
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -67,17 +65,14 @@ export default function CategoryVerification() {
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
-              <ElfiInfo size={20} />
               <span className="text-sm font-medium text-gray-700">
                 배치: <span className="text-blue-600 font-bold">{totalItems}</span>개 항목
               </span>
-              <span className="text-sm font-medium text-gray-700 flex items-center space-x-1">
-                <ElfiSuccess size={16} />
-                <span>완료: <span className="text-green-600 font-bold">{completedItems}</span>개</span>
+              <span className="text-sm font-medium text-gray-700">
+                완료: <span className="text-green-600 font-bold">{completedItems}</span>개
               </span>
-              <span className="text-sm font-medium text-gray-700 flex items-center space-x-1">
-                <ElfiWarning size={16} />
-                <span>남은 항목: <span className="text-orange-600 font-bold">{remainingItems}</span>개</span>
+              <span className="text-sm font-medium text-gray-700">
+                남은 항목: <span className="text-orange-600 font-bold">{remainingItems}</span>개
               </span>
             </div>
             <div className="flex items-center space-x-2">
@@ -105,7 +100,7 @@ export default function CategoryVerification() {
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
-              <Button variant="ghost" className="text-blue-600 hover:text-blue-700">
+              <Button variant="ghost" className="text-red-500 hover:text-red-600">
                 <Filter className="mr-1 h-4 w-4" />
                 필터
               </Button>
@@ -114,14 +109,14 @@ export default function CategoryVerification() {
               <Button
                 variant="ghost"
                 onClick={handleSelectAll}
-                className="text-blue-600 hover:text-blue-700"
+                className="text-red-500 hover:text-red-600"
               >
                 <CheckSquare className="mr-1 h-4 w-4" />
                 전체 선택
               </Button>
               <Button
                 disabled={selectedItems.size === 0}
-                className="lpoint-primary-bg hover:bg-[#0080D1] disabled:bg-slate-300 text-white"
+                className="bg-red-500 hover:bg-red-600 disabled:bg-slate-300 text-white"
               >
                 선택 항목 승인
               </Button>
@@ -225,50 +220,6 @@ export default function CategoryVerification() {
           </table>
         </div>
       </Card>
-
-      {/* 검증 완료 시 ELFI 캐릭터 */}
-      {selectedItems.size > 0 && (
-        <Card className="mt-6 bg-gradient-to-r from-sky-50 to-blue-50 border-sky-200">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h3 className="text-lg font-semibold text-slate-800 mb-2">
-                  {selectedItems.size}개 항목이 선택되었습니다
-                </h3>
-                <p className="text-slate-600">
-                  선택된 항목의 카테고리 검증을 완료하시겠습니까?
-                </p>
-                <div className="mt-4 space-x-3">
-                  <Button className="lpoint-primary-bg hover:bg-[#0080D1] text-white">
-                    일괄 승인
-                  </Button>
-                  <Button variant="outline" className="border-[#009BFA] lpoint-primary-text hover:lpoint-secondary-bg">
-                    개별 검토
-                  </Button>
-                </div>
-              </div>
-              <ElfiCharacter 
-                message="선택하신 항목들을 검증해드릴게요!" 
-                type="working"
-                size="md"
-              />
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* 빈 상태일 때 ELFI 캐릭터 */}
-      {filteredProducts.length === 0 && (
-        <Card className="mt-6">
-          <CardContent className="p-12 text-center">
-            <ElfiCharacter 
-              message="검색 결과가 없습니다. 다른 검색어를 시도해보세요!" 
-              type="empty"
-              size="lg"
-            />
-          </CardContent>
-        </Card>
-      )}
     </div>
   );
 }

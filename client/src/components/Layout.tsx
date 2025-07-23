@@ -1,7 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { LogOut, BarChart3, CheckSquare, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
-import LenspectLogo from "./LenspectLogo";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -23,9 +22,13 @@ export default function Layout({ children }: LayoutProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <LenspectLogo size="lg" showText={true} />
-                <p className="text-xs text-slate-500 ml-12 -mt-1">AI 제품 데이터 검증</p>
+              <div className="flex-shrink-0 flex items-center space-x-3">
+                <div className="w-8 h-8 lotte-brand-gradient rounded-lg flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">L</span>
+                </div>
+                <h1 className="text-xl font-bold text-slate-800">
+                  L.POINT 제품 데이터 검증
+                </h1>
               </div>
             </div>
             <div className="flex space-x-1">
@@ -38,8 +41,8 @@ export default function Layout({ children }: LayoutProps) {
                       className={cn(
                         "flex items-center space-x-2 px-4 py-2 text-sm font-medium border-b-2 transition-colors",
                         isActive
-                          ? "lpoint-primary-text border-[#009BFA] font-medium"
-                          : "text-slate-500 hover:text-slate-700 border-transparent"
+                          ? "tab-active"
+                          : "tab-inactive"
                       )}
                     >
                       <Icon className="h-4 w-4" />
