@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, BarChart3, CheckSquare, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 // L.POINT 로고는 SVG로 대체하여 사용
 const LPointLogo = () => (
@@ -21,14 +21,14 @@ export default function Layout({ children }: LayoutProps) {
     {
       header: "메인",
       items: [
-        { path: "/", label: "Overview", key: "dashboard" }
+        { path: "/", label: "Overview", key: "dashboard", icon: BarChart3 }
       ]
     },
     {
       header: "검증/검토",
       items: [
-        { path: "/category", label: "Category Review", key: "category" },
-        { path: "/attribute", label: "Attribute Review", key: "attribute" }
+        { path: "/category", label: "Category Review", key: "category", icon: CheckSquare },
+        { path: "/attribute", label: "Attribute Review", key: "attribute", icon: Settings }
       ]
     }
   ];
@@ -93,21 +93,30 @@ export default function Layout({ children }: LayoutProps) {
                 
                 {/* Section Items */}
                 <div className="space-y-2">
-                  {section.items.map((item) => (
-                    <Link key={item.key} href={item.path}>
-                      <div
-                        className={cn(
-                          "relative w-full text-left px-4 py-3 font-medium transition-colors border-l-3",
-                          isActive(item.path)
-                            ? "text-[#009BFA] border-l-[#009BFA] bg-transparent"
-                            : "text-[#111827] hover:text-[#009BFA] border-l-transparent hover:border-l-[#009BFA]"
-                        )}
-                        style={{ fontSize: '14px', borderLeftWidth: '3px' }}
-                      >
-                        {item.label}
-                      </div>
-                    </Link>
-                  ))}
+                  {section.items.map((item) => {
+                    const IconComponent = item.icon;
+                    return (
+                      <Link key={item.key} href={item.path}>
+                        <div
+                          className={cn(
+                            "relative w-full text-left px-4 py-3 font-medium transition-colors border-l-3 flex items-center",
+                            isActive(item.path)
+                              ? "text-[#009BFA] border-l-[#009BFA] bg-transparent"
+                              : "text-[#111827] hover:text-[#009BFA] border-l-transparent hover:border-l-[#009BFA]"
+                          )}
+                          style={{ fontSize: '14px', borderLeftWidth: '3px' }}
+                        >
+                          <IconComponent 
+                            className={cn(
+                              "w-5 h-5 mr-3",
+                              isActive(item.path) ? "text-[#009BFA]" : "text-[#6B7280]"
+                            )}
+                          />
+                          {item.label}
+                        </div>
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             ))}
