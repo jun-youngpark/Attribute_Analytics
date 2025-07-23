@@ -77,15 +77,6 @@
 }
 
 /* Custom styles for the platform */
-.tab-active {
-  @apply border-b-2 font-medium;
-  color: #009BFA;
-  border-color: #009BFA;
-}
-
-.tab-inactive {
-  @apply text-gray-500 hover:text-gray-700 border-b-2 border-transparent;
-}
 
 .category-select-modified {
   @apply border-green-300 bg-green-50;
