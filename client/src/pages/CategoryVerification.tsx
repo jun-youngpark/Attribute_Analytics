@@ -136,23 +136,20 @@ export default function CategoryVerification() {
                       defaultValue={product.aiSuggestedCategory}
                       onValueChange={(value) => handleCategoryChange(index, value)}
                     >
-                      <SelectTrigger
-                        className={cn(
-                          "text-sm border rounded-md shadow-sm",
-                          !modifiedCategories.has(index) ? "bg-[#E3EDFB] border-blue-200" : "bg-white"
-                        )}
-                      >
+                      <SelectTrigger className="text-sm border border-gray-300 rounded-md bg-white hover:bg-gray-50 transition-colors">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value={product.aiSuggestedCategory} className="relative">
                           <div className="flex items-center">
-                            {!modifiedCategories.has(index) && (
-                              <div className="w-2 h-2 bg-[#009BFA] rounded-full mr-2"></div>
-                            )}
-                            <span className={cn(!modifiedCategories.has(index) && "font-semibold")}>
-                              {product.aiSuggestedCategory}
-                            </span>
+                            <svg 
+                              className="w-3 h-3 mr-2 text-gray-600" 
+                              fill="currentColor" 
+                              viewBox="0 0 20 20"
+                            >
+                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                            </svg>
+                            <span>{product.aiSuggestedCategory}</span>
                           </div>
                         </SelectItem>
                         <SelectItem value={product.originalCategory}>
