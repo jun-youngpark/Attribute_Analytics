@@ -1,3 +1,5 @@
+import React from 'react';
+
 interface ElfiIconProps {
   className?: string;
   size?: number;
@@ -11,25 +13,25 @@ export const ElfiError = ({ className = "", size = 24 }: ElfiIconProps) => (
     className={className}
   >
     {/* 에러 상태 ELFI */}
-    <circle cx="12" cy="12" r="10" fill="#FFE5E5" stroke="#FF6B6B" strokeWidth="1.5"/>
+    <circle cx="12" cy="12" r="10" fill="#FFE5E5" stroke="#E53E3E" strokeWidth="1.5"/>
     
     {/* 토끼 귀 */}
-    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#FFE5E5" stroke="#FF6B6B" strokeWidth="1"/>
-    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#FFE5E5" stroke="#FF6B6B" strokeWidth="1"/>
+    <ellipse cx="9" cy="6" rx="1.5" ry="3" fill="#FFE5E5" stroke="#E53E3E" strokeWidth="1"/>
+    <ellipse cx="15" cy="6" rx="1.5" ry="3" fill="#FFE5E5" stroke="#E53E3E" strokeWidth="1"/>
     
-    {/* 걱정스러운 눈 */}
-    <circle cx="9.5" cy="10" r="1" fill="#FF6B6B"/>
-    <circle cx="14.5" cy="10" r="1" fill="#FF6B6B"/>
+    {/* X 모양 눈 */}
+    <path d="M 9 9 L 11 11 M 11 9 L 9 11" stroke="#E53E3E" strokeWidth="1.2" strokeLinecap="round"/>
+    <path d="M 14 9 L 16 11 M 16 9 L 14 11" stroke="#E53E3E" strokeWidth="1.2" strokeLinecap="round"/>
     
     {/* 코 */}
     <ellipse cx="12" cy="12" rx="0.8" ry="0.6" fill="#FF6B6B"/>
     
-    {/* 걱정스러운 입 */}
-    <path d="M 10 14 Q 12 15.5 14 14" stroke="#FF6B6B" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    {/* 실망한 입 */}
+    <path d="M 10 15 Q 12 14 14 15" stroke="#E53E3E" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
     
     {/* 에러 표시 */}
-    <circle cx="18" cy="6" r="3" fill="#FF4444"/>
-    <path d="M 17 5 L 19 7 M 17 7 L 19 5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
+    <circle cx="18" cy="6" r="3" fill="#E53E3E"/>
+    <path d="M 17 5 L 19 7 M 19 5 L 17 7" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
   </svg>
 );
 
@@ -152,7 +154,7 @@ export const ElfiSuccess = ({ className = "", size = 24 }: ElfiIconProps) => (
     <path d="M 9.5 13.5 Q 12 16 14.5 13.5" stroke="#009BFA" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
     
     {/* 성공 체크 */}
-    <circle cx="18" cy="6" r="3" fill="#22C55E"/>
+    <circle cx="18" cy="6" r="3" fill="#38A169"/>
     <path d="M 16.5 6 L 17.5 7 L 19.5 5" stroke="white" strokeWidth="1.2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
     
     {/* 반짝임 효과 */}
@@ -183,11 +185,11 @@ export const ElfiWarning = ({ className = "", size = 24 }: ElfiIconProps) => (
     <ellipse cx="12" cy="12" rx="0.8" ry="0.6" fill="#FF6B6B"/>
     
     {/* 주의 표정 */}
-    <path d="M 10.5 14.5 Q 12 14 13.5 14.5" stroke="#F59E0B" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M 10.5 14.5 Q 12 13.5 13.5 14.5" stroke="#F59E0B" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
     
     {/* 경고 표시 */}
     <circle cx="18" cy="6" r="3" fill="#F59E0B"/>
     <line x1="18" y1="4.5" x2="18" y2="6.5" stroke="white" strokeWidth="1.2" strokeLinecap="round"/>
-    <circle cx="18" cy="7.2" r="0.3" fill="white"/>
+    <circle cx="18" cy="7.5" r="0.5" fill="white"/>
   </svg>
 );

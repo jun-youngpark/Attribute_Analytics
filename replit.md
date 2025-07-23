@@ -9,10 +9,11 @@ Lenspect은 L.POINT 브랜드 아이덴티티를 반영한 내부 직원용 AI �
 - Preferred communication style: Simple, everyday language
 - UI Language: Korean only
 - Service Name: Lenspect
-- Design: L.POINT brand identity with skyblue (#87CEEB) primary color scheme
-- Character: ELFI 토끼 캐릭터 활용 (다양한 상태별 아이콘 포함)
+- Design: L.POINT brand identity with official colors (#009BFA primary, #E3EDFB secondary)
+- Character: ELFI 토끼 캐릭터 활용 (다양한 상태별 아이콘 포함, SVG 기반 브랜드 아이콘 준비)
 - Navigation: Dashboard-first approach (홈페이지 제거됨)
 - Icons: ELFI 기반 기능별 아이콘 (에러, 로그인, 설정, 정보, 성공, 경고)
+- Brand Assets: 공식 ELFI PNG 아이콘 파일들 첨부됨 (attached_assets 폴더)
 
 ## System Architecture
 

@@ -212,10 +212,12 @@ export default function Dashboard() {
                 AI가 분류한 제품 데이터를 빠르고 정확하게 검증할 수 있습니다.
               </p>
             </div>
-            <ElfiCharacter 
-              message="안녕하세요! 검증 작업을 도와드릴게요 🎉" 
-              type="working"
-            />
+            <div className="flex flex-col items-center">
+              <div className="bg-[#009BFA] text-white px-4 py-2 rounded-full text-sm mb-2">
+                안녕하세요! 검증 작업을 도와드릴게요
+              </div>
+              <ElfiCharacter type="working" size="lg" />
+            </div>
           </div>
         </CardContent>
       </Card>
