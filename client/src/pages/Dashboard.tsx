@@ -4,7 +4,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Progress } from "@/components/ui/progress";
 import { Package, CheckCircle, Clock, Percent, TrendingUp, Users } from "lucide-react";
 import { Link } from "wouter";
-import { HelpTooltip, ProgressTooltip } from "@/components/HelpTooltip";
 
 
 export default function Dashboard() {

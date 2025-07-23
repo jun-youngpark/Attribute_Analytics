@@ -9,7 +9,6 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { useToast } from "@/hooks/use-toast";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
-import { HelpTooltip, ProgressTooltip, CategorySelectionTooltip } from "@/components/HelpTooltip";
 
 
 export default function CategoryVerification() {
@@ -97,7 +96,7 @@ export default function CategoryVerification() {
                   style={{ width: `${progressPercentage}%` }}
                 ></div>
               </div>
-              <ProgressTooltip completed={completedItems} total={completedItems + remainingItems} />
+
             </div>
           </div>
         </div>
@@ -128,10 +127,7 @@ export default function CategoryVerification() {
                   원본 카테고리 분류
                 </th>
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                  <div className="flex items-center space-x-2">
-                    <span>AI 추천 분류</span>
-                    <CategorySelectionTooltip />
-                  </div>
+                  AI 추천 분류
                 </th>
                 <th className="px-4 py-4 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider w-20">
                   <div className="flex justify-center">
