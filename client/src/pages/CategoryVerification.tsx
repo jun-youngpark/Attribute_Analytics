@@ -81,7 +81,7 @@ export default function CategoryVerification() {
       {/* Data Section with Progress */}
       <div className="mb-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold text-slate-900">카테고리 분류 검토</h2>
+          <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
           
           <div className="flex items-center space-x-4 text-sm font-medium text-slate-700">
             <span>
@@ -131,17 +131,21 @@ export default function CategoryVerification() {
                 <th className="px-4 py-4 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider w-20">
                   <div className="flex justify-center">
                     <div className="relative">
-                      <input
-                        type="checkbox"
-                        checked={selectAll}
-                        onChange={handleSelectAll}
-                        className="w-6 h-4 text-[#009BFA] bg-white border-2 border-gray-300 rounded-full focus:ring-2 focus:ring-[#009BFA] focus:ring-opacity-50 transition-all duration-200 ease-in-out appearance-none checked:bg-[#009BFA] checked:border-[#009BFA] hover:border-gray-400 cursor-pointer"
-                      />
-                      {selectAll && (
-                        <svg className="absolute top-0.5 left-1.5 w-3 h-3 text-white pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      )}
+                      <div 
+                        onClick={handleSelectAll}
+                        className={cn(
+                          "w-5 h-5 rounded-full border-2 cursor-pointer transition-all duration-200 flex items-center justify-center",
+                          selectAll 
+                            ? "bg-[#009BFA] border-[#009BFA]" 
+                            : "bg-white border-[#D9D9D9] hover:bg-gray-50"
+                        )}
+                      >
+                        {selectAll && (
+                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </th>
@@ -199,18 +203,22 @@ export default function CategoryVerification() {
                     </Select>
                   </td>
                   <td className="px-4 py-4 whitespace-nowrap text-center">
-                    <div className="relative inline-block">
-                      <input
-                        type="checkbox"
-                        checked={selectedItems.has(index)}
-                        onChange={(e) => handleItemSelect(index, e.target.checked)}
-                        className="w-6 h-4 text-[#009BFA] bg-white border-2 border-gray-300 rounded-full focus:ring-2 focus:ring-[#009BFA] focus:ring-opacity-50 transition-all duration-200 ease-in-out appearance-none checked:bg-[#009BFA] checked:border-[#009BFA] hover:border-gray-400 cursor-pointer"
-                      />
-                      {selectedItems.has(index) && (
-                        <svg className="absolute top-0.5 left-1.5 w-3 h-3 text-white pointer-events-none" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      )}
+                    <div className="flex justify-center">
+                      <div 
+                        onClick={() => handleItemSelect(index, !selectedItems.has(index))}
+                        className={cn(
+                          "w-5 h-5 rounded-full border-2 cursor-pointer transition-all duration-200 flex items-center justify-center",
+                          selectedItems.has(index) 
+                            ? "bg-[#009BFA] border-[#009BFA]" 
+                            : "bg-white border-[#D9D9D9] hover:bg-gray-50"
+                        )}
+                      >
+                        {selectedItems.has(index) && (
+                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        )}
+                      </div>
                     </div>
                   </td>
                 </tr>

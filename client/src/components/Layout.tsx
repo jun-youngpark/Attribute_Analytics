@@ -10,9 +10,9 @@ export default function Layout({ children }: LayoutProps) {
   const [location] = useLocation();
 
   const navItems = [
-    { path: "/", label: "대시보드", key: "dashboard" },
-    { path: "/category", label: "카테고리 검증", key: "category" },
-    { path: "/attribute", label: "속성 검증", key: "attribute" },
+    { path: "/", label: "Overview", key: "dashboard" },
+    { path: "/category", label: "Category Review", key: "category" },
+    { path: "/attribute", label: "Attribute Review", key: "attribute" },
   ];
 
   return (

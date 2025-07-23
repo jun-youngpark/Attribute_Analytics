@@ -102,7 +102,7 @@ export default function AttributeVerification() {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-3xl font-bold text-slate-900">속성 검증</h2>
+        <h2 className="text-3xl font-bold text-slate-900">Attribute Review</h2>
         <p className="text-slate-600">제품 속성값을 검토하고 올바른 값을 선택하세요</p>
       </div>
 
