@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useToast } from "@/hooks/use-toast";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +15,9 @@ export default function CategoryVerification() {
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
   const [selectAll, setSelectAll] = useState(false);
   const [modifiedCategories, setModifiedCategories] = useState<Set<number>>(new Set());
+  const [showCancelModal, setShowCancelModal] = useState(false);
+  const [, setLocation] = useLocation();
+  const { toast } = useToast();
 
   const totalItems = 100;
   const completedItems = 100;
@@ -43,6 +49,27 @@ export default function CategoryVerification() {
     const newModified = new Set(modifiedCategories);
     newModified.add(index);
     setModifiedCategories(newModified);
+  };
+
+  const handleCancel = () => {
+    setShowCancelModal(true);
+  };
+
+  const handleConfirmCancel = () => {
+    setShowCancelModal(false);
+    setLocation("/");
+  };
+
+  const handleContinue = () => {
+    setShowCancelModal(false);
+  };
+
+  const handleSave = () => {
+    // 검토 저장 로직 (API 호출 등)
+    toast({
+      title: "저장 완료",
+      description: "검토가 저장되었습니다.",
+    });
   };
 
   useEffect(() => {
@@ -194,14 +221,49 @@ export default function CategoryVerification() {
         
         {/* Footer Action Buttons */}
         <div className="flex justify-end space-x-3 p-4 border-t border-gray-200 bg-white">
-          <button className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors">
+          <button 
+            onClick={handleCancel}
+            className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors"
+          >
             취소
           </button>
-          <button className="px-4 py-2 text-sm font-medium text-white bg-[#009BFA] border border-transparent rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors">
+          <button 
+            onClick={handleSave}
+            className="px-4 py-2 text-sm font-medium text-white bg-[#009BFA] border border-transparent rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors"
+          >
             검토 저장
           </button>
         </div>
       </Card>
+
+      {/* Cancel Confirmation Modal */}
+      <Dialog open={showCancelModal} onOpenChange={setShowCancelModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-lg font-semibold text-gray-900">
+              검토를 중단하시겠습니까?
+            </DialogTitle>
+            <DialogDescription className="text-sm text-gray-600 mt-2">
+              지금까지 진행한 작업이 저장되지 않을 수 있습니다.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 sm:gap-0">
+            <Button
+              variant="outline"
+              onClick={handleContinue}
+              className="text-gray-700 border-gray-300 hover:bg-gray-50"
+            >
+              아니오, 계속 할게요.
+            </Button>
+            <Button
+              onClick={handleConfirmCancel}
+              className="bg-[#009BFA] hover:bg-blue-600 text-white"
+            >
+              네, 그만할게요.
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
