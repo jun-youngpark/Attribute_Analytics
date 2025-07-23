@@ -100,7 +100,7 @@ export default function CategoryVerification() {
                   onChange={(e) => setSearchTerm(e.target.value)}
                 />
               </div>
-              <Button variant="ghost" className="text-red-500 hover:text-red-600">
+              <Button variant="ghost" className="text-blue-600 hover:text-blue-700">
                 <Filter className="mr-1 h-4 w-4" />
                 필터
               </Button>
@@ -109,14 +109,14 @@ export default function CategoryVerification() {
               <Button
                 variant="ghost"
                 onClick={handleSelectAll}
-                className="text-red-500 hover:text-red-600"
+                className="text-blue-600 hover:text-blue-700"
               >
                 <CheckSquare className="mr-1 h-4 w-4" />
                 전체 선택
               </Button>
               <Button
                 disabled={selectedItems.size === 0}
-                className="bg-red-500 hover:bg-red-600 disabled:bg-slate-300 text-white"
+                className="bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 text-white"
               >
                 선택 항목 승인
               </Button>

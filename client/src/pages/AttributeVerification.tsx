@@ -121,7 +121,7 @@ export default function AttributeVerification() {
               <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
                 이전
               </Button>
-              <Button className="bg-red-500 hover:bg-red-600 text-white">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
                 다음
               </Button>
             </div>
@@ -222,7 +222,7 @@ export default function AttributeVerification() {
               <Button variant="secondary" className="bg-slate-200 hover:bg-slate-300 text-slate-700">
                 저장
               </Button>
-              <Button className="bg-red-500 hover:bg-red-600 text-white">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
                 저장 후 다음
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>

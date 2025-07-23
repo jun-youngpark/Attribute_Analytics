@@ -13,7 +13,7 @@
   --card-foreground: hsl(217, 33%, 17%);
   --border: hsl(214, 32%, 91%);
   --input: hsl(214, 32%, 91%);
-  --primary: hsl(0, 86%, 59%);
+  --primary: hsl(215, 98%, 39%);
   --primary-foreground: hsl(0, 0%, 100%);
   --secondary: hsl(216, 12%, 96%);
   --secondary-foreground: hsl(217, 33%, 17%);
@@ -21,25 +21,28 @@
   --accent-foreground: hsl(217, 33%, 17%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(0, 86%, 59%);
+  --ring: hsl(215, 98%, 39%);
   --radius: 0.5rem;
   
-  /* Lotte/L.POINT Brand Colors */
-  --lotte-red: hsl(0, 86%, 59%);
-  --lotte-red-dark: hsl(0, 86%, 49%);
-  --lotte-gray-50: hsl(216, 12%, 98%);
-  --lotte-gray-100: hsl(216, 12%, 96%);
-  --lotte-gray-200: hsl(214, 32%, 91%);
-  --lotte-gray-300: hsl(213, 27%, 84%);
-  --lotte-gray-400: hsl(215, 20%, 65%);
-  --lotte-gray-500: hsl(215, 16%, 47%);
-  --lotte-gray-600: hsl(215, 19%, 35%);
-  --lotte-gray-700: hsl(215, 25%, 27%);
-  --lotte-gray-800: hsl(217, 33%, 17%);
-  --lotte-gray-900: hsl(217, 51%, 9%);
-  --lotte-blue: hsl(214, 95%, 93%);
-  --lotte-green: hsl(142, 71%, 45%);
-  --lotte-orange: hsl(32, 95%, 44%);
+  /* L.POINT Brand Colors */
+  --lpoint-blue: hsl(215, 98%, 39%);
+  --lpoint-blue-light: hsl(215, 98%, 49%);
+  --lpoint-blue-dark: hsl(215, 98%, 29%);
+  --lpoint-blue-50: hsl(215, 100%, 97%);
+  --lpoint-blue-100: hsl(215, 96%, 91%);
+  --lpoint-blue-500: hsl(215, 98%, 39%);
+  --lpoint-gray-50: hsl(216, 12%, 98%);
+  --lpoint-gray-100: hsl(216, 12%, 96%);
+  --lpoint-gray-200: hsl(214, 32%, 91%);
+  --lpoint-gray-300: hsl(213, 27%, 84%);
+  --lpoint-gray-400: hsl(215, 20%, 65%);
+  --lpoint-gray-500: hsl(215, 16%, 47%);
+  --lpoint-gray-600: hsl(215, 19%, 35%);
+  --lpoint-gray-700: hsl(215, 25%, 27%);
+  --lpoint-gray-800: hsl(217, 33%, 17%);
+  --lpoint-gray-900: hsl(217, 51%, 9%);
+  --lpoint-green: hsl(142, 71%, 45%);
+  --lpoint-orange: hsl(32, 95%, 44%);
 }
 
 .dark {
@@ -77,7 +80,7 @@
 
 /* Custom styles for the platform */
 .tab-active {
-  @apply text-red-500 border-b-2 border-red-500 font-medium;
+  @apply text-blue-600 border-b-2 border-blue-600 font-medium;
 }
 
 .tab-inactive {
@@ -89,13 +92,13 @@
 }
 
 .attribute-card-selected-ai {
-  @apply border-red-500 bg-red-50;
+  @apply border-blue-500 bg-blue-50;
 }
 
 .attribute-card-selected-db {
   @apply border-green-500 bg-green-50;
 }
 
-.lotte-brand-gradient {
-  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+.lenspect-brand-gradient {
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%);
 }

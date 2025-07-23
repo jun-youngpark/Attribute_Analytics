@@ -4,6 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Progress } from "@/components/ui/progress";
 import { Package, CheckCircle, Clock, Percent, TrendingUp, Users } from "lucide-react";
 import { Link } from "wouter";
+import ElfiCharacter from "@/components/ElfiCharacter";
 
 export default function Dashboard() {
   const statusCards = [
@@ -35,9 +36,9 @@ export default function Dashboard() {
       title: "완료율",
       value: "72.5%",
       icon: Percent,
-      color: "text-red-500",
-      bgColor: "bg-red-50",
-      borderColor: "border-red-200",
+      color: "text-blue-600",
+      bgColor: "bg-blue-50",
+      borderColor: "border-blue-200",
     },
   ];
 
@@ -64,12 +65,12 @@ export default function Dashboard() {
           </div>
           <div className="flex space-x-3">
             <Link href="/category">
-              <Button className="bg-red-500 hover:bg-red-600 text-white">
+              <Button className="bg-blue-600 hover:bg-blue-700 text-white">
                 카테고리 검증 시작
               </Button>
             </Link>
             <Link href="/attribute">
-              <Button variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50">
+              <Button variant="outline" className="border-blue-300 text-blue-600 hover:bg-blue-50">
                 속성 검증 시작
               </Button>
             </Link>
@@ -101,7 +102,7 @@ export default function Dashboard() {
         <Card className="shadow-sm">
           <CardHeader className="pb-4">
             <CardTitle className="text-slate-800 flex items-center">
-              <TrendingUp className="h-5 w-5 mr-2 text-red-500" />
+              <TrendingUp className="h-5 w-5 mr-2 text-blue-600" />
               카테고리별 진행률
             </CardTitle>
           </CardHeader>
@@ -123,7 +124,7 @@ export default function Dashboard() {
         <Card className="shadow-sm">
           <CardHeader className="pb-4">
             <CardTitle className="text-slate-800 flex items-center">
-              <Users className="h-5 w-5 mr-2 text-red-500" />
+              <Users className="h-5 w-5 mr-2 text-blue-600" />
               팀별 작업 현황
             </CardTitle>
           </CardHeader>
@@ -191,9 +192,29 @@ export default function Dashboard() {
               </SelectContent>
             </Select>
             
-            <Button className="bg-red-500 hover:bg-red-600 text-white">
+            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
               필터 적용
             </Button>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* ELFI 캐릭터 환영 메시지 */}
+      <Card className="mt-8 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200">
+        <CardContent className="p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-lg font-semibold text-slate-800 mb-2">
+                Lenspect과 함께 효율적인 검증 작업을 시작하세요!
+              </h3>
+              <p className="text-slate-600">
+                AI가 분류한 제품 데이터를 빠르고 정확하게 검증할 수 있습니다.
+              </p>
+            </div>
+            <ElfiCharacter 
+              message="안녕하세요! 검증 작업을 도와드릴게요 🎉" 
+              type="working"
+            />
           </div>
         </CardContent>
       </Card>
