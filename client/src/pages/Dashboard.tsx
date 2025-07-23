@@ -5,13 +5,14 @@ import { Progress } from "@/components/ui/progress";
 import { Package, CheckCircle, Clock, Percent, TrendingUp, Users } from "lucide-react";
 import { Link } from "wouter";
 import ElfiCharacter from "@/components/ElfiCharacter";
+import { ElfiInfo, ElfiSuccess, ElfiWarning } from "@/components/ElfiIcons";
 
 export default function Dashboard() {
   const statusCards = [
     {
       title: "전체 제품",
       value: "2,547",
-      icon: Package,
+      icon: ElfiInfo,
       color: "text-slate-700",
       bgColor: "bg-slate-50",
       borderColor: "border-slate-200",
@@ -19,7 +20,7 @@ export default function Dashboard() {
     {
       title: "검증 완료",
       value: "1,847",
-      icon: CheckCircle,
+      icon: ElfiSuccess,
       color: "text-green-600",
       bgColor: "bg-green-50",
       borderColor: "border-green-200",
@@ -27,7 +28,7 @@ export default function Dashboard() {
     {
       title: "검증 대기",
       value: "700",
-      icon: Clock,
+      icon: ElfiWarning,
       color: "text-orange-600",
       bgColor: "bg-orange-50",
       borderColor: "border-orange-200",
@@ -35,7 +36,7 @@ export default function Dashboard() {
     {
       title: "완료율",
       value: "72.5%",
-      icon: Percent,
+      icon: ElfiInfo,
       color: "text-blue-600",
       bgColor: "bg-blue-50",
       borderColor: "border-blue-200",
@@ -89,7 +90,7 @@ export default function Dashboard() {
                   <p className={`text-3xl font-bold ${card.color}`}>{card.value}</p>
                 </div>
                 <div className={`w-14 h-14 ${card.bgColor} rounded-xl flex items-center justify-center`}>
-                  <card.icon className={`${card.color} h-7 w-7`} />
+                  <card.icon className={`${card.color}`} size={28} />
                 </div>
               </div>
             </CardContent>

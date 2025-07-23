@@ -9,6 +9,7 @@ import { Search, Filter, CheckSquare } from "lucide-react";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
 import ElfiCharacter from "@/components/ElfiCharacter";
+import { ElfiInfo, ElfiSuccess, ElfiWarning } from "@/components/ElfiIcons";
 
 export default function CategoryVerification() {
   const [selectedItems, setSelectedItems] = useState<Set<number>>(new Set());
@@ -66,14 +67,17 @@ export default function CategoryVerification() {
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
+              <ElfiInfo size={20} />
               <span className="text-sm font-medium text-gray-700">
                 배치: <span className="text-blue-600 font-bold">{totalItems}</span>개 항목
               </span>
-              <span className="text-sm font-medium text-gray-700">
-                완료: <span className="text-green-600 font-bold">{completedItems}</span>개
+              <span className="text-sm font-medium text-gray-700 flex items-center space-x-1">
+                <ElfiSuccess size={16} />
+                <span>완료: <span className="text-green-600 font-bold">{completedItems}</span>개</span>
               </span>
-              <span className="text-sm font-medium text-gray-700">
-                남은 항목: <span className="text-orange-600 font-bold">{remainingItems}</span>개
+              <span className="text-sm font-medium text-gray-700 flex items-center space-x-1">
+                <ElfiWarning size={16} />
+                <span>남은 항목: <span className="text-orange-600 font-bold">{remainingItems}</span>개</span>
               </span>
             </div>
             <div className="flex items-center space-x-2">

@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ElfiCharacter from "@/components/ElfiCharacter";
+import { ElfiInfo, ElfiSuccess, ElfiWarning } from "@/components/ElfiIcons";
 
 interface AttributeOption {
   id: string;
@@ -111,11 +112,13 @@ export default function AttributeVerification() {
         <CardContent className="p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-6">
+              <ElfiInfo size={20} />
               <span className="text-sm font-medium text-gray-700">
                 현재 제품: <span className="text-blue-600 font-bold">{currentProduct}</span> / <span className="text-gray-600">{totalProducts}</span>
               </span>
-              <span className="text-sm font-medium text-gray-700">
-                진행률: <span className="text-green-600 font-bold">{progressPercentage.toFixed(0)}%</span>
+              <span className="text-sm font-medium text-gray-700 flex items-center space-x-1">
+                {progressPercentage >= 100 ? <ElfiSuccess size={16} /> : <ElfiWarning size={16} />}
+                <span>진행률: <span className="text-green-600 font-bold">{progressPercentage.toFixed(0)}%</span></span>
               </span>
             </div>
             <div className="flex items-center space-x-2">
