@@ -79,44 +79,40 @@ export default function CategoryVerification() {
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50 sticky top-0">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  <Checkbox
-                    checked={selectAll}
-                    onCheckedChange={handleSelectAll}
-                  />
-                </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-16">
-                  번호
+                  no
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-20">
-                  회사
+                  그룹사 구분
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
-                  제품코드
+                  상품 코드
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
-                  판매코드
+                  판매 상품 코드
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   제품명
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  원본 카테고리
+                  원본 카테고리 분류
                 </th>
                 <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  AI 추천 카테고리
+                  AI 추천 분류
+                </th>
+                <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider w-20">
+                  <Checkbox
+                    checked={selectAll}
+                    onCheckedChange={handleSelectAll}
+                    className="rounded-md"
+                  />
+                  <span className="block text-xs mt-1">전체 선택</span>
                 </th>
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
               {filteredProducts.map((product, index) => (
                 <tr key={index} className="hover:bg-gray-50">
-                  <td className="px-4 py-4 whitespace-nowrap">
-                    <Checkbox
-                      checked={selectedItems.has(index)}
-                      onCheckedChange={(checked) => handleItemSelect(index, checked as boolean)}
-                    />
-                  </td>
                   <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
                     {index + 1}
                   </td>
@@ -142,22 +138,39 @@ export default function CategoryVerification() {
                     >
                       <SelectTrigger
                         className={cn(
-                          "text-sm",
-                          modifiedCategories.has(index) && "category-select-modified"
+                          "text-sm border rounded-md shadow-sm",
+                          !modifiedCategories.has(index) ? "bg-[#E3EDFB] border-blue-200" : "bg-white"
                         )}
                       >
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value={product.aiSuggestedCategory}>
-                          {product.aiSuggestedCategory}
+                        <SelectItem value={product.aiSuggestedCategory} className="relative">
+                          <div className="flex items-center">
+                            {!modifiedCategories.has(index) && (
+                              <div className="w-2 h-2 bg-[#009BFA] rounded-full mr-2"></div>
+                            )}
+                            <span className={cn(!modifiedCategories.has(index) && "font-semibold")}>
+                              {product.aiSuggestedCategory}
+                            </span>
+                          </div>
                         </SelectItem>
                         <SelectItem value={product.originalCategory}>
                           {product.originalCategory}
                         </SelectItem>
+                        <SelectItem value="생활용품">생활용품</SelectItem>
+                        <SelectItem value="전자제품">전자제품</SelectItem>
+                        <SelectItem value="의류">의류</SelectItem>
                         <SelectItem value="기타">기타</SelectItem>
                       </SelectContent>
                     </Select>
+                  </td>
+                  <td className="px-4 py-4 whitespace-nowrap text-center">
+                    <Checkbox
+                      checked={selectedItems.has(index)}
+                      onCheckedChange={(checked) => handleItemSelect(index, checked as boolean)}
+                      className="rounded-md shadow-sm hover:shadow-md transition-shadow"
+                    />
                   </td>
                 </tr>
               ))}
