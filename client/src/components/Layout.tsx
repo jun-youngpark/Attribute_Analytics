@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, BarChart3, CheckSquare, Settings } from "lucide-react";
+import { Menu, X, PieChart, ListChecks, Sliders } from "lucide-react";
 import { cn } from "@/lib/utils";
 // L.POINT 로고는 SVG로 대체하여 사용
 const LPointLogo = () => (
@@ -21,14 +21,14 @@ export default function Layout({ children }: LayoutProps) {
     {
       header: "메인",
       items: [
-        { path: "/", label: "Overview", key: "dashboard", icon: BarChart3 }
+        { path: "/", label: "Overview", key: "dashboard", icon: PieChart, color: "#FF6B6B" }
       ]
     },
     {
       header: "검증/검토",
       items: [
-        { path: "/category", label: "Category Review", key: "category", icon: CheckSquare },
-        { path: "/attribute", label: "Attribute Review", key: "attribute", icon: Settings }
+        { path: "/category", label: "Category Review", key: "category", icon: ListChecks, color: "#4ECDC4" },
+        { path: "/attribute", label: "Attribute Review", key: "attribute", icon: Sliders, color: "#45B7D1" }
       ]
     }
   ];
@@ -75,7 +75,7 @@ export default function Layout({ children }: LayoutProps) {
 
       {/* Left Sidebar */}
       <div className={cn(
-        "fixed left-0 w-64 bg-[#F9FAFB] shadow-lg transform transition-transform duration-300 ease-in-out z-50 overflow-y-auto",
+        "fixed left-0 w-56 bg-[#F9FAFB] shadow-lg transform transition-transform duration-300 ease-in-out z-50 overflow-y-auto",
         "h-[calc(100vh-76px)]",
         sidebarOpen ? "translate-x-0" : "-translate-x-full"
       )}
@@ -107,10 +107,10 @@ export default function Layout({ children }: LayoutProps) {
                           style={{ fontSize: '14px', borderLeftWidth: '3px' }}
                         >
                           <IconComponent 
-                            className={cn(
-                              "w-5 h-5 mr-3",
-                              isActive(item.path) ? "text-[#009BFA]" : "text-[#6B7280]"
-                            )}
+                            className="w-5 h-5 mr-2"
+                            style={{ 
+                              color: isActive(item.path) ? "#009BFA" : item.color 
+                            }}
                           />
                           {item.label}
                         </div>
@@ -128,7 +128,7 @@ export default function Layout({ children }: LayoutProps) {
       <main 
         className={cn(
           "transition-all duration-300 ease-in-out py-6 px-4 sm:px-6 lg:px-8",
-          sidebarOpen ? "ml-64" : "ml-0" // 사이드바 너비만큼 마진
+          sidebarOpen ? "ml-56" : "ml-0" // 사이드바 너비만큼 마진
         )}
         style={{ paddingTop: '100px' }} // 상단 네비게이션 + 여백
       >
