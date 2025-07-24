@@ -273,40 +273,39 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* DeepnTip L.POINT Footer */}
-      <footer className="bg-[#002c5f] text-white mt-16 font-pretendard">
-        <div className="max-w-7xl mx-auto px-6 py-16">
+      {/* L.POINT Style Footer */}
+      <footer className="bg-[#F7F7F7] border-t border-gray-200 mt-16 font-pretendard">
+        <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="text-left">
             <div className="mb-8">
               <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-[#009BFA] rounded-full flex items-center justify-center mr-4">
-                  <span className="text-white font-bold text-xl">L</span>
+                <div className="w-10 h-10 bg-[#009BFA] rounded-full flex items-center justify-center mr-3">
+                  <span className="text-white font-bold text-lg">L</span>
                 </div>
-                <span className="text-3xl font-bold">L.POINT</span>
+                <span className="text-2xl font-bold text-[#333333]">L.POINT</span>
               </div>
-              <p className="text-base text-gray-300 leading-relaxed mb-6" style={{ fontSize: '14px' }}>
-                롯데그룹의 통합 멤버십 서비스
+            </div>
+            
+            <div className="mb-8">
+              <div className="flex flex-wrap gap-6 text-[#666666]" style={{ fontSize: '13px' }}>
+                <a href="#" className="hover:text-[#009BFA] transition-colors">회사소개</a>
+                <a href="#" className="hover:text-[#009BFA] transition-colors">이용약관</a>
+                <a href="#" className="hover:text-[#009BFA] transition-colors font-semibold">개인정보처리방침</a>
+                <a href="#" className="hover:text-[#009BFA] transition-colors">위치기반서비스 이용약관</a>
+                <a href="#" className="hover:text-[#009BFA] transition-colors">고객센터</a>
+                <a href="#" className="hover:text-[#009BFA] transition-colors">제휴문의</a>
+              </div>
+            </div>
+            
+            <div className="text-[#666666] leading-relaxed space-y-1" style={{ fontSize: '12px' }}>
+              <p className="mb-3">
+                <span className="font-semibold">주식회사 롯데멤버스</span> | 대표이사 : 강승일 | 개인정보보호책임자 : 김영진
               </p>
-            </div>
-            
-            <div className="mb-10">
-              <div className="flex flex-wrap gap-6" style={{ fontSize: '13px' }}>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">회사소개</a>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">이용약관</a>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">개인정보처리방침</a>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">위치기반서비스 이용약관</a>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">고객센터</a>
-              </div>
-            </div>
-            
-            <div className="text-gray-400 leading-relaxed space-y-2" style={{ fontSize: '12px' }}>
-              <p>주식회사 롯데멤버스 | 대표이사 : 강승일</p>
               <p>서울특별시 송파구 올림픽로 300 롯데월드타워 18층</p>
               <p>사업자등록번호 : 704-81-00317 | 통신판매업신고번호 : 2020-서울송파-3234</p>
-              <p>개인정보보호책임자 : 김영진</p>
-              <p>고객센터 : 1899-7001 (평일 09:00~18:00, 토·일·공휴일 휴무)</p>
-              <p className="mt-6 pt-4 border-t border-gray-600">
-                Copyright © LOTTE Members Co., Ltd. All rights reserved.
+              <p className="mb-3">고객센터 : 1899-7001 (평일 09:00~18:00, 토·일·공휴일 휴무)</p>
+              <p className="text-[#888888] text-xs">
+                Copyright © LOTTE Members Co., Ltd. All Rights Reserved.
               </p>
             </div>
           </div>
