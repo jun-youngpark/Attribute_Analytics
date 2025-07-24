@@ -312,26 +312,7 @@ export default function CategoryVerification() {
           </table>
         </div>
         
-        {/* Footer - Pagination and Action Buttons */}
-        <div className="flex justify-between items-center p-4 border-t border-gray-200 bg-white">
-          <div className="text-sm text-[#6B7280]">
-            페이지 {currentPage} / {totalPages}
-          </div>
-          <div className="flex space-x-3">
-            <button 
-              onClick={handleCancel}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors"
-            >
-              취소
-            </button>
-            <button 
-              onClick={handleSaveAndNext}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#009BFA] border border-transparent rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#009BFA] transition-colors"
-            >
-              검토 저장 및 다음 →
-            </button>
-          </div>
-        </div>
+
       </Card>
 
       {/* Action Buttons - Styled like Attribute Review page */}
