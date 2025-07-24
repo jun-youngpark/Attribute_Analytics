@@ -169,7 +169,7 @@ export default function AttributeVerification() {
                           "flex flex-col space-y-1 border-2 rounded-lg p-3 cursor-pointer transition-colors h-20",
                           dbOption ? (
                             attribute.selectedValue === dbOption.id
-                              ? "border-green-500 bg-green-50"
+                              ? "border-[#ED1C24] bg-[#FDEBEB]"
                               : "border-gray-200 hover:border-gray-300"
                           ) : "border-gray-100 bg-gray-50 cursor-not-allowed opacity-50"
                         )}
@@ -179,7 +179,7 @@ export default function AttributeVerification() {
                             "text-xs font-medium",
                             dbOption ? (
                               attribute.selectedValue === dbOption.id
-                                ? "text-green-700"
+                                ? "text-[#ED1C24]"
                                 : "text-gray-600"
                             ) : "text-gray-400"
                           )}>
@@ -256,9 +256,10 @@ export default function AttributeVerification() {
               </Button>
               <Button 
                 style={{ backgroundColor: '#009BFA' }} 
-                className="hover:opacity-90 text-white"
+                className="hover:opacity-90 text-white flex items-center gap-2"
               >
                 저장 및 다음
+                <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </div>
