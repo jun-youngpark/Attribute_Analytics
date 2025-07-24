@@ -1,12 +1,21 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
-import { Package, CheckCircle, Clock, Percent, TrendingUp, Users } from "lucide-react";
-import { Link } from "wouter";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Package, CheckCircle, Clock, Percent, TrendingUp, Users, FileText, Search, Edit, CheckSquare } from "lucide-react";
+import { useLocation } from "wouter";
 
 
 export default function Dashboard() {
+  const [showStartModal, setShowStartModal] = useState(false);
+  const [, setLocation] = useLocation();
+
+  // 검수 대상 데이터 상태
+  const categoryReviewCount = 700; // 카테고리 검수 대상
+  const attributeReviewCount = 0;  // 속성 검수 대상 (현재 없음)
+
   const statusCards = [
     {
       title: "전체 제품",
@@ -55,25 +64,117 @@ export default function Dashboard() {
     { name: "상품팀 C", completed: 432, total: 704, percentage: 61 },
   ];
 
+  // 4단계 프로세스 단계
+  const processSteps = [
+    {
+      step: 1,
+      title: "데이터 수집",
+      description: "제휴사 제품 데이터 수집",
+      icon: FileText,
+      status: "completed"
+    },
+    {
+      step: 2,
+      title: "AI 분석",
+      description: "AI 자동 카테고리 분류",
+      icon: Search,
+      status: "completed"
+    },
+    {
+      step: 3,
+      title: "검수 진행",
+      description: "담당자 검토 및 수정",
+      icon: Edit,
+      status: "current"
+    },
+    {
+      step: 4,
+      title: "검수 완료",
+      description: "최종 승인 및 적용",
+      icon: CheckSquare,
+      status: "pending"
+    }
+  ];
+
+  const handleStartReview = () => {
+    setShowStartModal(true);
+  };
+
+  const handleCategoryReview = () => {
+    setShowStartModal(false);
+    setLocation("/category");
+  };
+
+  const handleAttributeReview = () => {
+    setShowStartModal(false);
+    setLocation("/attribute");
+  };
+
   return (
     <div>
-      <div className="mb-8">
+      {/* 제목 섹션 */}
+      <div className="mb-8" style={{ marginTop: '4px' }}>
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-3xl font-bold text-slate-900">Overview</h2>
-            <p className="text-slate-600 mt-1">전체 제품 데이터 검증 진행 상황을 한눈에 확인하세요</p>
           </div>
-          <div className="flex space-x-3">
-            <Link href="/category">
-              <Button style={{ backgroundColor: '#009BFA' }} className="hover:opacity-90 text-white">
-                카테고리 검증 시작
-              </Button>
-            </Link>
-            <Link href="/attribute">
-              <Button variant="outline" className="border-slate-300 text-slate-700 hover:bg-slate-50">
-                속성 검증 시작
-              </Button>
-            </Link>
+          <div>
+            <Button 
+              onClick={handleStartReview}
+              style={{ backgroundColor: '#009BFA' }} 
+              className="hover:opacity-90 text-white px-6 py-2"
+            >
+              검수 시작
+            </Button>
+          </div>
+        </div>
+      </div>
+
+      {/* 4단계 프로세스 시각화 */}
+      <div className="mb-8">
+        <div className="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 className="text-lg font-semibold text-slate-900 mb-6">업무 절차</h3>
+          <div className="flex items-center justify-between">
+            {processSteps.map((step, index) => (
+              <div key={step.step} className="flex items-center">
+                <div className="flex flex-col items-center">
+                  <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 ${
+                    step.status === 'completed' 
+                      ? 'bg-green-100 border-2 border-green-500' 
+                      : step.status === 'current'
+                      ? 'bg-blue-100 border-2 border-[#009BFA]'
+                      : 'bg-gray-100 border-2 border-gray-300'
+                  }`}>
+                    <step.icon className={`w-5 h-5 ${
+                      step.status === 'completed' 
+                        ? 'text-green-600' 
+                        : step.status === 'current'
+                        ? 'text-[#009BFA]'
+                        : 'text-gray-400'
+                    }`} />
+                  </div>
+                  <div className="text-center">
+                    <div className={`text-sm font-semibold mb-1 ${
+                      step.status === 'completed' 
+                        ? 'text-green-600' 
+                        : step.status === 'current'
+                        ? 'text-[#009BFA]'
+                        : 'text-gray-400'
+                    }`}>
+                      {step.title}
+                    </div>
+                    <div className="text-xs text-slate-500 max-w-20 leading-tight">
+                      {step.description}
+                    </div>
+                  </div>
+                </div>
+                {index < processSteps.length - 1 && (
+                  <div className={`w-16 h-0.5 mx-4 ${
+                    step.status === 'completed' ? 'bg-green-300' : 'bg-gray-200'
+                  }`} />
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -198,6 +299,81 @@ export default function Dashboard() {
           </div>
         </CardContent>
       </Card>
+
+      {/* 검수 시작 모달 */}
+      <Dialog open={showStartModal} onOpenChange={setShowStartModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-lg font-semibold text-slate-900">
+              데이터 검수를 시작하시겠습니까?
+            </DialogTitle>
+            <DialogDescription className="text-slate-600 mt-2">
+              검수할 데이터 유형을 선택해주세요.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="py-4">
+            {(categoryReviewCount > 0 || attributeReviewCount > 0) ? (
+              <div className="space-y-3">
+                <Button
+                  onClick={handleCategoryReview}
+                  disabled={categoryReviewCount === 0}
+                  className={`w-full justify-start text-left p-4 h-auto ${
+                    categoryReviewCount > 0 
+                      ? 'bg-[#009BFA] hover:bg-[#0088e0] text-white' 
+                      : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                  }`}
+                >
+                  <div>
+                    <div className="font-semibold">카테고리 검수</div>
+                    <div className="text-sm opacity-90">
+                      {categoryReviewCount > 0 ? `${categoryReviewCount}개 대상` : '검수 대상 없음'}
+                    </div>
+                  </div>
+                </Button>
+                
+                <Button
+                  onClick={handleAttributeReview}
+                  disabled={attributeReviewCount === 0}
+                  variant="outline"
+                  className={`w-full justify-start text-left p-4 h-auto ${
+                    attributeReviewCount > 0 
+                      ? 'border-slate-300 text-slate-700 hover:bg-slate-50' 
+                      : 'border-gray-200 text-gray-400 cursor-not-allowed'
+                  }`}
+                >
+                  <div>
+                    <div className="font-semibold">속성 검수</div>
+                    <div className="text-sm opacity-70">
+                      {attributeReviewCount > 0 ? `${attributeReviewCount}개 대상` : '검수 대상 없음'}
+                    </div>
+                  </div>
+                </Button>
+              </div>
+            ) : (
+              <div className="text-center py-8">
+                <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                <p className="text-lg font-semibold text-slate-900 mb-2">
+                  현재는 모든 데이터 검수가 완료되었어요!
+                </p>
+                <p className="text-sm text-slate-600">
+                  새로운 검수 대상이 있을 때 다시 확인해주세요.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <DialogFooter className="sm:justify-center">
+            <Button 
+              onClick={() => setShowStartModal(false)}
+              variant="outline" 
+              className="border-slate-300 text-slate-700"
+            >
+              취소
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
