@@ -137,7 +137,7 @@ export default function Dashboard() {
           {/* 스테퍼 컨테이너 */}
           <div className="relative px-1">
             {/* 연결선 */}
-            <div className="absolute top-2.5 left-8 right-8 h-px bg-[#C9CDD2] z-0">
+            <div className="absolute top-2.5 left-12 right-12 h-px bg-[#C9CDD2] z-0">
               <div 
                 className="h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
                 style={{ 
