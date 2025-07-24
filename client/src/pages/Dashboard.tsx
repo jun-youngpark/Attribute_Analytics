@@ -64,7 +64,7 @@ export default function Dashboard() {
     { name: "상품팀 C", completed: 432, total: 704, percentage: 61 },
   ];
 
-  // 검수 완료 로직
+  // 검수 완료 로직 - 2단계와 3단계가 병렬 처리
   const isAllReviewCompleted = categoryReviewCount === 0 && attributeReviewCount === 0;
 
   // 4단계 프로세스 단계
@@ -81,14 +81,14 @@ export default function Dashboard() {
       title: "카테고리 검수",
       description: "카테고리 분류 검토",
       icon: Search,
-      status: isAllReviewCompleted ? "completed" : (categoryReviewCount > 0 ? "current" : "completed")
+      status: isAllReviewCompleted ? "completed" : "current"
     },
     {
       step: 3,
       title: "속성 정보 검수",
       description: "속성 분류 검토",
       icon: Edit,
-      status: isAllReviewCompleted ? "completed" : (attributeReviewCount > 0 ? "current" : "pending")
+      status: isAllReviewCompleted ? "completed" : "current"
     },
     {
       step: 4,
@@ -135,19 +135,17 @@ export default function Dashboard() {
 
       {/* 4단계 프로세스 스테퍼 UI */}
       <div className="mb-8">
-        <div className="bg-gradient-to-br from-[#F9FAFB] to-white rounded-xl border border-slate-200 p-6 shadow-sm max-w-5xl mx-auto">
-          <h3 className="text-lg font-semibold text-slate-900 mb-6 text-center">데이터 검수 진행 단계</h3>
+        <div className="bg-gradient-to-br from-[#F9FAFB] to-white rounded-lg border border-slate-200 py-4 px-6 shadow-sm max-w-4xl mx-auto">
+          <h3 className="text-base font-semibold text-slate-900 mb-4 text-center">데이터 검수 진행 단계</h3>
           
           {/* 스테퍼 컨테이너 */}
-          <div className="relative px-4">
+          <div className="relative px-2">
             {/* 연결선 */}
-            <div className="absolute top-5 left-16 right-16 h-1 bg-[#C9CDD2] rounded-full z-0">
+            <div className="absolute top-3 left-12 right-12 h-0.5 bg-[#C9CDD2] rounded-full z-0">
               <div 
                 className="h-full bg-[#009BFA] rounded-full transition-all duration-700 ease-in-out"
                 style={{ 
-                  width: isAllReviewCompleted ? '100%' : 
-                         (categoryReviewCount > 0 ? '33.33%' : 
-                          attributeReviewCount > 0 ? '66.66%' : '33.33%')
+                  width: isAllReviewCompleted ? '100%' : '66.66%' // 2,3단계가 병렬이므로 66.66%까지 진행
                 }}
               />
             </div>
@@ -157,40 +155,40 @@ export default function Dashboard() {
               {processSteps.map((step, index) => (
                 <div 
                   key={step.step} 
-                  className="flex flex-col items-center w-28 cursor-pointer group transition-transform duration-200 hover:scale-105"
+                  className="flex flex-col items-center w-24 cursor-pointer group transition-transform duration-200 hover:scale-105"
                 >
                   {/* 단계 아이콘 */}
-                  <div className={`relative w-10 h-10 rounded-full flex items-center justify-center mb-3 transition-all duration-300 border-2 ${
+                  <div className={`relative w-6 h-6 rounded-full flex items-center justify-center mb-2 transition-all duration-300 border ${
                     step.status === 'completed' 
-                      ? 'bg-[#009BFA] border-[#009BFA] shadow-md' 
+                      ? 'bg-[#009BFA] border-[#009BFA] shadow-sm' 
                       : step.status === 'current'
-                      ? 'bg-white border-[#009BFA] shadow-lg ring-4 ring-[#009BFA]/20'
+                      ? 'bg-white border-[#009BFA] shadow ring-2 ring-[#009BFA]/20'
                       : 'bg-white border-[#C9CDD2]'
                   }`}>
                     {step.status === 'completed' ? (
                       // ✅ 완료 체크마크
-                      <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                     ) : step.status === 'current' ? (
                       // 🔵 현재 진행 원형
-                      <div className="w-4 h-4 bg-[#009BFA] rounded-full animate-pulse" />
+                      <div className="w-2.5 h-2.5 bg-[#009BFA] rounded-full animate-pulse" />
                     ) : (
                       // ⚪️ 대기 빈 원형
-                      <div className="w-4 h-4 border-2 border-[#C9CDD2] rounded-full" />
+                      <div className="w-2.5 h-2.5 border border-[#C9CDD2] rounded-full" />
                     )}
                   </div>
                   
                   {/* 단계 정보 */}
                   <div className="text-center">
-                    <div className={`text-xs font-medium mb-1 transition-colors duration-300 whitespace-nowrap ${
+                    <div className={`text-xs font-medium mb-0.5 transition-colors duration-300 whitespace-nowrap ${
                       step.status === 'completed' || step.status === 'current'
                         ? 'text-[#009BFA]' 
                         : 'text-[#C9CDD2]'
                     }`}>
                       STEP {step.step}
                     </div>
-                    <div className={`text-sm font-semibold mb-1 transition-colors duration-300 whitespace-nowrap ${
+                    <div className={`text-xs font-semibold mb-0.5 transition-colors duration-300 whitespace-nowrap ${
                       step.status === 'completed' || step.status === 'current'
                         ? 'text-slate-800' 
                         : 'text-[#C9CDD2]'
