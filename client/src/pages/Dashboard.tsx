@@ -235,7 +235,7 @@ export default function Dashboard() {
                     <span className="font-medium">{category.name}</span>
                     <span className="font-semibold">{category.progress}%</span>
                   </div>
-                  <Progress value={category.progress} className="h-3" />
+                  <Progress value={category.progress} className="h-3 overflow-hidden" />
                 </div>
               ))}
             </div>
