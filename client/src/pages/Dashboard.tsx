@@ -13,8 +13,8 @@ export default function Dashboard() {
   const [, setLocation] = useLocation();
 
   // 검수 대상 데이터 상태
-  const categoryReviewCount = 700; // 카테고리 검수 대상
-  const attributeReviewCount = 0;  // 속성 검수 대상 (현재 없음)
+  const categoryReviewCount = 700; // 카테고리 검수 대상  
+  const attributeReviewCount = 850; // 속성 검수 대상
 
   const statusCards = [
     {
@@ -35,7 +35,7 @@ export default function Dashboard() {
     },
     {
       title: "검증 대기",
-      value: "700",
+      value: `${categoryReviewCount + attributeReviewCount}`,
       icon: Clock,
       color: "text-orange-600",
       bgColor: "bg-orange-50",
@@ -355,16 +355,15 @@ export default function Dashboard() {
                 <Button
                   onClick={handleAttributeReview}
                   disabled={attributeReviewCount <= 0}
-                  variant="outline"
                   className={`w-full justify-start text-left p-4 h-auto ${
                     attributeReviewCount > 0 
-                      ? 'border-slate-300 text-slate-700 hover:bg-slate-50' 
-                      : 'border-gray-200 text-gray-400 cursor-not-allowed'
+                      ? 'bg-green-600 hover:bg-green-700 text-white' 
+                      : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                   }`}
                 >
                   <div>
-                    <div className="font-semibold">속성 검수</div>
-                    <div className="text-sm opacity-70">
+                    <div className="font-semibold">속성 정보 검수</div>
+                    <div className="text-sm opacity-90">
                       {attributeReviewCount > 0 ? `${attributeReviewCount}개 대상` : '검수 대상 없음'}
                     </div>
                   </div>
