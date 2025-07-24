@@ -185,9 +185,7 @@ export default function AttributeVerification() {
                           )}>
                             기존 데이터
                           </span>
-                          {dbOption && (
-                            <RadioGroupItem value={dbOption.id} id={dbOption.id} />
-                          )}
+
                         </div>
                         <p className={cn(
                           "text-sm font-semibold flex-1 flex items-center",
@@ -223,15 +221,10 @@ export default function AttributeVerification() {
                           )}>
                             AI 추천값
                           </span>
-                          {aiOption && (
-                            <RadioGroupItem value={aiOption.id} id={aiOption.id} />
-                          )}
+
                         </div>
                         <p className="text-sm font-semibold text-gray-900 flex-1 flex items-center">
                           {aiOption?.value}
-                        </p>
-                        <p className="text-xs text-gray-500">
-                          {aiOption?.confidence ? `신뢰도: ${aiOption.confidence}%` : ""}
                         </p>
                       </Label>
                     </div>
