@@ -1,12 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useLocation } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
+import { Search } from "lucide-react";
 import { sampleProducts } from "@/lib/sampleData";
 import { cn } from "@/lib/utils";
 
@@ -18,19 +20,38 @@ export default function CategoryVerification() {
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [categorySelections, setCategorySelections] = useState<{[key: number]: string}>({});
+  const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
   const itemsPerPage = 20;
-  const totalItems = sampleProducts.length;
+  const totalItems = searchFilteredProducts.length;
   const totalPages = Math.ceil(totalItems / itemsPerPage);
   const completedItems = (currentPage - 1) * itemsPerPage;
   const remainingItems = totalItems - completedItems;
   const progressPercentage = (completedItems / totalItems) * 100;
 
+  // 검색 필터링 로직
+  const searchFilteredProducts = useMemo(() => {
+    if (!searchQuery.trim()) {
+      return sampleProducts;
+    }
+    
+    const query = searchQuery.toLowerCase().trim();
+    const matchedProducts = sampleProducts.filter(product =>
+      product.name.toLowerCase().includes(query)
+    );
+    const unmatchedProducts = sampleProducts.filter(product =>
+      !product.name.toLowerCase().includes(query)
+    );
+    
+    // 매칭된 상품을 상단에, 나머지를 하단에 배치
+    return [...matchedProducts, ...unmatchedProducts];
+  }, [searchQuery]);
+
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
-  const filteredProducts = sampleProducts.slice(startIndex, endIndex);
+  const filteredProducts = searchFilteredProducts.slice(startIndex, endIndex);
 
   const handleSelectAll = () => {
     if (selectAll) {
@@ -94,7 +115,7 @@ export default function CategoryVerification() {
     }
   };
 
-  // 페이지가 변경되거나 초기 로드 시 기본값 설정
+  // 페이지가 변경되거나 검색 결과가 변경될 때 기본값 설정
   useEffect(() => {
     // 모든 아이템을 기본 선택
     const allIndices = filteredProducts.map((_, index) => index);
@@ -110,31 +131,48 @@ export default function CategoryVerification() {
     setModifiedCategories(new Set());
   }, [currentPage, filteredProducts.length]);
 
+  // 검색어 변경 시 첫 페이지로 이동
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery]);
+
   useEffect(() => {
     setSelectAll(selectedItems.size === filteredProducts.length && filteredProducts.length > 0);
   }, [selectedItems.size, filteredProducts.length]);
 
   return (
     <div>
-      {/* Data Section with Progress */}
+      {/* Header with Title and Search */}
       <div className="mb-6" style={{ marginTop: '4px' }}>
         <div className="flex items-center justify-between mb-4" style={{ marginBottom: '16px' }}>
           <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
           
-          <div className="flex items-center space-x-4 text-sm font-medium text-slate-700">
-            <span>
-              검토 진행 현황 : <span className="text-[#009BFA] font-bold">{completedItems}</span> / {completedItems + remainingItems}
-            </span>
-            <span className="text-gray-400">|</span>
-            <div className="flex items-center space-x-2">
-              <span>진행률 : <span className="text-[#009BFA] font-bold">{progressPercentage.toFixed(0)}%</span></span>
-              <div className="w-20 h-1 bg-gray-200 rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-[#009BFA] rounded-full transition-all duration-300"
-                  style={{ width: `${progressPercentage}%` }}
-                ></div>
-              </div>
-
+          {/* Search Input */}
+          <div className="relative w-80">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+            <Input
+              type="text"
+              placeholder="상품명을 검색해보세요"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 pr-4 py-2 w-full border-gray-300 focus:border-[#009BFA] focus:ring-[#009BFA] font-pretendard"
+            />
+          </div>
+        </div>
+        
+        {/* Progress Section - Moved Below Title */}
+        <div className="flex items-center space-x-4 text-sm font-medium text-slate-700">
+          <span>
+            검토 진행 현황 : <span className="text-[#009BFA] font-bold">{completedItems}</span> / {completedItems + remainingItems}
+          </span>
+          <span className="text-gray-400">|</span>
+          <div className="flex items-center space-x-2">
+            <span>진행률 : <span className="text-[#009BFA] font-bold">{progressPercentage.toFixed(0)}%</span></span>
+            <div className="w-20 h-1 bg-gray-200 rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-[#009BFA] rounded-full transition-all duration-300"
+                style={{ width: `${progressPercentage}%` }}
+              ></div>
             </div>
           </div>
         </div>
@@ -159,7 +197,7 @@ export default function CategoryVerification() {
                   판매 상품 코드
                 </th>
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-48 whitespace-nowrap">
-                  제품명
+                  상품명
                 </th>
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-56 whitespace-nowrap">
                   원본 카테고리 분류
