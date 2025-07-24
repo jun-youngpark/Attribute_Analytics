@@ -121,78 +121,122 @@ export default function AttributeVerification() {
       {/* Product Info */}
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>제품 정보</CardTitle>
+          <CardTitle className="text-base">제품 정보</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <label className="text-sm text-slate-600">제품명</label>
-              <p className="font-medium text-slate-900">{productInfo.name}</p>
+              <label className="text-xs text-slate-600">제품명</label>
+              <p className="font-medium text-slate-900 text-sm">{productInfo.name}</p>
             </div>
             <div>
-              <label className="text-sm text-slate-600">제품코드</label>
-              <p className="font-medium text-slate-900">{productInfo.code}</p>
+              <label className="text-xs text-slate-600">제품코드</label>
+              <p className="font-medium text-slate-900 text-sm">{productInfo.code}</p>
             </div>
             <div>
-              <label className="text-sm text-slate-600">회사</label>
-              <p className="font-medium text-slate-900">{productInfo.company}</p>
+              <label className="text-xs text-slate-600">회사</label>
+              <p className="font-medium text-slate-900 text-sm">{productInfo.company}</p>
             </div>
             <div>
-              <label className="text-sm text-slate-600">카테고리</label>
-              <p className="font-medium text-slate-900">{productInfo.category}</p>
+              <label className="text-xs text-slate-600">카테고리</label>
+              <p className="font-medium text-slate-900 text-sm">{productInfo.category}</p>
             </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Attributes */}
-      <div className="space-y-6">
+      <div className="space-y-4">
         {attributes.map((attribute, attributeIndex) => (
           <Card key={attributeIndex}>
-            <CardHeader>
-              <CardTitle>{attribute.name}</CardTitle>
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base">{attribute.name}</CardTitle>
             </CardHeader>
             <CardContent>
               <RadioGroup
                 value={attribute.selectedValue}
                 onValueChange={(value) => handleAttributeChange(attributeIndex, value)}
-                className="grid grid-cols-1 md:grid-cols-2 gap-4"
+                className="grid grid-cols-2 gap-4"
               >
-                {attribute.options.map((option) => (
-                  <div key={option.id} className="relative">
-                    <Label
-                      htmlFor={option.id}
-                      className={cn(
-                        "flex flex-col space-y-2 border-2 rounded-lg p-4 cursor-pointer transition-colors",
-                        attribute.selectedValue === option.id
-                          ? option.type === "ai"
-                            ? "attribute-card-selected-ai"
-                            : "attribute-card-selected-db"
-                          : "border-gray-200 hover:border-gray-300"
-                      )}
-                    >
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={cn(
-                            "text-sm font-medium",
-                            attribute.selectedValue === option.id
-                              ? option.type === "ai"
-                                ? "text-blue-700"
-                                : "text-green-700"
-                              : "text-gray-600"
+                {/* 기존 데이터 - Left Side */}
+                {(() => {
+                  const dbOption = attribute.options.find(opt => opt.type === "db");
+                  return (
+                    <div className="relative">
+                      <Label
+                        htmlFor={dbOption?.id}
+                        className={cn(
+                          "flex flex-col space-y-1 border-2 rounded-lg p-3 cursor-pointer transition-colors h-20",
+                          dbOption ? (
+                            attribute.selectedValue === dbOption.id
+                              ? "border-green-500 bg-green-50"
+                              : "border-gray-200 hover:border-gray-300"
+                          ) : "border-gray-100 bg-gray-50 cursor-not-allowed opacity-50"
+                        )}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className={cn(
+                            "text-xs font-medium",
+                            dbOption ? (
+                              attribute.selectedValue === dbOption.id
+                                ? "text-green-700"
+                                : "text-gray-600"
+                            ) : "text-gray-400"
+                          )}>
+                            기존 데이터
+                          </span>
+                          {dbOption && (
+                            <RadioGroupItem value={dbOption.id} id={dbOption.id} />
                           )}
-                        >
-                          {option.label}
-                        </span>
-                        <RadioGroupItem value={option.id} id={option.id} />
-                      </div>
-                      <p className="text-lg font-semibold text-gray-900">{option.value}</p>
-                      <p className="text-sm text-gray-600">
-                        {option.confidence ? `신뢰도: ${option.confidence}%` : "기존 데이터"}
-                      </p>
-                    </Label>
-                  </div>
-                ))}
+                        </div>
+                        <p className={cn(
+                          "text-sm font-semibold flex-1 flex items-center",
+                          dbOption ? "text-gray-900" : "text-gray-400"
+                        )}>
+                          {dbOption?.value || "데이터 없음"}
+                        </p>
+                      </Label>
+                    </div>
+                  );
+                })()}
+
+                {/* AI 추천 데이터 - Right Side */}
+                {(() => {
+                  const aiOption = attribute.options.find(opt => opt.type === "ai");
+                  return (
+                    <div className="relative">
+                      <Label
+                        htmlFor={aiOption?.id}
+                        className={cn(
+                          "flex flex-col space-y-1 border-2 rounded-lg p-3 cursor-pointer transition-colors h-20",
+                          attribute.selectedValue === aiOption?.id
+                            ? "border-blue-500 bg-blue-50"
+                            : "border-gray-200 hover:border-gray-300"
+                        )}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className={cn(
+                            "text-xs font-medium",
+                            attribute.selectedValue === aiOption?.id
+                              ? "text-blue-700"
+                              : "text-gray-600"
+                          )}>
+                            AI 추천값
+                          </span>
+                          {aiOption && (
+                            <RadioGroupItem value={aiOption.id} id={aiOption.id} />
+                          )}
+                        </div>
+                        <p className="text-sm font-semibold text-gray-900 flex-1 flex items-center">
+                          {aiOption?.value}
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          {aiOption?.confidence ? `신뢰도: ${aiOption.confidence}%` : ""}
+                        </p>
+                      </Label>
+                    </div>
+                  );
+                })()}
               </RadioGroup>
             </CardContent>
           </Card>
@@ -203,17 +247,18 @@ export default function AttributeVerification() {
       <Card className="mt-8">
         <CardContent className="p-6">
           <div className="flex justify-between items-center">
-            <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              이전 제품
-            </Button>
+            <div className="text-sm text-[#6B7280]">
+              현재 제품: {currentProduct} / {totalProducts}
+            </div>
             <div className="flex space-x-4">
-              <Button variant="secondary" className="bg-slate-200 hover:bg-slate-300 text-slate-700">
-                저장
+              <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
+                취소
               </Button>
-              <Button className="bg-red-500 hover:bg-red-600 text-white">
-                저장 후 다음
-                <ArrowRight className="ml-2 h-4 w-4" />
+              <Button 
+                style={{ backgroundColor: '#009BFA' }} 
+                className="hover:opacity-90 text-white"
+              >
+                저장 및 다음
               </Button>
             </div>
           </div>
