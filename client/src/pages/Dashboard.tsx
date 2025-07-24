@@ -129,13 +129,13 @@ export default function Dashboard() {
           <h3 className="text-sm font-semibold text-slate-900 mb-4 text-center">데이터 검수 진행 단계</h3>
           
           {/* 스테퍼 컨테이너 */}
-          <div className="relative px-2 mb-6">
+          <div className="relative px-4 mb-6">
             {/* 연결선 */}
-            <div className="absolute top-2.5 left-14 right-14 h-px bg-[#C9CDD2] z-0">
+            <div className="absolute top-2.5 h-px bg-[#C9CDD2] z-0" style={{ left: '60px', right: '60px' }}>
               <div 
                 className="h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
                 style={{ 
-                  width: isAllReviewCompleted ? '100%' : '33.33%' // 첫 번째 단계만 완료
+                  width: isAllReviewCompleted ? '100%' : '66.66%' // 첫 번째와 두 번째 단계 완료
                 }}
               />
             </div>
@@ -146,12 +146,12 @@ export default function Dashboard() {
                 <div key={step.step} className="flex flex-col items-center">
                   <div 
                     className={cn(
-                      "w-5 h-5 rounded-full border-2 transition-all duration-300 flex items-center justify-center",
+                      "w-5 h-5 rounded-full border-2 transition-all duration-300 flex items-center justify-center bg-white",
                       step.status === "completed" 
                         ? "bg-[#009BFA] border-[#009BFA]" 
                         : step.status === "current"
-                          ? "bg-white border-[#009BFA] border-2"
-                          : "bg-white border-[#C9CDD2]"
+                          ? "border-[#009BFA]"
+                          : "border-[#C9CDD2]"
                     )}
                   >
                     {step.status === "completed" ? (
@@ -160,11 +160,18 @@ export default function Dashboard() {
                       </svg>
                     ) : step.status === "current" ? (
                       <div className="w-2 h-2 bg-[#009BFA] rounded-full"></div>
-                    ) : null}
+                    ) : (
+                      <div className="w-2 h-2 bg-[#C9CDD2] rounded-full"></div>
+                    )}
                   </div>
                   
                   <div className="mt-2 text-center max-w-[70px]">
-                    <div className="text-xs font-medium text-slate-700 leading-tight">
+                    <div className={cn(
+                      "text-xs font-medium leading-tight",
+                      step.status === "completed" || step.status === "current"
+                        ? "text-[#009BFA]"
+                        : "text-[#C9CDD2]"
+                    )}>
                       {step.title}
                     </div>
                   </div>
@@ -178,7 +185,7 @@ export default function Dashboard() {
             <Button 
               onClick={handleStartReview}
               style={{ backgroundColor: '#009BFA' }} 
-              className="hover:opacity-90 text-white px-8 py-2.5 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 font-medium"
+              className="hover:opacity-90 text-white px-12 py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 font-bold text-base"
             >
               검수 시작
             </Button>
