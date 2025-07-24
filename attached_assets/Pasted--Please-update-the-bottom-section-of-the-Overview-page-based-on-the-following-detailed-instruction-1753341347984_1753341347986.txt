@@ -1,0 +1,71 @@
+📌 Please update the bottom section of the Overview page based on the following detailed instructions:
+
+---
+
+🔹 1. Remove Filter Option Section
+
+- Delete the **entire filter option area currently located at the very bottom** of the Overview page.
+- It should no longer be visible in the layout.
+
+---
+
+🔹 2. Modify Category-based Progress Section ("카테고리별 진행률")
+
+Please adjust this section to show **only the 5 key categories** listed below:
+
+- 생장식품  
+- 주류  
+- 과자  
+- 생활/주방가전  
+- 여성의류
+
+✅ Only show progress data for these 5 categories  
+✅ Hide or remove any other category cards that are not in this list  
+✅ Ensure spacing/layout remains clean and consistent with 5 items
+
+---
+
+🔹 3. Replace Team-based Section with Group Company Status
+
+Update the section currently titled **“팀별 작업 현황”** as follows:
+
+- Change the section title to:  
+  → **“그룹사 데이터별 작업 현황”**
+
+- Replace current team-based content with **group company (그룹사)** based data cards.
+
+✅ For this MVP version, show **progress cards for these 4 group companies**:
+- 롯데마트  
+- 롯데슈퍼  
+- e커머스  
+- K7
+
+Each card should display:
+- 그룹사 이름 (e.g., 롯데마트)
+- 진행률 또는 검수 상태
+
+🛠 This reflects the actual data flow, where each group company's dataset is reviewed separately in this service.
+
+---
+
+🔹 4. Add Global Site Footer
+
+Add a new footer at the **bottom of the entire page**, styled the same way as the one used on:
+
+🔗 https://www.lpoint.com/
+
+✅ Match font size, alignment, background color, and layout structure  
+✅ Include all key elements: copyright, menu links, and logo  
+✅ Footer should appear **below all content** and not overlap with any other components
+
+---
+
+📌 Please double-check all the following:
+
+- Do not leave unused filter components behind in the DOM  
+- Confirm only 5 categories and 4 group companies are rendered  
+- Ensure all section titles are updated exactly as written  
+- Footer must match the source site in layout and visual style
+
+📌 If anything is unclear or conflicts with existing code structure, please ask first.  
+📌 진행 상황은 꼭 **한국어로 답변**해 주세요.

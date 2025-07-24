@@ -52,16 +52,18 @@ export default function Dashboard() {
   ];
 
   const categoryProgress = [
-    { name: "냉장식품", progress: 85 },
-    { name: "생활용품", progress: 68 },
-    { name: "의류", progress: 45 },
-    { name: "전자제품", progress: 92 },
+    { name: "생장식품", progress: 85 },
+    { name: "주류", progress: 68 },
+    { name: "과자", progress: 92 },
+    { name: "생활/주방가전", progress: 76 },
+    { name: "여성의류", progress: 63 },
   ];
 
-  const teamStatus = [
-    { name: "상품팀 A", completed: 523, total: 687, percentage: 76 },
-    { name: "상품팀 B", completed: 892, total: 1156, percentage: 77 },
-    { name: "상품팀 C", completed: 432, total: 704, percentage: 61 },
+  const groupCompanyStatus = [
+    { name: "롯데마트", completed: 1234, total: 1567, percentage: 79 },
+    { name: "롯데슈퍼", completed: 892, total: 1156, percentage: 77 },
+    { name: "e커머스", completed: 678, total: 945, percentage: 72 },
+    { name: "K7", completed: 432, total: 604, percentage: 71 },
   ];
 
   // 검수 완료 로직 - 2단계와 3단계가 병렬 처리
@@ -246,22 +248,22 @@ export default function Dashboard() {
           <CardHeader className="pb-4">
             <CardTitle className="text-slate-800 flex items-center">
               <Users className="h-5 w-5 mr-2 text-red-500" />
-              팀별 작업 현황
+              그룹사 데이터별 작업 현황
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {teamStatus.map((team, index) => (
+              {groupCompanyStatus.map((company, index) => (
                 <div key={index} className="flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
                   <div>
-                    <p className="font-semibold text-slate-900">{team.name}</p>
+                    <p className="font-semibold text-slate-900">{company.name}</p>
                     <p className="text-sm text-slate-600">
-                      완료: <span className="font-medium">{team.completed}</span> / 전체: <span className="font-medium">{team.total}</span>
+                      완료: <span className="font-medium">{company.completed}</span> / 전체: <span className="font-medium">{company.total}</span>
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className={`text-lg font-bold ${team.percentage >= 70 ? 'text-green-600' : 'text-orange-600'}`}>
-                      {team.percentage}%
+                    <span className={`text-lg font-bold ${company.percentage >= 70 ? 'text-green-600' : 'text-orange-600'}`}>
+                      {company.percentage}%
                     </span>
                   </div>
                 </div>
@@ -271,54 +273,69 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* Filter Options */}
-      <Card className="shadow-sm">
-        <CardHeader className="pb-4">
-          <CardTitle className="text-slate-800">필터 옵션</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <Select>
-              <SelectTrigger className="border-slate-200">
-                <SelectValue placeholder="모든 팀" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">모든 팀</SelectItem>
-                <SelectItem value="team-a">상품팀 A</SelectItem>
-                <SelectItem value="team-b">상품팀 B</SelectItem>
-                <SelectItem value="team-c">상품팀 C</SelectItem>
-              </SelectContent>
-            </Select>
+      {/* L.POINT Footer */}
+      <footer className="bg-gray-50 border-t border-gray-200 mt-12">
+        <div className="max-w-7xl mx-auto px-6 py-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="col-span-1">
+              <div className="flex items-center mb-4">
+                <div className="w-8 h-8 bg-[#009BFA] rounded-full flex items-center justify-center mr-3">
+                  <span className="text-white font-bold text-sm">L</span>
+                </div>
+                <span className="text-xl font-bold text-gray-800">L.POINT</span>
+              </div>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                롯데그룹의 통합 멤버십 서비스
+              </p>
+            </div>
             
-            <Select>
-              <SelectTrigger className="border-slate-200">
-                <SelectValue placeholder="모든 상태" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">모든 상태</SelectItem>
-                <SelectItem value="pending">검증 대기</SelectItem>
-                <SelectItem value="in-progress">진행 중</SelectItem>
-                <SelectItem value="completed">완료</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="col-span-1">
+              <h3 className="font-semibold text-gray-800 mb-3">서비스</h3>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li><a href="#" className="hover:text-[#009BFA]">포인트 적립</a></li>
+                <li><a href="#" className="hover:text-[#009BFA]">포인트 사용</a></li>
+                <li><a href="#" className="hover:text-[#009BFA]">혜택 안내</a></li>
+                <li><a href="#" className="hover:text-[#009BFA]">이벤트</a></li>
+              </ul>
+            </div>
             
-            <Select>
-              <SelectTrigger className="border-slate-200">
-                <SelectValue placeholder="모든 검증 타입" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">모든 검증 타입</SelectItem>
-                <SelectItem value="category">카테고리</SelectItem>
-                <SelectItem value="attribute">속성</SelectItem>
-              </SelectContent>
-            </Select>
+            <div className="col-span-1">
+              <h3 className="font-semibold text-gray-800 mb-3">고객지원</h3>
+              <ul className="space-y-2 text-sm text-gray-600">
+                <li><a href="#" className="hover:text-[#009BFA]">공지사항</a></li>
+                <li><a href="#" className="hover:text-[#009BFA]">FAQ</a></li>
+                <li><a href="#" className="hover:text-[#009BFA]">1:1 문의</a></li>
+                <li><a href="#" className="hover:text-[#009BFA]">개인정보처리방침</a></li>
+              </ul>
+            </div>
             
-            <Button className="bg-red-500 hover:bg-red-600 text-white">
-              필터 적용
-            </Button>
+            <div className="col-span-1">
+              <h3 className="font-semibold text-gray-800 mb-3">앱 다운로드</h3>
+              <div className="flex space-x-3">
+                <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
+                  <span className="text-xs text-gray-600">iOS</span>
+                </div>
+                <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
+                  <span className="text-xs text-gray-600">AOS</span>
+                </div>
+              </div>
+            </div>
           </div>
-        </CardContent>
-      </Card>
+          
+          <div className="border-t border-gray-200 mt-8 pt-6">
+            <div className="flex flex-col md:flex-row justify-between items-center">
+              <p className="text-xs text-gray-500">
+                © 2025 LOTTE Holdings Co., Ltd. All rights reserved.
+              </p>
+              <div className="flex space-x-4 mt-4 md:mt-0">
+                <a href="#" className="text-xs text-gray-500 hover:text-[#009BFA]">이용약관</a>
+                <a href="#" className="text-xs text-gray-500 hover:text-[#009BFA]">개인정보처리방침</a>
+                <a href="#" className="text-xs text-gray-500 hover:text-[#009BFA]">영상정보처리기기 운영방침</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
 
       {/* 검수 시작 모달 */}
       <Dialog open={showStartModal} onOpenChange={setShowStartModal}>
