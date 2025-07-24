@@ -289,9 +289,7 @@ export default function Dashboard() {
               <p className="mb-3">
                 <span className="font-semibold">주식회사 롯데멤버스</span> | 대표이사 : 김혜주 | 개인정보보호책임자 : 유두호
               </p>
-              <p>서울특별시 중구 통일로 2길 16 AIA tower, 13-16</p>
-              <p>사업자등록번호 : 704-81-00317 | 통신판매업신고번호 : 2020-서울송파-3234</p>
-              <p className="mb-3">고객센터 : 1899-7001 (평일 09:00~18:00, 토·일·공휴일 휴무)</p>
+              <p className="mb-3">서울특별시 중구 통일로 2길 16 AIA tower, 13-16</p>
               <p className="text-[#888888] text-xs">
                 Copyright © LOTTE Members Co., Ltd. All Rights Reserved.
               </p>
