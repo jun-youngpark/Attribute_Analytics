@@ -147,7 +147,7 @@ export default function CategoryVerification() {
   return (
     <div className="font-pretendard">
       {/* Header Section */}
-      <div className="mb-6" style={{ marginTop: '24px' }}>
+      <div className="mb-6" style={{ marginTop: '12px' }}>
         <div className="mb-4" style={{ marginBottom: '16px' }}>
           <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
         </div>

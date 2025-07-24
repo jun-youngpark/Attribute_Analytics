@@ -101,7 +101,7 @@ export default function AttributeVerification() {
 
   return (
     <div className="font-pretendard">
-      <div className="mb-6" style={{ marginTop: '24px', marginBottom: '16px' }}>
+      <div className="mb-6" style={{ marginTop: '12px', marginBottom: '16px' }}>
         <div className="flex items-center justify-between">
           <h2 className="text-2xl font-bold text-slate-900">Attribute Review</h2>
           

@@ -119,7 +119,7 @@ export default function Dashboard() {
   return (
     <div className="font-pretendard">
       {/* 제목 섹션 */}
-      <div className="mb-8" style={{ marginTop: '24px' }}>
+      <div className="mb-8" style={{ marginTop: '12px' }}>
         <h2 className="text-2xl font-bold text-slate-900">Overview</h2>
       </div>
 

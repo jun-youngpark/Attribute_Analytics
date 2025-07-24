@@ -35,7 +35,7 @@ export default function Layout({ children }: LayoutProps) {
   return (
     <div className="min-h-screen bg-slate-50 relative">
       {/* Top Navigation Bar - 스크롤과 함께 움직임 */}
-      <nav className="bg-white border-b border-[#E5E7EB] w-full relative z-40" style={{ height: '60px', marginTop: '16px', marginBottom: '4px' }}>
+      <nav className="bg-white border-b border-[#E5E7EB] w-full relative z-40" style={{ height: '60px', marginTop: '8px', marginBottom: '8px' }}>
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-full">
             {/* Left Side */}
