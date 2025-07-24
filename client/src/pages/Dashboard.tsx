@@ -132,15 +132,15 @@ export default function Dashboard() {
 
       {/* 4단계 프로세스 스테퍼 UI */}
       <div className="mb-8">
-        <div className="bg-white rounded-xl border border-slate-200 p-8">
-          <h3 className="text-lg font-semibold text-slate-900 mb-8 text-center">데이터 검수 진행 단계</h3>
+        <div className="bg-gradient-to-br from-[#F9FAFB] to-white rounded-xl border border-slate-200 p-8 shadow-sm">
+          <h3 className="text-lg font-semibold text-slate-900 mb-8 text-center font-pretendard">데이터 검수 진행 단계</h3>
           
           {/* 스테퍼 컨테이너 */}
-          <div className="relative">
+          <div className="relative px-8">
             {/* 연결선 */}
-            <div className="absolute top-6 left-0 right-0 h-0.5 bg-gray-200 z-0">
+            <div className="absolute top-5 left-20 right-20 h-1 bg-[#C9CDD2] rounded-full z-0">
               <div 
-                className="h-full bg-gradient-to-r from-green-400 via-green-400 to-[#009BFA] transition-all duration-500"
+                className="h-full bg-[#009BFA] rounded-full transition-all duration-700 ease-in-out"
                 style={{ width: '66.66%' }} // 2단계 완료 + 3단계 진행 중
               />
             </div>
@@ -148,71 +148,55 @@ export default function Dashboard() {
             {/* 스텝들 */}
             <div className="relative z-10 flex justify-between items-start">
               {processSteps.map((step, index) => (
-                <div key={step.step} className="flex flex-col items-center max-w-32">
-                  {/* 단계 번호와 아이콘 */}
-                  <div className={`relative w-12 h-12 rounded-full flex items-center justify-center mb-4 transition-all duration-300 ${
+                <div 
+                  key={step.step} 
+                  className="flex flex-col items-center max-w-32 cursor-pointer group transition-transform duration-200 hover:scale-105"
+                >
+                  {/* 단계 아이콘 */}
+                  <div className={`relative w-10 h-10 rounded-full flex items-center justify-center mb-3 transition-all duration-300 border-2 ${
                     step.status === 'completed' 
-                      ? 'bg-green-500 border-4 border-green-200 shadow-lg' 
+                      ? 'bg-[#009BFA] border-[#009BFA] shadow-md' 
                       : step.status === 'current'
-                      ? 'bg-[#009BFA] border-4 border-blue-200 shadow-lg animate-pulse'
-                      : 'bg-white border-4 border-gray-200'
+                      ? 'bg-white border-[#009BFA] shadow-lg ring-4 ring-[#009BFA]/20'
+                      : 'bg-white border-[#C9CDD2]'
                   }`}>
                     {step.status === 'completed' ? (
-                      <CheckSquare className="w-6 h-6 text-white" />
+                      // ✅ 완료 체크마크
+                      <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
                     ) : step.status === 'current' ? (
-                      <step.icon className="w-6 h-6 text-white" />
+                      // 🔵 현재 진행 원형
+                      <div className="w-4 h-4 bg-[#009BFA] rounded-full animate-pulse" />
                     ) : (
-                      <span className="text-sm font-bold text-gray-400">{step.step}</span>
-                    )}
-                    
-                    {/* 완료 체크마크 오버레이 */}
-                    {step.status === 'completed' && (
-                      <div className="absolute -top-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center">
-                        <div className="w-2 h-2 bg-green-500 rounded-full" />
-                      </div>
+                      // ⚪️ 대기 빈 원형
+                      <div className="w-4 h-4 border-2 border-[#C9CDD2] rounded-full" />
                     )}
                   </div>
                   
                   {/* 단계 정보 */}
-                  <div className="text-center">
-                    <div className={`text-sm font-bold mb-2 transition-colors duration-300 ${
-                      step.status === 'completed' 
-                        ? 'text-green-600' 
-                        : step.status === 'current'
-                        ? 'text-[#009BFA]'
-                        : 'text-gray-500'
+                  <div className="text-center font-pretendard">
+                    <div className={`text-xs font-medium mb-1 transition-colors duration-300 ${
+                      step.status === 'completed' || step.status === 'current'
+                        ? 'text-[#009BFA]' 
+                        : 'text-[#C9CDD2]'
                     }`}>
                       Step {step.step}
                     </div>
-                    <div className={`text-sm font-semibold mb-1 ${
-                      step.status === 'completed' 
-                        ? 'text-green-700' 
-                        : step.status === 'current'
-                        ? 'text-[#009BFA]'
-                        : 'text-gray-400'
+                    <div className={`text-sm font-semibold mb-1 transition-colors duration-300 ${
+                      step.status === 'completed' || step.status === 'current'
+                        ? 'text-slate-800' 
+                        : 'text-[#C9CDD2]'
                     }`}>
                       {step.title}
                     </div>
-                    <div className="text-xs text-slate-500 leading-tight max-w-24">
+                    <div className={`text-xs leading-tight max-w-24 transition-colors duration-300 ${
+                      step.status === 'completed' || step.status === 'current'
+                        ? 'text-slate-600' 
+                        : 'text-[#C9CDD2]'
+                    }`}>
                       {step.description}
                     </div>
-                    
-                    {/* 상태 표시 */}
-                    {step.status === 'completed' && (
-                      <div className="mt-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
-                        완료
-                      </div>
-                    )}
-                    {step.status === 'current' && (
-                      <div className="mt-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-[#009BFA]">
-                        진행중
-                      </div>
-                    )}
-                    {step.status === 'pending' && (
-                      <div className="mt-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-500">
-                        대기
-                      </div>
-                    )}
                   </div>
                 </div>
               ))}
