@@ -142,38 +142,40 @@ export default function CategoryVerification() {
 
   return (
     <div className="font-pretendard">
-      {/* Header with Title and Search */}
+      {/* Header Section */}
       <div className="mb-6" style={{ marginTop: '24px' }}>
-        <div className="flex items-center justify-between mb-4" style={{ marginBottom: '16px' }}>
+        <div className="mb-4" style={{ marginBottom: '16px' }}>
           <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
+        </div>
+        
+        {/* Progress Section with Search */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4 text-sm font-medium text-slate-700">
+            <span>
+              검토 진행 현황 : <span className="text-[#009BFA] font-bold">{completedItems}</span> / {completedItems + remainingItems}
+            </span>
+            <span className="text-gray-400">|</span>
+            <div className="flex items-center space-x-2">
+              <span>진행률 : <span className="text-[#009BFA] font-bold">{progressPercentage.toFixed(0)}%</span></span>
+              <div className="w-20 h-1 bg-gray-200 rounded-full overflow-hidden">
+                <div 
+                  className="h-full bg-[#009BFA] rounded-full transition-all duration-300"
+                  style={{ width: `${progressPercentage}%` }}
+                ></div>
+              </div>
+            </div>
+          </div>
           
-          {/* Search Input */}
+          {/* Search Input - Right aligned */}
           <div className="relative w-80">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
               type="text"
               placeholder="상품명을 검색해보세요"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 pr-4 py-2 w-full border-gray-300 focus:border-[#009BFA] focus:ring-[#009BFA] font-pretendard"
+              className="pl-4 pr-10 py-2 w-full border-gray-300 focus:border-[#009BFA] focus:ring-[#009BFA] font-pretendard"
             />
-          </div>
-        </div>
-        
-        {/* Progress Section - Moved Below Title */}
-        <div className="flex items-center space-x-4 text-sm font-medium text-slate-700">
-          <span>
-            검토 진행 현황 : <span className="text-[#009BFA] font-bold">{completedItems}</span> / {completedItems + remainingItems}
-          </span>
-          <span className="text-gray-400">|</span>
-          <div className="flex items-center space-x-2">
-            <span>진행률 : <span className="text-[#009BFA] font-bold">{progressPercentage.toFixed(0)}%</span></span>
-            <div className="w-20 h-1 bg-gray-200 rounded-full overflow-hidden">
-              <div 
-                className="h-full bg-[#009BFA] rounded-full transition-all duration-300"
-                style={{ width: `${progressPercentage}%` }}
-              ></div>
-            </div>
+            <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           </div>
         </div>
       </div>
