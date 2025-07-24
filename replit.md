@@ -6,10 +6,33 @@ L.POINT 브랜드 아이덴티티를 반영한 내부 직원용 AI 제품 데이
 
 ## User Preferences
 
-- Preferred communication style: Simple, everyday language
+- Preferred communication style: Simple, everyday language (Korean)
 - UI Language: Korean only
-- Design: Lotte/L.POINT brand identity with red primary color scheme
-- Navigation: Dashboard-first approach (홈페이지 제거됨)
+- Design: L.POINT brand identity with blue primary color scheme (#009BFA)
+- Navigation: Hamburger menu sidebar with colorful icons
+- Layout: Non-sticky header and sidebar that scroll together with page content
+
+## Recent Development Progress (January 2025)
+
+### Completed Features
+1. **GNB Sidebar Navigation**
+   - Hamburger menu layout with compact 224px width
+   - Colorful icons: PieChart (분홍 #FF6B6B), ListChecks (민트 #4ECDC4), Sliders (파랑 #45B7D1)
+   - Active state styling with L.POINT blue (#009BFA)
+   - Proper spacing and Pretendard font
+
+2. **Category Review Page Enhancement**
+   - Table display increased from 5 to 20 items per page
+   - Pagination system with "페이지 X / Y" indicator
+   - Button renamed to "검토 저장 및 다음 →"
+   - Auto-scroll to top on page change
+   - Default UI state: all items pre-selected, AI recommendations as default dropdown values
+
+3. **Layout and Scroll Behavior**
+   - Header and sidebar scroll together with page content (non-sticky)
+   - Proper spacing with 16px top padding, 4px bottom margin
+   - Table headers on single line with appropriate column widths
+   - Natural page scroll without internal table scrolling
 
 ## System Architecture
 
