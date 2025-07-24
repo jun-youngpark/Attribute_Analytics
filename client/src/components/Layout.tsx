@@ -2,12 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, PieChart, ListChecks, Sliders } from "lucide-react";
 import { cn } from "@/lib/utils";
-// L.POINT 로고는 SVG로 대체하여 사용
-const LPointLogo = () => (
-  <div className="w-8 h-8 bg-[#009BFA] rounded-full flex items-center justify-center">
-    <span className="text-white font-bold text-sm">LP</span>
-  </div>
-);
+
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -51,7 +46,6 @@ export default function Layout({ children }: LayoutProps) {
               >
                 <Menu className="h-6 w-6" />
               </button>
-              <LPointLogo />
               <span className="text-lg font-medium text-gray-900">
                 멤버스 데이터검수 어드민
               </span>
