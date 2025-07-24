@@ -334,6 +334,33 @@ export default function CategoryVerification() {
         </div>
       </Card>
 
+      {/* Action Buttons - Styled like Attribute Review page */}
+      <Card className="mt-8">
+        <CardContent className="p-6">
+          <div className="flex justify-between items-center">
+            <div className="text-sm text-[#6B7280]">
+              페이지 {currentPage} / {totalPages}
+            </div>
+            <div className="flex space-x-4">
+              <Button 
+                variant="ghost" 
+                onClick={handleCancel}
+                className="text-slate-500 hover:text-slate-700"
+              >
+                취소
+              </Button>
+              <Button 
+                onClick={handleSaveAndNext}
+                style={{ backgroundColor: '#009BFA' }} 
+                className="hover:opacity-90 text-white"
+              >
+                검토 저장 및 다음 →
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Cancel Confirmation Modal */}
       <Dialog open={showCancelModal} onOpenChange={setShowCancelModal}>
         <DialogContent className="sm:max-w-md">
