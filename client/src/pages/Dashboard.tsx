@@ -56,7 +56,7 @@ export default function Dashboard() {
   ];
 
   const categoryProgress = [
-    { name: "생장식품", progress: 85 },
+    { name: "냉장식품", progress: 85 },
     { name: "주류", progress: 68 },
     { name: "과자", progress: 92 },
     { name: "생활/주방가전", progress: 76 },
