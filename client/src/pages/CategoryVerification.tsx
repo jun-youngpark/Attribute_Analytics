@@ -117,7 +117,7 @@ export default function CategoryVerification() {
   return (
     <div>
       {/* Data Section with Progress */}
-      <div className="mb-6" style={{ marginTop: '8px' }}>
+      <div className="mb-6" style={{ marginTop: '4px' }}>
         <div className="flex items-center justify-between mb-4" style={{ marginBottom: '16px' }}>
           <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
           
@@ -152,19 +152,19 @@ export default function CategoryVerification() {
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-24 whitespace-nowrap">
                   그룹사 분류
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-24">
+                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-28 whitespace-nowrap">
                   상품 코드
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-24">
+                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-32 whitespace-nowrap">
                   판매 상품 코드
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-48 whitespace-nowrap">
                   제품명
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-56 whitespace-nowrap">
                   원본 카테고리 분류
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-56 whitespace-nowrap">
                   AI 추천 분류
                 </th>
                 <th className="px-4 py-4 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider w-20">

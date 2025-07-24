@@ -38,9 +38,9 @@ export default function Layout({ children }: LayoutProps) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-slate-50 relative">
       {/* Top Navigation Bar - 스크롤과 함께 움직임 */}
-      <nav className="bg-white border-b border-[#E5E7EB] w-full" style={{ height: '60px', marginTop: '16px', marginBottom: '8px' }}>
+      <nav className="bg-white border-b border-[#E5E7EB] w-full relative z-40" style={{ height: '60px', marginTop: '16px', marginBottom: '4px' }}>
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-full">
             {/* Left Side */}
@@ -65,23 +65,22 @@ export default function Layout({ children }: LayoutProps) {
         </div>
       </nav>
 
-      {/* Sidebar Overlay - 데스크톱에서는 사이드바가 항상 보이므로 오버레이 불필요 */}
+      {/* Sidebar Overlay - 모바일에서만 표시 */}
       {!sidebarOpen && (
         <div 
-          className="fixed inset-0 bg-black bg-opacity-50 z-50 lg:hidden"
+          className="absolute inset-0 bg-black bg-opacity-50 z-20 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Left Sidebar */}
+      {/* Left Sidebar - 페이지와 함께 스크롤 */}
       <div className={cn(
-        "fixed left-0 w-56 bg-[#F9FAFB] shadow-lg transform transition-transform duration-300 ease-in-out z-50 overflow-y-auto",
-        "h-screen",
+        "absolute left-0 w-56 bg-[#F9FAFB] shadow-lg transform transition-transform duration-300 ease-in-out z-30",
+        "min-h-screen",
         sidebarOpen ? "translate-x-0" : "-translate-x-full"
       )}
-      style={{ top: '0px' }}
       >
-        <div className="p-6" style={{ marginTop: '84px' }}>
+        <div className="p-6" style={{ marginTop: '16px' }}>
           {/* Menu Items */}
           <nav className="space-y-8">
             {menuItems.map((section, sectionIndex) => (
@@ -127,7 +126,7 @@ export default function Layout({ children }: LayoutProps) {
       {/* Main Content */}
       <main 
         className={cn(
-          "transition-all duration-300 ease-in-out px-4 sm:px-6 lg:px-8",
+          "transition-all duration-300 ease-in-out px-4 sm:px-6 lg:px-8 relative z-10",
           sidebarOpen ? "ml-56" : "ml-0" // 사이드바 너비만큼 마진
         )}
       >
