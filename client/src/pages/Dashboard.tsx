@@ -273,65 +273,38 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      {/* L.POINT Footer */}
-      <footer className="bg-gray-50 border-t border-gray-200 mt-12">
-        <div className="max-w-7xl mx-auto px-6 py-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div className="col-span-1">
+      {/* DeepnTip L.POINT Footer */}
+      <footer className="bg-[#002c5f] text-white mt-12">
+        <div className="max-w-7xl mx-auto px-6 py-12">
+          <div className="text-left">
+            <div className="mb-6">
               <div className="flex items-center mb-4">
-                <div className="w-8 h-8 bg-[#009BFA] rounded-full flex items-center justify-center mr-3">
-                  <span className="text-white font-bold text-sm">L</span>
+                <div className="w-10 h-10 bg-[#009BFA] rounded-full flex items-center justify-center mr-3">
+                  <span className="text-white font-bold text-lg">L</span>
                 </div>
-                <span className="text-xl font-bold text-gray-800">L.POINT</span>
+                <span className="text-2xl font-bold">L.POINT</span>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-sm text-gray-300 leading-relaxed mb-4">
                 롯데그룹의 통합 멤버십 서비스
               </p>
             </div>
             
-            <div className="col-span-1">
-              <h3 className="font-semibold text-gray-800 mb-3">서비스</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-[#009BFA]">포인트 적립</a></li>
-                <li><a href="#" className="hover:text-[#009BFA]">포인트 사용</a></li>
-                <li><a href="#" className="hover:text-[#009BFA]">혜택 안내</a></li>
-                <li><a href="#" className="hover:text-[#009BFA]">이벤트</a></li>
-              </ul>
-            </div>
-            
-            <div className="col-span-1">
-              <h3 className="font-semibold text-gray-800 mb-3">고객지원</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li><a href="#" className="hover:text-[#009BFA]">공지사항</a></li>
-                <li><a href="#" className="hover:text-[#009BFA]">FAQ</a></li>
-                <li><a href="#" className="hover:text-[#009BFA]">1:1 문의</a></li>
-                <li><a href="#" className="hover:text-[#009BFA]">개인정보처리방침</a></li>
-              </ul>
-            </div>
-            
-            <div className="col-span-1">
-              <h3 className="font-semibold text-gray-800 mb-3">앱 다운로드</h3>
-              <div className="flex space-x-3">
-                <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
-                  <span className="text-xs text-gray-600">iOS</span>
-                </div>
-                <div className="w-8 h-8 bg-gray-200 rounded flex items-center justify-center">
-                  <span className="text-xs text-gray-600">AOS</span>
-                </div>
+            <div className="mb-8">
+              <div className="flex flex-wrap gap-8 text-sm">
+                <a href="#" className="text-gray-300 hover:text-white">회사소개</a>
+                <a href="#" className="text-gray-300 hover:text-white">이용약관</a>
+                <a href="#" className="text-gray-300 hover:text-white">개인정보처리방침</a>
+                <a href="#" className="text-gray-300 hover:text-white">위치기반서비스 이용약관</a>
+                <a href="#" className="text-gray-300 hover:text-white">고객센터</a>
               </div>
             </div>
-          </div>
-          
-          <div className="border-t border-gray-200 mt-8 pt-6">
-            <div className="flex flex-col md:flex-row justify-between items-center">
-              <p className="text-xs text-gray-500">
-                © 2025 LOTTE Holdings Co., Ltd. All rights reserved.
-              </p>
-              <div className="flex space-x-4 mt-4 md:mt-0">
-                <a href="#" className="text-xs text-gray-500 hover:text-[#009BFA]">이용약관</a>
-                <a href="#" className="text-xs text-gray-500 hover:text-[#009BFA]">개인정보처리방침</a>
-                <a href="#" className="text-xs text-gray-500 hover:text-[#009BFA]">영상정보처리기기 운영방침</a>
-              </div>
+            
+            <div className="text-xs text-gray-400 leading-relaxed space-y-1">
+              <p>주식회사 롯데멤버스 | 대표이사 : 강승일</p>
+              <p>서울특별시 송파구 올림픽로 300 롯데월드타워 18층 | 사업자등록번호 : 704-81-00317</p>
+              <p>통신판매업신고번호 : 2020-서울송파-3234 | 개인정보보호책임자 : 김영진</p>
+              <p>고객센터 : 1899-7001 (평일 09:00~18:00, 토·일·공휴일 휴무)</p>
+              <p className="mt-4">Copyright © LOTTE Members Co., Ltd. All rights reserved.</p>
             </div>
           </div>
         </div>
