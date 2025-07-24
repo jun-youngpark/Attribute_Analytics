@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Package, CheckCircle, Clock, Percent, TrendingUp, Users, FileText, Search, Edit, CheckSquare } from "lucide-react";
+import { Box, CheckCircle2, Clock3, BarChart3, TrendingUp, Users, FileText, Search, Edit, CheckSquare } from "lucide-react";
 import { useLocation } from "wouter";
 
 
@@ -20,7 +20,8 @@ export default function Dashboard() {
     {
       title: "전체 제품",
       value: "2,547",
-      icon: Package,
+      unit: "건",
+      icon: Box,
       color: "text-slate-700",
       bgColor: "bg-slate-50",
       borderColor: "border-slate-200",
@@ -28,7 +29,8 @@ export default function Dashboard() {
     {
       title: "검증 완료",
       value: "1,847",
-      icon: CheckCircle,
+      unit: "건",
+      icon: CheckCircle2,
       color: "text-green-600",
       bgColor: "bg-green-50",
       borderColor: "border-green-200",
@@ -36,15 +38,17 @@ export default function Dashboard() {
     {
       title: "검증 대기",
       value: `${categoryReviewCount + attributeReviewCount}`,
-      icon: Clock,
+      unit: "건",
+      icon: Clock3,
       color: "text-orange-600",
       bgColor: "bg-orange-50",
       borderColor: "border-orange-200",
     },
     {
       title: "완료율",
-      value: "72.5%",
-      icon: Percent,
+      value: "72.5",
+      unit: "%",
+      icon: BarChart3,
       color: "text-[#009BFA]",
       bgColor: "bg-blue-50",
       borderColor: "border-blue-200",
@@ -209,10 +213,13 @@ export default function Dashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-slate-600">{card.title}</p>
-                  <p className={`text-3xl font-bold ${card.color}`}>{card.value}</p>
+                  <div className="flex items-baseline gap-1">
+                    <p className={`text-3xl font-bold ${card.color}`}>{card.value}</p>
+                    <span className="text-lg font-medium text-slate-600">{card.unit}</span>
+                  </div>
                 </div>
-                <div className={`w-14 h-14 ${card.bgColor} rounded-xl flex items-center justify-center`}>
-                  <card.icon className={`${card.color} h-7 w-7`} />
+                <div className={`w-12 h-12 ${card.bgColor} rounded-lg flex items-center justify-center`}>
+                  <card.icon className={`${card.color} h-5 w-5`} />
                 </div>
               </div>
             </CardContent>
@@ -363,7 +370,7 @@ export default function Dashboard() {
               </div>
             ) : (
               <div className="text-center py-8">
-                <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
+                <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
                 <p className="text-lg font-semibold text-slate-900 mb-2">
                   현재는 모든 데이터 검수가 완료되었어요!
                 </p>
