@@ -19,7 +19,7 @@ export default function CategoryVerification() {
   const [modifiedCategories, setModifiedCategories] = useState<Set<number>>(new Set());
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [categorySelections, setCategorySelections] = useState<{[key: number]: string}>({});
+  const [categorySelections, setCategorySelections] = useState<{[key: string]: string}>({});
   const [searchQuery, setSearchQuery] = useState("");
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -72,13 +72,17 @@ export default function CategoryVerification() {
     setSelectedItems(newSelected);
   };
 
-  const handleCategoryChange = (index: number, value: string) => {
+  const handleCategoryChange = (productCode: string, value: string) => {
     const newSelections = { ...categorySelections };
-    newSelections[index] = value;
+    newSelections[productCode] = value;
     setCategorySelections(newSelections);
     
     const newModified = new Set(modifiedCategories);
-    newModified.add(index);
+    // productCode를 기반으로 원본 인덱스 찾기
+    const originalIndex = sampleProducts.findIndex(p => p.productCode === productCode);
+    if (originalIndex !== -1) {
+      newModified.add(originalIndex);
+    }
     setModifiedCategories(newModified);
   };
 
@@ -122,10 +126,10 @@ export default function CategoryVerification() {
     setSelectedItems(new Set(allIndices));
     setSelectAll(true);
     
-    // AI 추천 카테고리를 기본값으로 설정
-    const defaultSelections: {[key: number]: string} = {};
-    filteredProducts.forEach((product, index) => {
-      defaultSelections[index] = product.aiSuggestedCategory;
+    // AI 추천 카테고리를 기본값으로 설정 (제품 코드 기준)
+    const defaultSelections: {[key: string]: string} = {};
+    filteredProducts.forEach((product) => {
+      defaultSelections[product.productCode] = product.aiSuggestedCategory;
     });
     setCategorySelections(defaultSelections);
     setModifiedCategories(new Set());
@@ -253,8 +257,8 @@ export default function CategoryVerification() {
                   </td>
                   <td className="px-4 py-4 whitespace-nowrap">
                     <Select
-                      value={categorySelections[index] || product.aiSuggestedCategory}
-                      onValueChange={(value) => handleCategoryChange(index, value)}
+                      value={categorySelections[product.productCode] || product.aiSuggestedCategory}
+                      onValueChange={(value) => handleCategoryChange(product.productCode, value)}
                     >
                       <SelectTrigger className="text-sm border border-gray-300 rounded-md bg-white hover:bg-gray-50 transition-colors">
                         <SelectValue />
