@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Progress } from "@/components/ui/progress";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Box, CheckCircle2, Clock3, BarChart3, TrendingUp, Users, FileText, Search, Edit, CheckSquare } from "lucide-react";
+import { Package2, CheckCircle2, Timer, TrendingUp as TrendingUpIcon, TrendingUp, Users, FileText, Search, Edit, CheckSquare } from "lucide-react";
 import { useLocation } from "wouter";
 
 
@@ -21,7 +21,7 @@ export default function Dashboard() {
       title: "전체 제품",
       value: "2,547",
       unit: "건",
-      icon: Box,
+      icon: Package2,
       color: "text-slate-700",
       bgColor: "bg-slate-50",
       borderColor: "border-slate-200",
@@ -39,7 +39,7 @@ export default function Dashboard() {
       title: "검증 대기",
       value: `${categoryReviewCount + attributeReviewCount}`,
       unit: "건",
-      icon: Clock3,
+      icon: Timer,
       color: "text-orange-600",
       bgColor: "bg-orange-50",
       borderColor: "border-orange-200",
@@ -48,7 +48,7 @@ export default function Dashboard() {
       title: "완료율",
       value: "72.5",
       unit: "%",
-      icon: BarChart3,
+      icon: TrendingUpIcon,
       color: "text-[#009BFA]",
       bgColor: "bg-blue-50",
       borderColor: "border-blue-200",
@@ -215,11 +215,11 @@ export default function Dashboard() {
                   <p className="text-sm font-medium text-slate-600">{card.title}</p>
                   <div className="flex items-baseline gap-1">
                     <p className={`text-3xl font-bold ${card.color}`}>{card.value}</p>
-                    <span className="text-lg font-medium text-slate-600">{card.unit}</span>
+                    <span className="text-2xl font-bold text-slate-600">{card.unit}</span>
                   </div>
                 </div>
-                <div className={`w-12 h-12 ${card.bgColor} rounded-lg flex items-center justify-center`}>
-                  <card.icon className={`${card.color} h-5 w-5`} />
+                <div className={`w-14 h-14 ${card.bgColor} rounded-xl flex items-center justify-center shadow-sm border border-white/20`}>
+                  <card.icon className={`${card.color} h-6 w-6 stroke-2`} />
                 </div>
               </div>
             </CardContent>
