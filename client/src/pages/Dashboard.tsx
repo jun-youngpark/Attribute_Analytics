@@ -130,51 +130,93 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* 4단계 프로세스 시각화 */}
+      {/* 4단계 프로세스 스테퍼 UI */}
       <div className="mb-8">
-        <div className="bg-white rounded-xl border border-slate-200 p-6">
-          <h3 className="text-lg font-semibold text-slate-900 mb-6">업무 절차</h3>
-          <div className="flex items-center justify-between">
-            {processSteps.map((step, index) => (
-              <div key={step.step} className="flex items-center">
-                <div className="flex flex-col items-center">
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center mb-3 ${
+        <div className="bg-white rounded-xl border border-slate-200 p-8">
+          <h3 className="text-lg font-semibold text-slate-900 mb-8 text-center">데이터 검수 진행 단계</h3>
+          
+          {/* 스테퍼 컨테이너 */}
+          <div className="relative">
+            {/* 연결선 */}
+            <div className="absolute top-6 left-0 right-0 h-0.5 bg-gray-200 z-0">
+              <div 
+                className="h-full bg-gradient-to-r from-green-400 via-green-400 to-[#009BFA] transition-all duration-500"
+                style={{ width: '66.66%' }} // 2단계 완료 + 3단계 진행 중
+              />
+            </div>
+            
+            {/* 스텝들 */}
+            <div className="relative z-10 flex justify-between items-start">
+              {processSteps.map((step, index) => (
+                <div key={step.step} className="flex flex-col items-center max-w-32">
+                  {/* 단계 번호와 아이콘 */}
+                  <div className={`relative w-12 h-12 rounded-full flex items-center justify-center mb-4 transition-all duration-300 ${
                     step.status === 'completed' 
-                      ? 'bg-green-100 border-2 border-green-500' 
+                      ? 'bg-green-500 border-4 border-green-200 shadow-lg' 
                       : step.status === 'current'
-                      ? 'bg-blue-100 border-2 border-[#009BFA]'
-                      : 'bg-gray-100 border-2 border-gray-300'
+                      ? 'bg-[#009BFA] border-4 border-blue-200 shadow-lg animate-pulse'
+                      : 'bg-white border-4 border-gray-200'
                   }`}>
-                    <step.icon className={`w-5 h-5 ${
+                    {step.status === 'completed' ? (
+                      <CheckSquare className="w-6 h-6 text-white" />
+                    ) : step.status === 'current' ? (
+                      <step.icon className="w-6 h-6 text-white" />
+                    ) : (
+                      <span className="text-sm font-bold text-gray-400">{step.step}</span>
+                    )}
+                    
+                    {/* 완료 체크마크 오버레이 */}
+                    {step.status === 'completed' && (
+                      <div className="absolute -top-1 -right-1 w-4 h-4 bg-white rounded-full flex items-center justify-center">
+                        <div className="w-2 h-2 bg-green-500 rounded-full" />
+                      </div>
+                    )}
+                  </div>
+                  
+                  {/* 단계 정보 */}
+                  <div className="text-center">
+                    <div className={`text-sm font-bold mb-2 transition-colors duration-300 ${
                       step.status === 'completed' 
                         ? 'text-green-600' 
                         : step.status === 'current'
                         ? 'text-[#009BFA]'
-                        : 'text-gray-400'
-                    }`} />
-                  </div>
-                  <div className="text-center">
+                        : 'text-gray-500'
+                    }`}>
+                      Step {step.step}
+                    </div>
                     <div className={`text-sm font-semibold mb-1 ${
                       step.status === 'completed' 
-                        ? 'text-green-600' 
+                        ? 'text-green-700' 
                         : step.status === 'current'
                         ? 'text-[#009BFA]'
                         : 'text-gray-400'
                     }`}>
                       {step.title}
                     </div>
-                    <div className="text-xs text-slate-500 max-w-20 leading-tight">
+                    <div className="text-xs text-slate-500 leading-tight max-w-24">
                       {step.description}
                     </div>
+                    
+                    {/* 상태 표시 */}
+                    {step.status === 'completed' && (
+                      <div className="mt-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                        완료
+                      </div>
+                    )}
+                    {step.status === 'current' && (
+                      <div className="mt-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-[#009BFA]">
+                        진행중
+                      </div>
+                    )}
+                    {step.status === 'pending' && (
+                      <div className="mt-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-500">
+                        대기
+                      </div>
+                    )}
                   </div>
                 </div>
-                {index < processSteps.length - 1 && (
-                  <div className={`w-16 h-0.5 mx-4 ${
-                    step.status === 'completed' ? 'bg-green-300' : 'bg-gray-200'
-                  }`} />
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -317,7 +359,7 @@ export default function Dashboard() {
               <div className="space-y-3">
                 <Button
                   onClick={handleCategoryReview}
-                  disabled={categoryReviewCount === 0}
+                  disabled={categoryReviewCount <= 0}
                   className={`w-full justify-start text-left p-4 h-auto ${
                     categoryReviewCount > 0 
                       ? 'bg-[#009BFA] hover:bg-[#0088e0] text-white' 
@@ -334,7 +376,7 @@ export default function Dashboard() {
                 
                 <Button
                   onClick={handleAttributeReview}
-                  disabled={attributeReviewCount === 0}
+                  disabled={attributeReviewCount <= 0}
                   variant="outline"
                   className={`w-full justify-start text-left p-4 h-auto ${
                     attributeReviewCount > 0 
