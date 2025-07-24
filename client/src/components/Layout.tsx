@@ -74,7 +74,7 @@ export default function Layout({ children }: LayoutProps) {
         sidebarOpen ? "translate-x-0" : "-translate-x-full"
       )}
       >
-        <div className="p-6" style={{ marginTop: '16px' }}>
+        <div className="p-6" style={{ marginTop: '4px' }}>
           {/* Menu Items */}
           <nav className="space-y-8">
             {menuItems.map((section, sectionIndex) => (
@@ -123,6 +123,7 @@ export default function Layout({ children }: LayoutProps) {
           "transition-all duration-300 ease-in-out px-4 sm:px-6 lg:px-8 relative z-10",
           sidebarOpen ? "ml-56" : "ml-0" // 사이드바 너비만큼 마진
         )}
+        style={{ paddingTop: '8px' }}
       >
         <div className="max-w-7xl mx-auto">
           {children}
