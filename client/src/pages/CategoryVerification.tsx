@@ -117,7 +117,7 @@ export default function CategoryVerification() {
   return (
     <div>
       {/* Data Section with Progress */}
-      <div className="mb-6" style={{ marginTop: '24px' }}>
+      <div className="mb-6" style={{ marginTop: '32px' }}>
         <div className="flex items-center justify-between mb-4" style={{ marginBottom: '16px' }}>
           <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
           
@@ -142,9 +142,9 @@ export default function CategoryVerification() {
 
       {/* Data Table */}
       <Card>
-        <div className="overflow-x-auto" style={{ maxHeight: '700px' }}>
+        <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-[#E3EDFB] sticky top-0">
+            <thead className="bg-[#E3EDFB]">
               <tr>
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-16">
                   no
@@ -152,22 +152,22 @@ export default function CategoryVerification() {
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-24 whitespace-nowrap">
                   그룹사 분류
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-24">
+                <th className="px-3 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-20 whitespace-nowrap">
                   상품 코드
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-24">
+                <th className="px-3 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-20 whitespace-nowrap">
                   판매 상품 코드
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                <th className="px-3 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider whitespace-nowrap">
                   제품명
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                <th className="px-3 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider whitespace-nowrap">
                   원본 카테고리 분류
                 </th>
-                <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                <th className="px-3 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-32 whitespace-nowrap">
                   AI 추천 분류
                 </th>
-                <th className="px-4 py-4 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider w-20">
+                <th className="px-3 py-4 text-center text-xs font-semibold text-gray-700 uppercase tracking-wider w-16 whitespace-nowrap">
                   <div className="flex justify-center">
                     <div className="relative">
                       <div 
@@ -193,25 +193,25 @@ export default function CategoryVerification() {
             <tbody className="bg-white divide-y divide-gray-200">
               {filteredProducts.map((product, index) => (
                 <tr key={index} className="hover:bg-gray-50">
-                  <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
                     {index + 1}
                   </td>
-                  <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <td className="px-3 py-3 whitespace-nowrap text-sm text-gray-900">
                     {product.groupCode}
                   </td>
-                  <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <td className="px-3 py-3 whitespace-nowrap text-sm text-gray-900">
                     {product.productCode}
                   </td>
-                  <td className="px-4 py-4 whitespace-nowrap text-sm text-gray-900">
+                  <td className="px-3 py-3 whitespace-nowrap text-sm text-gray-900">
                     {product.saleCode}
                   </td>
-                  <td className="px-4 py-4 text-sm text-gray-900 max-w-xs truncate">
+                  <td className="px-3 py-3 text-sm text-gray-900 max-w-xs truncate">
                     {product.productName}
                   </td>
-                  <td className="px-4 py-4 text-sm text-gray-500 max-w-xs truncate">
+                  <td className="px-3 py-3 text-sm text-gray-500 max-w-xs truncate">
                     {product.originalCategory}
                   </td>
-                  <td className="px-4 py-4 whitespace-nowrap">
+                  <td className="px-3 py-3 whitespace-nowrap">
                     <Select
                       value={categorySelections[index] || product.aiSuggestedCategory}
                       onValueChange={(value) => handleCategoryChange(index, value)}
@@ -247,7 +247,7 @@ export default function CategoryVerification() {
                       </SelectContent>
                     </Select>
                   </td>
-                  <td className="px-4 py-4 whitespace-nowrap text-center">
+                  <td className="px-3 py-3 whitespace-nowrap text-center">
                     <div className="flex justify-center">
                       <div 
                         onClick={() => handleItemSelect(index, !selectedItems.has(index))}
