@@ -39,8 +39,8 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      {/* Top Navigation Bar */}
-      <nav className="bg-white border-b border-[#E5E7EB] fixed w-full z-40" style={{ height: '60px', top: '16px' }}>
+      {/* Top Navigation Bar - 스크롤과 함께 움직임 */}
+      <nav className="bg-white border-b border-[#E5E7EB] w-full" style={{ height: '60px', marginTop: '16px', marginBottom: '8px' }}>
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-full">
             {/* Left Side */}
@@ -76,12 +76,12 @@ export default function Layout({ children }: LayoutProps) {
       {/* Left Sidebar */}
       <div className={cn(
         "fixed left-0 w-56 bg-[#F9FAFB] shadow-lg transform transition-transform duration-300 ease-in-out z-50 overflow-y-auto",
-        "h-[calc(100vh-76px)]",
+        "h-screen",
         sidebarOpen ? "translate-x-0" : "-translate-x-full"
       )}
-      style={{ top: '76px' }}
+      style={{ top: '0px' }}
       >
-        <div className="p-6">
+        <div className="p-6" style={{ marginTop: '84px' }}>
           {/* Menu Items */}
           <nav className="space-y-8">
             {menuItems.map((section, sectionIndex) => (
@@ -127,10 +127,9 @@ export default function Layout({ children }: LayoutProps) {
       {/* Main Content */}
       <main 
         className={cn(
-          "transition-all duration-300 ease-in-out py-6 px-4 sm:px-6 lg:px-8",
+          "transition-all duration-300 ease-in-out px-4 sm:px-6 lg:px-8",
           sidebarOpen ? "ml-56" : "ml-0" // 사이드바 너비만큼 마진
         )}
-        style={{ paddingTop: '100px' }} // 상단 네비게이션 + 여백
       >
         <div className="max-w-7xl mx-auto">
           {children}

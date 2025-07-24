@@ -117,7 +117,7 @@ export default function CategoryVerification() {
   return (
     <div>
       {/* Data Section with Progress */}
-      <div className="mb-6" style={{ marginTop: '24px' }}>
+      <div className="mb-6" style={{ marginTop: '8px' }}>
         <div className="flex items-center justify-between mb-4" style={{ marginBottom: '16px' }}>
           <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
           
@@ -142,9 +142,9 @@ export default function CategoryVerification() {
 
       {/* Data Table */}
       <Card>
-        <div className="overflow-x-auto" style={{ maxHeight: '700px' }}>
+        <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-[#E3EDFB] sticky top-0">
+            <thead className="bg-[#E3EDFB]">
               <tr>
                 <th className="px-4 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider w-16">
                   no
