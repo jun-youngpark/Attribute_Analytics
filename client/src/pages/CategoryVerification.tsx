@@ -24,13 +24,6 @@ export default function CategoryVerification() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  const itemsPerPage = 20;
-  const totalItems = searchFilteredProducts.length;
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
-  const completedItems = (currentPage - 1) * itemsPerPage;
-  const remainingItems = totalItems - completedItems;
-  const progressPercentage = (completedItems / totalItems) * 100;
-
   // 검색 필터링 로직
   const searchFilteredProducts = useMemo(() => {
     if (!searchQuery.trim()) {
@@ -39,15 +32,22 @@ export default function CategoryVerification() {
     
     const query = searchQuery.toLowerCase().trim();
     const matchedProducts = sampleProducts.filter(product =>
-      product.name.toLowerCase().includes(query)
+      product.productName.toLowerCase().includes(query)
     );
     const unmatchedProducts = sampleProducts.filter(product =>
-      !product.name.toLowerCase().includes(query)
+      !product.productName.toLowerCase().includes(query)
     );
     
     // 매칭된 상품을 상단에, 나머지를 하단에 배치
     return [...matchedProducts, ...unmatchedProducts];
   }, [searchQuery]);
+
+  const itemsPerPage = 20;
+  const totalItems = searchFilteredProducts.length;
+  const totalPages = Math.ceil(totalItems / itemsPerPage);
+  const completedItems = (currentPage - 1) * itemsPerPage;
+  const remainingItems = totalItems - completedItems;
+  const progressPercentage = (completedItems / totalItems) * 100;
 
   const startIndex = (currentPage - 1) * itemsPerPage;
   const endIndex = startIndex + itemsPerPage;
