@@ -141,9 +141,9 @@ export default function CategoryVerification() {
   }, [selectedItems.size, filteredProducts.length]);
 
   return (
-    <div>
+    <div className="font-pretendard">
       {/* Header with Title and Search */}
-      <div className="mb-6" style={{ marginTop: '4px' }}>
+      <div className="mb-6" style={{ marginTop: '24px' }}>
         <div className="flex items-center justify-between mb-4" style={{ marginBottom: '16px' }}>
           <h2 className="text-2xl font-bold text-slate-900">Category Review</h2>
           

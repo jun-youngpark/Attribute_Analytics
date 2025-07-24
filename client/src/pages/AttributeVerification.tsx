@@ -100,9 +100,9 @@ export default function AttributeVerification() {
   };
 
   return (
-    <div>
+    <div className="font-pretendard">
       <div className="mb-6" style={{ marginTop: '24px', marginBottom: '16px' }}>
-        <h2 className="text-3xl font-bold text-slate-900">Attribute Review</h2>
+        <h2 className="text-2xl font-bold text-slate-900">Attribute Review</h2>
         <p className="text-slate-600">제품 속성값을 검토하고 올바른 값을 선택하세요</p>
       </div>
 

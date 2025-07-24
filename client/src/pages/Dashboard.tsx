@@ -116,12 +116,12 @@ export default function Dashboard() {
   };
 
   return (
-    <div>
+    <div className="font-pretendard">
       {/* 제목 섹션 */}
-      <div className="mb-8" style={{ marginTop: '4px' }}>
+      <div className="mb-8" style={{ marginTop: '24px' }}>
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-bold text-slate-900">Overview</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Overview</h2>
           </div>
           <div>
             <Button 
