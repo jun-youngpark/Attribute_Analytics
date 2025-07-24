@@ -64,35 +64,38 @@ export default function Dashboard() {
     { name: "상품팀 C", completed: 432, total: 704, percentage: 61 },
   ];
 
+  // 검수 완료 로직
+  const isAllReviewCompleted = categoryReviewCount === 0 && attributeReviewCount === 0;
+
   // 4단계 프로세스 단계
   const processSteps = [
     {
       step: 1,
-      title: "데이터 수집",
-      description: "제휴사 제품 데이터 수집",
+      title: "데이터 수집 및 분석",
+      description: "제휴사 상품 데이터 수집",
       icon: FileText,
       status: "completed"
     },
     {
       step: 2,
-      title: "AI 분석",
-      description: "AI 자동 카테고리 분류",
+      title: "카테고리 검수",
+      description: "카테고리 분류 검토",
       icon: Search,
-      status: "completed"
+      status: isAllReviewCompleted ? "completed" : (categoryReviewCount > 0 ? "current" : "completed")
     },
     {
       step: 3,
-      title: "검수 진행",
-      description: "담당자 검토 및 수정",
+      title: "속성 정보 검수",
+      description: "속성 분류 검토",
       icon: Edit,
-      status: "current"
+      status: isAllReviewCompleted ? "completed" : (attributeReviewCount > 0 ? "current" : "pending")
     },
     {
       step: 4,
       title: "검수 완료",
       description: "최종 승인 및 적용",
       icon: CheckSquare,
-      status: "pending"
+      status: isAllReviewCompleted ? "completed" : "pending"
     }
   ];
 
@@ -132,16 +135,20 @@ export default function Dashboard() {
 
       {/* 4단계 프로세스 스테퍼 UI */}
       <div className="mb-8">
-        <div className="bg-gradient-to-br from-[#F9FAFB] to-white rounded-xl border border-slate-200 p-8 shadow-sm">
-          <h3 className="text-lg font-semibold text-slate-900 mb-8 text-center font-pretendard">데이터 검수 진행 단계</h3>
+        <div className="bg-gradient-to-br from-[#F9FAFB] to-white rounded-xl border border-slate-200 p-6 shadow-sm max-w-5xl mx-auto">
+          <h3 className="text-lg font-semibold text-slate-900 mb-6 text-center">데이터 검수 진행 단계</h3>
           
           {/* 스테퍼 컨테이너 */}
-          <div className="relative px-8">
+          <div className="relative px-4">
             {/* 연결선 */}
-            <div className="absolute top-5 left-20 right-20 h-1 bg-[#C9CDD2] rounded-full z-0">
+            <div className="absolute top-5 left-16 right-16 h-1 bg-[#C9CDD2] rounded-full z-0">
               <div 
                 className="h-full bg-[#009BFA] rounded-full transition-all duration-700 ease-in-out"
-                style={{ width: '66.66%' }} // 2단계 완료 + 3단계 진행 중
+                style={{ 
+                  width: isAllReviewCompleted ? '100%' : 
+                         (categoryReviewCount > 0 ? '33.33%' : 
+                          attributeReviewCount > 0 ? '66.66%' : '33.33%')
+                }}
               />
             </div>
             
@@ -150,7 +157,7 @@ export default function Dashboard() {
               {processSteps.map((step, index) => (
                 <div 
                   key={step.step} 
-                  className="flex flex-col items-center max-w-32 cursor-pointer group transition-transform duration-200 hover:scale-105"
+                  className="flex flex-col items-center w-28 cursor-pointer group transition-transform duration-200 hover:scale-105"
                 >
                   {/* 단계 아이콘 */}
                   <div className={`relative w-10 h-10 rounded-full flex items-center justify-center mb-3 transition-all duration-300 border-2 ${
@@ -175,22 +182,22 @@ export default function Dashboard() {
                   </div>
                   
                   {/* 단계 정보 */}
-                  <div className="text-center font-pretendard">
-                    <div className={`text-xs font-medium mb-1 transition-colors duration-300 ${
+                  <div className="text-center">
+                    <div className={`text-xs font-medium mb-1 transition-colors duration-300 whitespace-nowrap ${
                       step.status === 'completed' || step.status === 'current'
                         ? 'text-[#009BFA]' 
                         : 'text-[#C9CDD2]'
                     }`}>
-                      Step {step.step}
+                      STEP {step.step}
                     </div>
-                    <div className={`text-sm font-semibold mb-1 transition-colors duration-300 ${
+                    <div className={`text-sm font-semibold mb-1 transition-colors duration-300 whitespace-nowrap ${
                       step.status === 'completed' || step.status === 'current'
                         ? 'text-slate-800' 
                         : 'text-[#C9CDD2]'
                     }`}>
                       {step.title}
                     </div>
-                    <div className={`text-xs leading-tight max-w-24 transition-colors duration-300 ${
+                    <div className={`text-xs leading-tight transition-colors duration-300 whitespace-nowrap ${
                       step.status === 'completed' || step.status === 'current'
                         ? 'text-slate-600' 
                         : 'text-[#C9CDD2]'
