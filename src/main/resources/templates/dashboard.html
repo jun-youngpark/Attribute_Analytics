@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::content})}">
+<head>
+    <title>Overview - L.POINT AI 제품 데이터 검증</title>
+</head>
+
+<div th:fragment="content">
+    <!-- 제목 섹션 -->
+    <div class="mb-8">
+        <h2 class="text-2xl font-bold text-slate-900">Overview</h2>
+    </div>
+
+    <!-- 4단계 프로세스 스테퍼 UI -->
+    <div class="mb-8">
+        <div class="bg-gradient-to-br from-gray-50 to-white rounded-lg border border-slate-200 py-4 px-6 shadow-sm">
+            <h3 class="text-sm font-semibold text-slate-900 mb-4 text-center">데이터 검수 진행 단계</h3>
+            
+            <!-- 완전히 새로운 프로그래스 바 -->
+            <div class="mb-6">
+                <div class="progress-wrapper relative px-8">
+                    <!-- 전체 진행선 - 첫 번째와 마지막 아이콘 중심을 연결 -->
+                    <div class="progress-line absolute h-0.5 bg-gray-300"
+                         style="top: 20px; left: 50px; right: 50px; transform: translateY(-50%);">
+                        <!-- 활성화된 진행선 -->
+                        <div class="h-full bg-lpoint transition-all duration-700 ease-in-out"
+                             th:style="'width: ' + ${isStep4Completed ? '100%' : (isStep2Current or isStep3Current ? '33.33%' : '0%')} + ';'">
+                        </div>
+                    </div>
+                    
+                    <!-- 스텝들을 균등하게 배치 -->
+                    <div class="flex justify-between items-start">
+                        <!-- STEP 1 -->
+                        <div class="step flex flex-col items-center">
+                            <div class="icon w-10 h-10 rounded-full border-2 flex items-center justify-center relative z-10 transition-all duration-300 bg-lpoint border-lpoint">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                            <div class="mt-3 text-center max-w-20">
+                                <div class="text-xs font-bold mb-1 text-lpoint">STEP1</div>
+                                <div class="text-xs font-medium leading-tight text-lpoint">데이터 수집 및 분석</div>
+                            </div>
+                        </div>
+                        
+                        <!-- STEP 2 -->
+                        <div class="step flex flex-col items-center">
+                            <div class="icon w-10 h-10 rounded-full border-2 flex items-center justify-center relative z-10 transition-all duration-300"
+                                 th:classappend="${isStep2Current or isStep4Completed} ? 'bg-lpoint border-lpoint' : 'bg-white border-gray-300'">
+                                <svg th:if="${isStep4Completed}" class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span th:unless="${isStep4Completed}" class="text-sm font-bold"
+                                      th:classappend="${isStep2Current} ? 'text-lpoint' : 'text-gray-300'"
+                                      th:text="2"></span>
+                            </div>
+                            <div class="mt-3 text-center max-w-20">
+                                <div class="text-xs font-bold mb-1"
+                                     th:classappend="${isStep2Current or isStep4Completed} ? 'text-lpoint' : 'text-gray-300'">STEP2</div>
+                                <div class="text-xs font-medium leading-tight"
+                                     th:classappend="${isStep2Current or isStep4Completed} ? 'text-lpoint' : 'text-gray-300'">카테고리 검수</div>
+                            </div>
+                        </div>
+                        
+                        <!-- STEP 3 -->
+                        <div class="step flex flex-col items-center">
+                            <div class="icon w-10 h-10 rounded-full border-2 flex items-center justify-center relative z-10 transition-all duration-300"
+                                 th:classappend="${isStep3Current or isStep4Completed} ? 'bg-lpoint border-lpoint' : 'bg-white border-gray-300'">
+                                <svg th:if="${isStep4Completed}" class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span th:unless="${isStep4Completed}" class="text-sm font-bold"
+                                      th:classappend="${isStep3Current} ? 'text-lpoint' : 'text-gray-300'"
+                                      th:text="3"></span>
+                            </div>
+                            <div class="mt-3 text-center max-w-20">
+                                <div class="text-xs font-bold mb-1"
+                                     th:classappend="${isStep3Current or isStep4Completed} ? 'text-lpoint' : 'text-gray-300'">STEP3</div>
+                                <div class="text-xs font-medium leading-tight"
+                                     th:classappend="${isStep3Current or isStep4Completed} ? 'text-lpoint' : 'text-gray-300'">속성 정보 검수</div>
+                            </div>
+                        </div>
+                        
+                        <!-- STEP 4 -->
+                        <div class="step flex flex-col items-center">
+                            <div class="icon w-10 h-10 rounded-full border-2 flex items-center justify-center relative z-10 transition-all duration-300"
+                                 th:classappend="${isStep4Completed} ? 'bg-lpoint border-lpoint' : 'bg-white border-gray-300'">
+                                <svg th:if="${isStep4Completed}" class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                                <span th:unless="${isStep4Completed}" class="text-sm font-bold text-gray-300" th:text="4"></span>
+                            </div>
+                            <div class="mt-3 text-center max-w-20">
+                                <div class="text-xs font-bold mb-1"
+                                     th:classappend="${isStep4Completed} ? 'text-lpoint' : 'text-gray-300'">STEP4</div>
+                                <div class="text-xs font-medium leading-tight"
+                                     th:classappend="${isStep4Completed} ? 'text-lpoint' : 'text-gray-300'">검수 완료</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 검수 시작 버튼 -->
+            <div class="flex justify-center pt-2 border-t border-slate-100">
+                <button onclick="showStartModal()" 
+                        class="bg-lpoint hover:bg-lpoint-hover text-white px-12 py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 font-bold text-base">
+                    검수 시작
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <!-- 전체 제품 -->
+        <div class="border-l-4 border-slate-500 bg-white rounded-lg shadow-sm">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-600">전체 제품</p>
+                        <div class="flex items-baseline gap-1">
+                            <p class="text-3xl font-bold text-slate-700" th:text="${stats.totalProducts}"></p>
+                            <span class="text-2xl font-bold text-slate-600">건</span>
+                        </div>
+                    </div>
+                    <div class="w-14 h-14 bg-slate-50 rounded-xl flex items-center justify-center shadow-sm border border-white/20">
+                        <i data-lucide="package-2" class="text-slate-700 h-6 w-6 stroke-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 검증 완료 -->
+        <div class="border-l-4 border-green-500 bg-white rounded-lg shadow-sm">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-600">검증 완료</p>
+                        <div class="flex items-baseline gap-1">
+                            <p class="text-3xl font-bold text-green-600" th:text="${stats.completed}"></p>
+                            <span class="text-2xl font-bold text-slate-600">건</span>
+                        </div>
+                    </div>
+                    <div class="w-14 h-14 bg-green-50 rounded-xl flex items-center justify-center shadow-sm border border-white/20">
+                        <i data-lucide="check-circle-2" class="text-green-600 h-6 w-6 stroke-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 검증 대기 -->
+        <div class="border-l-4 border-orange-500 bg-white rounded-lg shadow-sm">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-600">검증 대기</p>
+                        <div class="flex items-baseline gap-1">
+                            <p class="text-3xl font-bold text-orange-600" th:text="${stats.categoryPending + stats.attributePending}"></p>
+                            <span class="text-2xl font-bold text-slate-600">건</span>
+                        </div>
+                    </div>
+                    <div class="w-14 h-14 bg-orange-50 rounded-xl flex items-center justify-center shadow-sm border border-white/20">
+                        <i data-lucide="timer" class="text-orange-600 h-6 w-6 stroke-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 완료율 -->
+        <div class="border-l-4 border-blue-500 bg-white rounded-lg shadow-sm">
+            <div class="p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-600">완료율</p>
+                        <div class="flex items-baseline gap-1">
+                            <p class="text-3xl font-bold text-lpoint" th:text="${#numbers.formatDecimal(stats.completionRate, 1, 1)}"></p>
+                            <span class="text-2xl font-bold text-slate-600">%</span>
+                        </div>
+                    </div>
+                    <div class="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center shadow-sm border border-white/20">
+                        <i data-lucide="trending-up" class="text-lpoint h-6 w-6 stroke-2"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모달 -->
+    <div id="startModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-6 max-w-md w-full">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">검수 시작</h3>
+                <p class="text-slate-600 mb-6">어떤 검수를 시작하시겠습니까?</p>
+                
+                <div class="flex space-x-4">
+                    <button onclick="closeModal()" 
+                            class="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
+                        취소
+                    </button>
+                    <a th:href="@{/category}" 
+                       class="flex-1 px-4 py-2 bg-lpoint text-white rounded-lg hover:bg-lpoint-hover text-center">
+                        카테고리 검수
+                    </a>
+                    <a th:href="@{/attribute}" 
+                       class="flex-1 px-4 py-2 bg-lpoint text-white rounded-lg hover:bg-lpoint-hover text-center">
+                        속성 검수
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showStartModal() {
+        document.getElementById('startModal').classList.remove('hidden');
+    }
+    
+    function closeModal() {
+        document.getElementById('startModal').classList.add('hidden');
+    }
+    
+    // 아이콘 초기화
+    lucide.createIcons();
+</script>
+</html>

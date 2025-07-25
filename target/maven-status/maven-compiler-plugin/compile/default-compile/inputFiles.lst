@@ -1,0 +1,13 @@
+/home/runner/workspace/src/main/java/com/lpoint/verification/AiProductVerificationApplication.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/controller/CategoryController.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/controller/DashboardController.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/config/DataInitializer.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/repository/VerificationBatchRepository.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/entity/VerificationBatch.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/service/ProductAttributeService.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/entity/ProductAttribute.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/entity/Product.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/repository/ProductAttributeRepository.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/repository/ProductRepository.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/controller/AttributeController.java
+/home/runner/workspace/src/main/java/com/lpoint/verification/service/ProductService.java
