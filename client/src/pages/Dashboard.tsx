@@ -134,9 +134,13 @@ export default function Dashboard() {
           
           {/* 스테퍼 컨테이너 */}
           <div className="relative px-8 mb-6">
-            {/* 전체 진행선 배경 */}
-            <div className="absolute top-1/2 left-0 right-0 transform -translate-y-1/2 px-14">
-              <div className="h-0.5 bg-[#C9CDD2] relative">
+            {/* 스텝 아이콘들과 진행선을 함께 정렬 */}
+            <div className="relative flex justify-between items-center px-6">
+              {/* 진행선 배경 - 아이콘들과 같은 수직 레벨에 위치 */}
+              <div 
+                className="absolute left-6 right-6 h-0.5 bg-[#C9CDD2] z-0"
+                style={{ top: '50%', transform: 'translateY(-50%)' }}
+              >
                 <div 
                   className="absolute left-0 top-0 h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
                   style={{ 
@@ -146,12 +150,10 @@ export default function Dashboard() {
                   }}
                 />
               </div>
-            </div>
 
-            {/* 스텝 아이콘들 */}
-            <div className="flex justify-between items-center px-6 relative z-10">
+              {/* 스텝 아이콘들 */}
               {processSteps.map((step) => (
-                <div key={step.step} className="flex flex-col items-center">
+                <div key={step.step} className="flex flex-col items-center relative z-10">
                   {/* 아이콘 */}
                   <div 
                     className={cn(
