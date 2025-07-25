@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -22,6 +23,7 @@ interface ProductAttribute {
 }
 
 export default function AttributeVerification() {
+  const [, setLocation] = useLocation();
   const currentProduct = 1;
   const totalProducts = 25;
   const progressPercentage = (currentProduct / totalProducts) * 100;
@@ -97,6 +99,23 @@ export default function AttributeVerification() {
     const newAttributes = [...attributes];
     newAttributes[attributeIndex].selectedValue = value;
     setAttributes(newAttributes);
+  };
+
+  const handleSaveAndNext = () => {
+    // 마지막 제품인지 확인
+    if (currentProduct >= totalProducts) {
+      // 모든 검토 완료
+      alert("모든 검토를 완료했습니다!");
+      setLocation("/");
+    } else {
+      // 다음 제품으로 이동 (실제로는 state를 업데이트하여 다음 제품 데이터 로드)
+      // 여기서는 시뮬레이션을 위해 간단히 처리
+      console.log("다음 제품으로 이동");
+    }
+  };
+
+  const handleCancel = () => {
+    setLocation("/");
   };
 
   return (
@@ -244,12 +263,17 @@ export default function AttributeVerification() {
               현재 제품: {currentProduct} / {totalProducts}
             </div>
             <div className="flex space-x-4">
-              <Button variant="ghost" className="text-slate-500 hover:text-slate-700">
+              <Button 
+                variant="ghost" 
+                className="text-slate-500 hover:text-slate-700"
+                onClick={handleCancel}
+              >
                 취소
               </Button>
               <Button 
                 style={{ backgroundColor: '#009BFA' }} 
                 className="hover:opacity-90 text-white flex items-center gap-2"
+                onClick={handleSaveAndNext}
               >
                 저장 및 다음
                 <ArrowRight className="h-4 w-4" />

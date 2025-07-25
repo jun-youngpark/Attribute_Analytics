@@ -112,10 +112,9 @@ export default function CategoryVerification() {
       // 페이지 상단으로 부드럽게 스크롤
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      toast({
-        title: "완료",
-        description: "모든 페이지 검토가 완료되었습니다.",
-      });
+      // 모든 검토 완료 시
+      alert("모든 검토를 완료했습니다!");
+      setLocation("/");
     }
   };
 
