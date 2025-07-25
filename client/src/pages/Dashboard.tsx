@@ -129,43 +129,72 @@ export default function Dashboard() {
           <h3 className="text-sm font-semibold text-slate-900 mb-4 text-center">데이터 검수 진행 단계</h3>
           
           {/* 스테퍼 컨테이너 */}
-          <div className="relative px-4 mb-6">
-            {/* 연결선 */}
-            <div className="absolute top-2.5 h-px bg-[#C9CDD2] z-0" style={{ left: '60px', right: '60px' }}>
-              <div 
-                className="h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
-                style={{ 
-                  width: isAllReviewCompleted ? '100%' : '66.66%' // 첫 번째와 두 번째 단계 완료
-                }}
-              />
-            </div>
-            
-            {/* 스텝들 */}
-            <div className="relative flex justify-between items-center z-10">
-              {processSteps.map((step) => (
-                <div key={step.step} className="flex flex-col items-center">
-                  <div 
-                    className={cn(
-                      "w-5 h-5 rounded-full border-2 transition-all duration-300 flex items-center justify-center bg-white",
-                      step.status === "completed" 
-                        ? "bg-[#009BFA] border-[#009BFA]" 
-                        : step.status === "current"
-                          ? "border-[#009BFA]"
-                          : "border-[#C9CDD2]"
+          <div className="relative px-6 mb-6">
+            {/* 연결선 - 원형 아이콘의 중앙을 정확히 통과 */}
+            <div className="absolute left-0 right-0 flex items-center justify-between" style={{ top: '10px' }}>
+              <div className="flex-1 flex items-center justify-between px-6">
+                {processSteps.map((step, index) => (
+                  <div key={step.step} className="flex-1 flex items-center">
+                    {/* 첫 번째 단계가 아닌 경우, 앞쪽에 선 표시 */}
+                    {index > 0 && (
+                      <div className="flex-1 h-px bg-[#C9CDD2] relative mr-2">
+                        <div 
+                          className="absolute left-0 h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
+                          style={{ 
+                            width: processSteps[index - 1].status === "completed" ? '100%' : '0%'
+                          }}
+                        />
+                      </div>
                     )}
-                  >
-                    {step.status === "completed" ? (
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    ) : step.status === "current" ? (
-                      <div className="w-2 h-2 bg-[#009BFA] rounded-full"></div>
-                    ) : (
-                      <div className="w-2 h-2 bg-[#C9CDD2] rounded-full"></div>
+                    
+                    {/* 원형 아이콘 */}
+                    <div className="relative z-10">
+                      <div 
+                        className={cn(
+                          "w-5 h-5 rounded-full border-2 transition-all duration-300 flex items-center justify-center bg-white",
+                          step.status === "completed" 
+                            ? "bg-[#009BFA] border-[#009BFA]" 
+                            : step.status === "current"
+                              ? "border-[#009BFA]"
+                              : "border-[#C9CDD2]"
+                        )}
+                      >
+                        {step.status === "completed" ? (
+                          <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                          </svg>
+                        ) : step.status === "current" ? (
+                          <div className="w-2 h-2 bg-[#009BFA] rounded-full"></div>
+                        ) : (
+                          <div className="w-2 h-2 bg-[#C9CDD2] rounded-full"></div>
+                        )}
+                      </div>
+                    </div>
+                    
+                    {/* 마지막 단계가 아닌 경우, 뒤쪽에 선 표시 */}
+                    {index < processSteps.length - 1 && (
+                      <div className="flex-1 h-px bg-[#C9CDD2] relative ml-2">
+                        <div 
+                          className="absolute left-0 h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
+                          style={{ 
+                            width: step.status === "completed" ? '100%' : '0%'
+                          }}
+                        />
+                      </div>
                     )}
                   </div>
+                ))}
+              </div>
+            </div>
+            
+            {/* 스텝 레이블들 */}
+            <div className="flex justify-between items-start px-6">
+              {processSteps.map((step) => (
+                <div key={step.step} className="flex flex-col items-center" style={{ width: '80px' }}>
+                  {/* 아이콘 공간 확보 */}
+                  <div className="w-5 h-5 mb-2 opacity-0"></div>
                   
-                  <div className="mt-2 text-center max-w-[70px]">
+                  <div className="text-center">
                     <div className={cn(
                       "text-xs font-medium leading-tight",
                       step.status === "completed" || step.status === "current"
