@@ -134,72 +134,67 @@ export default function Dashboard() {
           
           {/* 스테퍼 컨테이너 */}
           <div className="relative px-8 mb-6">
-            {/* 진행 바 컨테이너 */}
-            <div className="relative">
-              {/* 연결선 - 첫 번째 아이콘 중심에서 마지막 아이콘 중심까지 */}
-              <div className="absolute top-5 left-0 right-0 flex justify-between">
-                <div className="flex-1 mx-6">
-                  <div className="h-px bg-[#C9CDD2] relative">
-                    <div 
-                      className="absolute left-0 h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
-                      style={{ 
-                        width: isAllReviewCompleted ? '100%' : 
-                               (categoryReviewCount === 0 && attributeReviewCount > 0) ? '66.66%' :
-                               (categoryReviewCount > 0) ? '33.33%' : '0%'
-                      }}
-                    />
+            {/* 전체 진행선 배경 */}
+            <div className="absolute top-1/2 left-0 right-0 transform -translate-y-1/2 px-14">
+              <div className="h-0.5 bg-[#C9CDD2] relative">
+                <div 
+                  className="absolute left-0 top-0 h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
+                  style={{ 
+                    width: isAllReviewCompleted ? '100%' : 
+                           (categoryReviewCount === 0 && attributeReviewCount > 0) ? '66.66%' :
+                           (categoryReviewCount > 0) ? '33.33%' : '0%'
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* 스텝 아이콘들 */}
+            <div className="flex justify-between items-center px-6 relative z-10">
+              {processSteps.map((step) => (
+                <div key={step.step} className="flex flex-col items-center">
+                  {/* 아이콘 */}
+                  <div 
+                    className={cn(
+                      "w-5 h-5 rounded-full border-2 transition-all duration-300 flex items-center justify-center bg-white",
+                      step.status === "completed" 
+                        ? "bg-[#009BFA] border-[#009BFA]" 
+                        : step.status === "current"
+                          ? "border-[#009BFA]"
+                          : "border-[#C9CDD2]"
+                    )}
+                  >
+                    {step.status === "completed" ? (
+                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    ) : step.status === "current" ? (
+                      <div className="w-2 h-2 bg-[#009BFA] rounded-full"></div>
+                    ) : (
+                      <div className="w-2 h-2 bg-[#C9CDD2] rounded-full"></div>
+                    )}
+                  </div>
+                  
+                  {/* 스텝 레이블 */}
+                  <div className="mt-3 text-center max-w-[90px]">
+                    <div className={cn(
+                      "text-xs font-bold mb-1",
+                      step.status === "completed" || step.status === "current"
+                        ? "text-[#009BFA]"
+                        : "text-[#C9CDD2]"
+                    )}>
+                      {step.stepLabel}
+                    </div>
+                    <div className={cn(
+                      "text-xs font-medium leading-tight",
+                      step.status === "completed" || step.status === "current"
+                        ? "text-[#009BFA]"
+                        : "text-[#C9CDD2]"
+                    )}>
+                      {step.title}
+                    </div>
                   </div>
                 </div>
-              </div>
-              
-              {/* 스텝 아이콘들 */}
-              <div className="flex justify-between relative z-10 px-6">
-                {processSteps.map((step) => (
-                  <div key={step.step} className="flex flex-col items-center">
-                    {/* 아이콘 */}
-                    <div 
-                      className={cn(
-                        "w-5 h-5 rounded-full border-2 transition-all duration-300 flex items-center justify-center bg-white",
-                        step.status === "completed" 
-                          ? "bg-[#009BFA] border-[#009BFA]" 
-                          : step.status === "current"
-                            ? "border-[#009BFA]"
-                            : "border-[#C9CDD2]"
-                      )}
-                    >
-                      {step.status === "completed" ? (
-                        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      ) : step.status === "current" ? (
-                        <div className="w-2 h-2 bg-[#009BFA] rounded-full"></div>
-                      ) : (
-                        <div className="w-2 h-2 bg-[#C9CDD2] rounded-full"></div>
-                      )}
-                    </div>
-                    
-                    {/* 스텝 레이블 */}
-                    <div className="mt-3 text-center max-w-[90px]">
-                      <div className={cn(
-                        "text-xs font-bold mb-1",
-                        step.status === "completed" || step.status === "current"
-                          ? "text-[#009BFA]"
-                          : "text-[#C9CDD2]"
-                      )}>
-                        {step.stepLabel}
-                      </div>
-                      <div className={cn(
-                        "text-xs font-medium leading-tight",
-                        step.status === "completed" || step.status === "current"
-                          ? "text-[#009BFA]"
-                          : "text-[#C9CDD2]"
-                      )}>
-                        {step.title}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
 
