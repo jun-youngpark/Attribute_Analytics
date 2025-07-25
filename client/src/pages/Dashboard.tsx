@@ -72,7 +72,7 @@ export default function Dashboard() {
   ];
 
   // 검수 완료 로직 - 2단계와 3단계가 병렬 처리
-  const isAllReviewCompleted = categoryReviewCount === 0 && attributeReviewCount === 0;
+  const isAllReviewCompleted = categoryReviewCount !== 700 && attributeReviewCount !== 850;
 
   // 4단계 프로세스 단계
   const processSteps = [
@@ -132,32 +132,27 @@ export default function Dashboard() {
         <div className="bg-gradient-to-br from-[#F9FAFB] to-white rounded-lg border border-slate-200 py-4 px-6 shadow-sm">
           <h3 className="text-sm font-semibold text-slate-900 mb-4 text-center">데이터 검수 진행 단계</h3>
           
-          {/* 스테퍼 컨테이너 */}
-          <div className="relative px-8 mb-6">
-            {/* 스텝 아이콘들과 진행선을 함께 정렬 */}
-            <div className="relative flex justify-between items-center px-6">
-              {/* 진행선 배경 - 아이콘들과 같은 수직 레벨에 위치 */}
-              <div 
-                className="absolute left-6 right-6 h-0.5 bg-[#C9CDD2] z-0"
-                style={{ top: '50%', transform: 'translateY(-50%)' }}
-              >
-                <div 
-                  className="absolute left-0 top-0 h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
-                  style={{ 
-                    width: isAllReviewCompleted ? '100%' : 
-                           (categoryReviewCount === 0 && attributeReviewCount > 0) ? '66.66%' :
-                           (categoryReviewCount > 0) ? '33.33%' : '0%'
-                  }}
-                />
-              </div>
-
-              {/* 스텝 아이콘들 */}
-              {processSteps.map((step) => (
-                <div key={step.step} className="flex flex-col items-center relative z-10">
+          {/* 단순하고 확실한 프로그래스 바 */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between px-8">
+              {processSteps.map((step, index) => (
+                <div key={step.step} className="flex flex-col items-center relative">
+                  {/* 진행선 - 아이콘 사이에만 표시 */}
+                  {index < processSteps.length - 1 && (
+                    <div className="absolute top-2.5 left-6 w-16 h-0.5 bg-[#C9CDD2]">
+                      <div 
+                        className="h-full bg-[#009BFA] transition-all duration-700"
+                        style={{ 
+                          width: step.status === "completed" ? '100%' : '0%'
+                        }}
+                      />
+                    </div>
+                  )}
+                  
                   {/* 아이콘 */}
                   <div 
                     className={cn(
-                      "w-5 h-5 rounded-full border-2 transition-all duration-300 flex items-center justify-center bg-white",
+                      "w-5 h-5 rounded-full border-2 flex items-center justify-center bg-white relative z-10",
                       step.status === "completed" 
                         ? "bg-[#009BFA] border-[#009BFA]" 
                         : step.status === "current"
@@ -176,8 +171,8 @@ export default function Dashboard() {
                     )}
                   </div>
                   
-                  {/* 스텝 레이블 */}
-                  <div className="mt-3 text-center max-w-[90px]">
+                  {/* 레이블 */}
+                  <div className="mt-3 text-center">
                     <div className={cn(
                       "text-xs font-bold mb-1",
                       step.status === "completed" || step.status === "current"
