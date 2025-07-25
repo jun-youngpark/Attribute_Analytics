@@ -132,66 +132,80 @@ export default function Dashboard() {
         <div className="bg-gradient-to-br from-[#F9FAFB] to-white rounded-lg border border-slate-200 py-4 px-6 shadow-sm">
           <h3 className="text-sm font-semibold text-slate-900 mb-4 text-center">데이터 검수 진행 단계</h3>
           
-          {/* 단순하고 확실한 프로그래스 바 */}
+          {/* 완전히 새로운 프로그래스 바 */}
           <div className="mb-6">
-            <div className="flex items-center justify-between px-8">
-              {processSteps.map((step, index) => (
-                <div key={step.step} className="flex flex-col items-center relative">
-                  {/* 진행선 - 아이콘 사이에만 표시 */}
-                  {index < processSteps.length - 1 && (
-                    <div className="absolute top-2.5 left-6 w-16 h-0.5 bg-[#C9CDD2]">
-                      <div 
-                        className="h-full bg-[#009BFA] transition-all duration-700"
-                        style={{ 
-                          width: step.status === "completed" ? '100%' : '0%'
-                        }}
-                      />
+            <div className="progress-wrapper relative px-8">
+              {/* 전체 진행선 - 첫 번째와 마지막 아이콘 중심을 연결 */}
+              <div 
+                className="progress-line absolute h-0.5 bg-[#DADDE0]"
+                style={{
+                  top: '20px',
+                  left: '50px',
+                  right: '50px',
+                  transform: 'translateY(-50%)'
+                }}
+              >
+                {/* 활성화된 진행선 */}
+                <div 
+                  className="h-full bg-[#009BFA] transition-all duration-700 ease-in-out"
+                  style={{
+                    width: isAllReviewCompleted ? '100%' : 
+                           (categoryReviewCount !== 700 || attributeReviewCount !== 850) ? '33.33%' : '0%'
+                  }}
+                />
+              </div>
+              
+              {/* 스텝들을 균등하게 배치 */}
+              <div className="flex justify-between items-start">
+                {processSteps.map((step) => (
+                  <div key={step.step} className="step flex flex-col items-center">
+                    {/* 원형 아이콘 */}
+                    <div 
+                      className={cn(
+                        "icon w-10 h-10 rounded-full border-2 flex items-center justify-center relative z-10 transition-all duration-300",
+                        step.status === "completed" 
+                          ? "bg-[#009BFA] border-[#009BFA]" 
+                          : step.status === "current"
+                            ? "bg-white border-[#009BFA]"
+                            : "bg-white border-[#DADDE0]"
+                      )}
+                    >
+                      {step.status === "completed" ? (
+                        <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                      ) : (
+                        <span className={cn(
+                          "text-sm font-bold",
+                          step.status === "current" ? "text-[#009BFA]" : "text-[#DADDE0]"
+                        )}>
+                          {step.step}
+                        </span>
+                      )}
                     </div>
-                  )}
-                  
-                  {/* 아이콘 */}
-                  <div 
-                    className={cn(
-                      "w-5 h-5 rounded-full border-2 flex items-center justify-center bg-white relative z-10",
-                      step.status === "completed" 
-                        ? "bg-[#009BFA] border-[#009BFA]" 
-                        : step.status === "current"
-                          ? "border-[#009BFA]"
-                          : "border-[#C9CDD2]"
-                    )}
-                  >
-                    {step.status === "completed" ? (
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    ) : step.status === "current" ? (
-                      <div className="w-2 h-2 bg-[#009BFA] rounded-full"></div>
-                    ) : (
-                      <div className="w-2 h-2 bg-[#C9CDD2] rounded-full"></div>
-                    )}
+                    
+                    {/* 텍스트 레이블 */}
+                    <div className="mt-3 text-center max-w-[80px]">
+                      <div className={cn(
+                        "text-xs font-bold mb-1",
+                        step.status === "completed" || step.status === "current"
+                          ? "text-[#009BFA]"
+                          : "text-[#DADDE0]"
+                      )}>
+                        {step.stepLabel}
+                      </div>
+                      <div className={cn(
+                        "text-xs font-medium leading-tight",
+                        step.status === "completed" || step.status === "current"
+                          ? "text-[#009BFA]"
+                          : "text-[#DADDE0]"
+                      )}>
+                        {step.title}
+                      </div>
+                    </div>
                   </div>
-                  
-                  {/* 레이블 */}
-                  <div className="mt-3 text-center">
-                    <div className={cn(
-                      "text-xs font-bold mb-1",
-                      step.status === "completed" || step.status === "current"
-                        ? "text-[#009BFA]"
-                        : "text-[#C9CDD2]"
-                    )}>
-                      {step.stepLabel}
-                    </div>
-                    <div className={cn(
-                      "text-xs font-medium leading-tight",
-                      step.status === "completed" || step.status === "current"
-                        ? "text-[#009BFA]"
-                        : "text-[#C9CDD2]"
-                    )}>
-                      {step.title}
-                    </div>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
 
