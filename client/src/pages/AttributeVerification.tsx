@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -47,17 +48,11 @@ export default function AttributeVerification() {
           confidence: 95,
           type: "ai",
         },
-        {
-          id: "db-brand",
-          label: "DB 기존값",
-          value: "CJ",
-          type: "db",
-        },
       ],
     },
     {
       name: "색상",
-      selectedValue: "db-color",
+      selectedValue: "ai-color",
       options: [
         {
           id: "ai-color",
@@ -65,12 +60,6 @@ export default function AttributeVerification() {
           value: "흰색",
           confidence: 78,
           type: "ai",
-        },
-        {
-          id: "db-color",
-          label: "DB 기존값",
-          value: "갈색",
-          type: "db",
         },
       ],
     },
@@ -85,20 +74,23 @@ export default function AttributeVerification() {
           confidence: 92,
           type: "ai",
         },
-        {
-          id: "db-weight",
-          label: "DB 기존값",
-          value: "200g",
-          type: "db",
-        },
       ],
     },
   ]);
+
+  const [customInputs, setCustomInputs] = useState<{[key: string]: string}>({});
 
   const handleAttributeChange = (attributeIndex: number, value: string) => {
     const newAttributes = [...attributes];
     newAttributes[attributeIndex].selectedValue = value;
     setAttributes(newAttributes);
+  };
+
+  const handleCustomInputChange = (attributeName: string, value: string) => {
+    setCustomInputs(prev => ({
+      ...prev,
+      [attributeName]: value
+    }));
   };
 
   const handleSaveAndNext = () => {
@@ -177,57 +169,22 @@ export default function AttributeVerification() {
                 onValueChange={(value) => handleAttributeChange(attributeIndex, value)}
                 className="grid grid-cols-2 gap-4"
               >
-                {/* 기존 데이터 - Left Side */}
-                {(() => {
-                  const dbOption = attribute.options.find(opt => opt.type === "db");
-                  return (
-                    <div className="relative">
-                      <Label
-                        htmlFor={dbOption?.id}
-                        className={cn(
-                          "flex flex-col space-y-1 border-2 rounded-lg p-3 cursor-pointer transition-colors h-20",
-                          dbOption ? (
-                            attribute.selectedValue === dbOption.id
-                              ? "border-[#ED1C24] bg-[#FDEBEB]"
-                              : "border-gray-200 hover:border-gray-300"
-                          ) : "border-gray-100 bg-gray-50 cursor-not-allowed opacity-50"
-                        )}
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className={cn(
-                            "text-xs font-medium",
-                            dbOption ? (
-                              attribute.selectedValue === dbOption.id
-                                ? "text-[#ED1C24]"
-                                : "text-gray-600"
-                            ) : "text-gray-400"
-                          )}>
-                            기존 데이터
-                          </span>
-
-                        </div>
-                        <p className={cn(
-                          "text-sm font-semibold flex-1 flex items-center",
-                          dbOption ? "text-gray-900" : "text-gray-400"
-                        )}>
-                          {dbOption?.value || "데이터 없음"}
-                        </p>
-                      </Label>
-                    </div>
-                  );
-                })()}
-
-                {/* AI 추천 데이터 - Right Side */}
+                {/* AI 추천값 - Left Side */}
                 {(() => {
                   const aiOption = attribute.options.find(opt => opt.type === "ai");
                   return (
                     <div className="relative">
+                      <RadioGroupItem
+                        value={aiOption?.id || ''}
+                        id={aiOption?.id}
+                        className="sr-only"
+                      />
                       <Label
                         htmlFor={aiOption?.id}
                         className={cn(
                           "flex flex-col space-y-1 border-2 rounded-lg p-3 cursor-pointer transition-colors h-20",
                           attribute.selectedValue === aiOption?.id
-                            ? "border-blue-500 bg-blue-50"
+                            ? "border-[#009BFA] bg-blue-50"
                             : "border-gray-200 hover:border-gray-300"
                         )}
                       >
@@ -235,12 +192,11 @@ export default function AttributeVerification() {
                           <span className={cn(
                             "text-xs font-medium",
                             attribute.selectedValue === aiOption?.id
-                              ? "text-blue-700"
+                              ? "text-[#009BFA]"
                               : "text-gray-600"
                           )}>
                             AI 추천값
                           </span>
-
                         </div>
                         <p className="text-sm font-semibold text-gray-900 flex-1 flex items-center">
                           {aiOption?.value}
@@ -249,6 +205,47 @@ export default function AttributeVerification() {
                     </div>
                   );
                 })()}
+
+                {/* 직접 입력 - Right Side */}
+                <div className="relative">
+                  <RadioGroupItem
+                    value={`custom-${attribute.name}`}
+                    id={`custom-${attribute.name}`}
+                    className="sr-only"
+                  />
+                  <Label
+                    htmlFor={`custom-${attribute.name}`}
+                    className={cn(
+                      "flex flex-col space-y-1 border-2 rounded-lg p-3 cursor-pointer transition-colors h-20",
+                      attribute.selectedValue === `custom-${attribute.name}`
+                        ? "border-[#009BFA] bg-blue-50"
+                        : "border-gray-200 hover:border-gray-300"
+                    )}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className={cn(
+                        "text-xs font-medium",
+                        attribute.selectedValue === `custom-${attribute.name}`
+                          ? "text-[#009BFA]"
+                          : "text-gray-600"
+                      )}>
+                        직접 입력
+                      </span>
+                    </div>
+                    <div className="flex-1 flex items-center">
+                      <Input
+                        placeholder="직접 입력하세요"
+                        value={customInputs[attribute.name] || ''}
+                        onChange={(e) => {
+                          handleCustomInputChange(attribute.name, e.target.value);
+                          handleAttributeChange(attributeIndex, `custom-${attribute.name}`);
+                        }}
+                        className="text-sm border-0 p-0 h-auto bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
+                        onClick={() => handleAttributeChange(attributeIndex, `custom-${attribute.name}`)}
+                      />
+                    </div>
+                  </Label>
+                </div>
               </RadioGroup>
             </CardContent>
           </Card>
