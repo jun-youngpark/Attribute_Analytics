@@ -2,6 +2,8 @@
 
 이 프로젝트는 AI 상품 데이터의 검수 프로세스를 효율화하기 위해 설계된 웹 기반 플랫폼입니다. 속성 검수, 카테고리 검수 등의 작업을 위한 사용자 친화적인 인터페이스를 제공합니다.
 
+<img width="1900" height="1721" alt="deiteo-bunryu-seobiseu-763184996121 asia-northeast3 run app_" src="https://github.com/user-attachments/assets/761395e2-7131-4b3e-9a3a-357825446f9d" />
+
 ## ✨ 주요 기능
 
 -   **대시보드:** 데이터 검수 상태의 개요를 제공합니다.
