@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -7,20 +8,81 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Package2, CheckCircle2, Timer, TrendingUp as TrendingUpIcon, TrendingUp, Users, FileText, Search, Edit, CheckSquare } from "lucide-react";
 import { useLocation } from "wouter";
 import { cn } from "@/lib/utils";
+import { getCompanyName } from "@/lib/groupCode";
 
+// API 함수
+const fetchDashboardStats = async () => {
+  const response = await fetch('/api/dashboard/stats');
+  if (!response.ok) {
+    throw new Error('Failed to fetch dashboard stats');
+  }
+  return response.json();
+};
+
+const fetchProducts = async () => {
+  const response = await fetch('/api/products');
+  if (!response.ok) {
+    throw new Error('Failed to fetch products');
+  }
+  return response.json();
+};
+
+const fetchCategoryStats = async () => {
+  const response = await fetch('/api/dashboard/category-stats');
+  if (!response.ok) {
+    throw new Error('Failed to fetch category stats');
+  }
+  return response.json();
+};
+
+const fetchGroupStats = async () => {
+  const response = await fetch('/api/dashboard/group-stats');
+  if (!response.ok) {
+    throw new Error('Failed to fetch group stats');
+  }
+  return response.json();
+};
 
 export default function Dashboard() {
   const [showStartModal, setShowStartModal] = useState(false);
   const [, setLocation] = useLocation();
 
-  // 검수 대상 데이터 상태
-  const categoryReviewCount = 700; // 카테고리 검수 대상  
-  const attributeReviewCount = 850; // 속성 검수 대상
+  // React Query로 대시보드 데이터 가져오기
+  const { data: dashboardStats, isLoading: statsLoading } = useQuery({
+    queryKey: ['dashboard-stats'],
+    queryFn: fetchDashboardStats,
+    refetchInterval: 30000, // 30초마다 자동 새로고침
+  });
 
+  const { data: products, isLoading: productsLoading } = useQuery({
+    queryKey: ['products'],
+    queryFn: fetchProducts,
+    refetchInterval: 30000, // 30초마다 자동 새로고침
+  });
+
+  const { data: categoryStats, isLoading: categoryStatsLoading } = useQuery({
+    queryKey: ['category-stats'],
+    queryFn: fetchCategoryStats,
+    refetchInterval: 30000,
+  });
+
+  const { data: groupStats, isLoading: groupStatsLoading } = useQuery({
+    queryKey: ['group-stats'],
+    queryFn: fetchGroupStats,
+    refetchInterval: 30000,
+  });
+
+  // 검수 대상 데이터 상태 (실제 데이터 기반)
+  const categoryReviewCount = products?.filter((p: any) => p.categoryStatus !== 'verified').length || 0;
+  const attributeReviewCount = dashboardStats?.categoryVerifiedProducts - dashboardStats?.completedProducts || 0;
+
+  // 로딩 중이면 기본값 사용
+  const isLoading = statsLoading || productsLoading || categoryStatsLoading || groupStatsLoading;
+  
   const statusCards = [
     {
       title: "전체 제품",
-      value: "2,547",
+      value: isLoading ? "-" : (dashboardStats?.totalProducts || 0).toLocaleString(),
       unit: "건",
       icon: Package2,
       color: "text-slate-700",
@@ -29,7 +91,7 @@ export default function Dashboard() {
     },
     {
       title: "검증 완료",
-      value: "1,847",
+      value: isLoading ? "-" : (dashboardStats?.completedProducts || 0).toLocaleString(),
       unit: "건",
       icon: CheckCircle2,
       color: "text-green-600",
@@ -38,7 +100,7 @@ export default function Dashboard() {
     },
     {
       title: "검증 대기",
-      value: `${categoryReviewCount + attributeReviewCount}`,
+      value: isLoading ? "-" : (dashboardStats?.pendingProducts || 0).toLocaleString(),
       unit: "건",
       icon: Timer,
       color: "text-orange-600",
@@ -47,7 +109,7 @@ export default function Dashboard() {
     },
     {
       title: "완료율",
-      value: "72.5",
+      value: isLoading ? "-" : (dashboardStats?.completionRate || 0).toFixed(1),
       unit: "%",
       icon: TrendingUpIcon,
       color: "text-[#009BFA]",
@@ -56,23 +118,14 @@ export default function Dashboard() {
     },
   ];
 
-  const categoryProgress = [
-    { name: "냉장식품", progress: 85 },
-    { name: "주류", progress: 68 },
-    { name: "과자", progress: 92 },
-    { name: "생활/주방가전", progress: 76 },
-    { name: "여성의류", progress: 63 },
-  ];
+  // 실제 API 데이터 사용 (로딩 중이면 빈 배열)
+  const categoryProgress = categoryStats || [];
 
-  const groupCompanyStatus = [
-    { name: "롯데마트", completed: 1234, total: 1567, percentage: 79 },
-    { name: "롯데슈퍼", completed: 892, total: 1156, percentage: 77 },
-    { name: "e커머스", completed: 678, total: 945, percentage: 72 },
-    { name: "K7", completed: 432, total: 604, percentage: 71 },
-  ];
+  // 실제 API 데이터 사용 (로딩 중이면 빈 배열)
+  const groupCompanyStatus = groupStats || [];
 
-  // 검수 완료 로직 - 2단계와 3단계가 병렬 처리
-  const isAllReviewCompleted = categoryReviewCount !== 700 && attributeReviewCount !== 850;
+  // 검수 완료 로직 - 2단계와 3단계가 병렬 처리 (실제 데이터 기반)
+  const isAllReviewCompleted = categoryReviewCount === 0 && attributeReviewCount === 0;
 
   // 4단계 프로세스 단계
   const processSteps = [

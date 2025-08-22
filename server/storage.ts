@@ -12,6 +12,9 @@ import {
   type VerificationBatch,
   type InsertVerificationBatch
 } from "@shared/schema";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -35,169 +38,135 @@ export interface IStorage {
   updateVerificationBatch(id: number, updates: Partial<VerificationBatch>): Promise<VerificationBatch>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<number, User>;
-  private products: Map<number, Product>;
-  private productAttributes: Map<number, ProductAttribute>;
-  private verificationBatches: Map<number, VerificationBatch>;
-  private currentUserId: number;
-  private currentProductId: number;
-  private currentAttributeId: number;
-  private currentBatchId: number;
+// MemStorage class removed - using Supabase only
 
-  constructor() {
-    this.users = new Map();
-    this.products = new Map();
-    this.productAttributes = new Map();
-    this.verificationBatches = new Map();
-    this.currentUserId = 1;
-    this.currentProductId = 1;
-    this.currentAttributeId = 1;
-    this.currentBatchId = 1;
-    
-    // Initialize with sample data
-    this.initializeSampleData();
+// Database connection with logging
+const DATABASE_URL = (process.env.DATABASE_URL || 'postgresql://postgres:postgres@127.0.0.1:54322/postgres').trim();
+console.log('🔗 Connecting to database:', DATABASE_URL);
+
+let sql;
+if (process.env.NODE_ENV === 'production' && DATABASE_URL.includes('/cloudsql/')) {
+  // Cloud SQL Unix socket connection - parse manually without URL constructor
+  console.log('Using Cloud SQL socket connection');
+  try {
+    const match = DATABASE_URL.match(/postgresql:\/\/([^:]+):([^@]+)@\/([^?]+)\?host=(.+)/);
+    if (match) {
+      const [, username, password, database, socketPath] = match;
+      console.log('Parsed connection details:', { username, database, socketPath: socketPath.substring(0, 50) + '...' });
+      sql = postgres({
+        host: socketPath,
+        database: database,
+        username: username,
+        password: password,
+        debug: false,
+        onnotice: (notice) => console.log('PostgreSQL Notice:', notice),
+      });
+    } else {
+      throw new Error('Invalid Cloud SQL connection string format');
+    }
+  } catch (error) {
+    console.error('Error parsing Cloud SQL connection string:', error);
+    throw error;
   }
+} else {
+  // Standard connection
+  sql = postgres(DATABASE_URL, {
+    debug: false,  // Disable query logging for cleaner output
+    onnotice: (notice) => console.log('PostgreSQL Notice:', notice),
+  });
+}
+const db = drizzle(sql);
 
-  private initializeSampleData() {
-    // Sample products
-    const sampleProducts = [
-      {
-        groupCode: "EC",
-        productCode: "P00001",
-        saleCode: "S00001",
-        productName: "Example Product",
-        originalCategory: "냉장식품 > 냉장간편식 > 냉장반찬",
-        aiSuggestedCategory: "냉장식품 > 냉장간편식 > 냉장반/죽",
-        categoryStatus: "unverified" as const,
-        attributeStatus: "pending" as const,
-      },
-      {
-        groupCode: "GS",
-        productCode: "P00002",
-        saleCode: "S00002",
-        productName: "프리미엄 쌀밥",
-        originalCategory: "냉장식품 > 즉석밥 > 쌀밥",
-        aiSuggestedCategory: "냉장식품 > 즉석밥 > 현미밥",
-        categoryStatus: "unverified" as const,
-        attributeStatus: "pending" as const,
-      }
-    ];
-
-    sampleProducts.forEach(productData => {
-      const product: Product = {
-        id: this.currentProductId++,
-        ...productData,
-        finalCategory: null,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      };
-      this.products.set(product.id, product);
-    });
-  }
-
+export class PostgresStorage implements IStorage {
   // User methods
   async getUser(id: number): Promise<User | undefined> {
-    return this.users.get(id);
+    const result = await db.select().from(users).where(eq(users.id, id)).limit(1);
+    return result[0];
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const result = await db.select().from(users).where(eq(users.username, username)).limit(1);
+    return result[0];
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const result = await db.insert(users).values(insertUser).returning();
+    return result[0];
   }
 
   // Product methods
   async getProducts(): Promise<Product[]> {
-    return Array.from(this.products.values());
+    return await db.select().from(products);
   }
 
   async getProduct(id: number): Promise<Product | undefined> {
-    return this.products.get(id);
+    const result = await db.select().from(products).where(eq(products.id, id)).limit(1);
+    return result[0];
   }
 
   async createProduct(insertProduct: InsertProduct): Promise<Product> {
-    const id = this.currentProductId++;
-    const product: Product = {
-      ...insertProduct,
-      id,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    this.products.set(id, product);
-    return product;
+    const result = await db.insert(products).values(insertProduct).returning();
+    return result[0];
   }
 
   async updateProduct(id: number, updates: Partial<Product>): Promise<Product> {
-    const product = this.products.get(id);
-    if (!product) {
+    const result = await db.update(products)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(products.id, id))
+      .returning();
+    
+    if (result.length === 0) {
       throw new Error("Product not found");
     }
-    const updatedProduct = { 
-      ...product, 
-      ...updates, 
-      updatedAt: new Date() 
-    };
-    this.products.set(id, updatedProduct);
-    return updatedProduct;
+    return result[0];
   }
 
   // Product attribute methods
   async getProductAttributes(productId: number): Promise<ProductAttribute[]> {
-    return Array.from(this.productAttributes.values()).filter(
-      attr => attr.productId === productId
-    );
+    return await db.select().from(productAttributes).where(eq(productAttributes.productId, productId));
   }
 
   async createProductAttribute(insertAttribute: InsertProductAttribute): Promise<ProductAttribute> {
-    const id = this.currentAttributeId++;
-    const attribute: ProductAttribute = { ...insertAttribute, id };
-    this.productAttributes.set(id, attribute);
-    return attribute;
+    const result = await db.insert(productAttributes).values(insertAttribute).returning();
+    return result[0];
   }
 
   async updateProductAttribute(id: number, updates: Partial<ProductAttribute>): Promise<ProductAttribute> {
-    const attribute = this.productAttributes.get(id);
-    if (!attribute) {
+    const result = await db.update(productAttributes)
+      .set(updates)
+      .where(eq(productAttributes.id, id))
+      .returning();
+    
+    if (result.length === 0) {
       throw new Error("Product attribute not found");
     }
-    const updatedAttribute = { ...attribute, ...updates };
-    this.productAttributes.set(id, updatedAttribute);
-    return updatedAttribute;
+    return result[0];
   }
 
   // Verification batch methods
   async getVerificationBatches(): Promise<VerificationBatch[]> {
-    return Array.from(this.verificationBatches.values());
+    return await db.select().from(verificationBatches);
   }
 
   async createVerificationBatch(insertBatch: InsertVerificationBatch): Promise<VerificationBatch> {
-    const id = this.currentBatchId++;
-    const batch: VerificationBatch = {
-      ...insertBatch,
-      id,
-      createdAt: new Date(),
-    };
-    this.verificationBatches.set(id, batch);
-    return batch;
+    const result = await db.insert(verificationBatches).values(insertBatch).returning();
+    return result[0];
   }
 
   async updateVerificationBatch(id: number, updates: Partial<VerificationBatch>): Promise<VerificationBatch> {
-    const batch = this.verificationBatches.get(id);
-    if (!batch) {
+    const result = await db.update(verificationBatches)
+      .set(updates)
+      .where(eq(verificationBatches.id, id))
+      .returning();
+    
+    if (result.length === 0) {
       throw new Error("Verification batch not found");
     }
-    const updatedBatch = { ...batch, ...updates };
-    this.verificationBatches.set(id, updatedBatch);
-    return updatedBatch;
+    return result[0];
   }
 }
 
-export const storage = new MemStorage();
+// Always use PostgreSQL storage with Supabase
+console.log('DATABASE_URL:', DATABASE_URL);
+console.log('Using storage: PostgresStorage');
+export const storage = new PostgresStorage();
