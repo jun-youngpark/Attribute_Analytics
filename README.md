@@ -2,6 +2,8 @@
 
 This project is a web-based platform designed to streamline the verification of AI product data. It provides a user-friendly interface for tasks such as attribute verification and category verification.
 
+<img width="1900" height="1721" alt="deiteo-bunryu-seobiseu-763184996121 asia-northeast3 run app_" src="https://github.com/user-attachments/assets/761395e2-7131-4b3e-9a3a-357825446f9d" />
+
 ## ✨ Features
 
 -   **Dashboard:** Provides an overview of the data verification status.
