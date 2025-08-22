@@ -1,87 +1,87 @@
-# AI Product Data Verification Platform
+# AI 상품 데이터 검수 플랫폼
 
-This project is a web-based platform designed to streamline the verification of AI product data. It provides a user-friendly interface for tasks such as attribute verification and category verification.
+이 프로젝트는 AI 상품 데이터의 검수 프로세스를 효율화하기 위해 설계된 웹 기반 플랫폼입니다. 속성 검수, 카테고리 검수 등의 작업을 위한 사용자 친화적인 인터페이스를 제공합니다.
 
-## ✨ Features
+## ✨ 주요 기능
 
--   **Dashboard:** Provides an overview of the data verification status.
--   **Attribute Verification:** A dedicated page to verify product attributes.
--   **Category Verification:** A dedicated page to verify product categories.
--   **User Authentication:** Secure login functionality.
--   **Database Migration:** Uses Drizzle ORM for database schema management and migrations.
+-   **대시보드:** 데이터 검수 상태의 개요를 제공합니다.
+-   **속성 검수:** 상품 속성을 검수하기 위한 전용 페이지입니다.
+-   **카테고리 검수:** 상품 카테고리를 검수하기 위한 전용 페이지입니다.
+-   **사용자 인증:** 안전한 로그인 기능을 제공합니다.
+-   **데이터베이스 마이그레이션:** Drizzle ORM을 사용하여 데이터베이스 스키마 관리 및 마이그레이션을 수행합니다.
 
-## 🛠️ Tech Stack
+## 🛠️ 기술 스택
 
--   **Frontend:**
+-   **프론트엔드:**
     -   React
     -   TypeScript
     -   Vite
     -   Tailwind CSS
     -   Shadcn/ui
-    -   wouter (for routing)
-    -   TanStack Query (for data fetching)
--   **Backend:**
+    -   wouter (라우팅)
+    -   TanStack Query (데이터 페칭)
+-   **백엔드:**
     -   Node.js
     -   Express
     -   TypeScript
     -   tsx
--   **Database:**
+-   **데이터베이스:**
     -   PostgreSQL
     -   Drizzle ORM
--   **Deployment:**
+-   **배포:**
     -   Docker
     -   Google Cloud Run
 
-## 🚀 Getting Started
+## 🚀 시작하기
 
-### Prerequisites
+### 사전 요구 사항
 
--   Node.js (v20 or later)
+-   Node.js (v20 이상)
 -   npm
 -   Docker
--   Access to a PostgreSQL database
+-   PostgreSQL 데이터베이스
 
-### Installation
+### 설치
 
-1.  **Clone the repository:**
+1.  **저장소 클론:**
     ```bash
-    git clone <repository-url>
+    git clone <저장소-URL>
     cd deiteo-bunryu-seobiseu
     ```
 
-2.  **Install dependencies:**
+2.  **의존성 설치:**
     ```bash
     npm install
     ```
 
-3.  **Set up environment variables:**
-    Create a `.env` file in the root directory and add the necessary environment variables. You can use the `.env.example` file as a template.
+3.  **환경 변수 설정:**
+    프로젝트 루트 디렉토리에 `.env` 파일을 생성하고 필요한 환경 변수를 추가합니다. `.env.example` 파일을 템플릿으로 사용할 수 있습니다.
     ```bash
     cp .env.example .env
     ```
-    Update the `DATABASE_URL` in the `.env` file with your PostgreSQL connection string.
+    `.env` 파일의 `DATABASE_URL`을 PostgreSQL 연결 문자열로 업데이트하세요.
 
-### Running the application
+### 애플리케이션 실행
 
-1.  **Apply database migrations:**
+1.  **데이터베이스 마이그레이션 적용:**
     ```bash
     npm run db:push
     ```
 
-2.  **Start the development server:**
+2.  **개발 서버 시작:**
     ```bash
     npm run dev
     ```
-    The application will be available at `http://localhost:5173`.
+    애플리케이션은 `http://localhost:5173` 에서 실행됩니다.
 
-## 📜 Scripts
+## 📜 스크립트
 
--   `npm run dev`: Starts the development server for both frontend and backend.
--   `npm run build`: Builds the frontend and backend for production.
--   `npm run start`: Starts the production server.
--   `npm run db:push`: Pushes the Drizzle schema to the database.
--   `npm run db:migrate`: Runs database migrations.
+-   `npm run dev`: 프론트엔드와 백엔드의 개발 서버를 시작합니다.
+-   `npm run build`: 프로덕션용으로 프론트엔드와 백엔드를 빌드합니다.
+-   `npm run start`: 프로덕션 서버를 시작합니다.
+-   `npm run db:push`: Drizzle 스키마를 데이터베이스에 푸시합니다.
+-   `npm run db:migrate`: 데이터베이스 마이그레이션을 실행합니다.
 
-## ☁️ Deployment
+## ☁️ 배포
 
-This project is configured for deployment using Docker and Google Cloud Run. The `Dockerfile`, `cloudbuild.yaml`, and `cloud-run.yaml` files are included for this purpose. Refer to the `DEPLOY_WITH_DB_GUIDE.md` for detailed deployment instructions.
+이 프로젝트는 Docker와 Google Cloud Run을 사용하여 배포하도록 구성되어 있습니다. 이를 위해 `Dockerfile`, `cloudbuild.yaml`, `cloud-run.yaml` 파일이 포함되어 있습니다. 자세한 배포 지침은 `DEPLOY_WITH_DB_GUIDE.md` 파일을 참조하세요.
